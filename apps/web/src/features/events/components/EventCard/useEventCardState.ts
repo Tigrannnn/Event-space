@@ -86,6 +86,8 @@ export function useEventCardState(event: Event) {
 		average,
 		eventTranslation,
 		occurrenceLabel,
+		firstOccurrenceDate: upcomingOccurrences[0]?.date ?? null,
+		additionalOccurrencesCount,
 		hasBooking,
 		myBookingPath,
 		spotsLeft,

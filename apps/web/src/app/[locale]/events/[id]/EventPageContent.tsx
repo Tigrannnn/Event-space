@@ -38,6 +38,7 @@ import EventPageListing from './EventPageListing';
 import EventPageSoft from './EventPageSoft';
 import EventPageMarket from './EventPageMarket';
 import EventPageDrawer from './EventPageDrawer';
+import EventPageRidge from './EventPageRidge';
 import EventPageCapsule from './EventPageCapsule';
 
 interface EventPageContentProps {
@@ -250,6 +251,7 @@ function EventPageClassic({ initialEvent }: EventPageContentProps) {
 export default function EventPageContent(props: EventPageContentProps) {
 	const skin = useSkin();
 
+	if (skin === 'ridge') return <EventPageRidge {...props} />;
 	if (skin === 'capsule') return <EventPageCapsule {...props} />;
 	if (skin === 'minimal') return <EventPageMinimal {...props} />;
 	if (skin === 'listing') return <EventPageListing {...props} />;

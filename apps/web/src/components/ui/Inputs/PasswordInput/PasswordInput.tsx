@@ -18,7 +18,7 @@ const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
         {label && (
           <label
             htmlFor={props.id}
-            className="block text-sm font-semibold text-gray-700 mb-1"
+            className="block text-sm font-semibold text-gray-700 mb-1 in-data-[skin=ridge]:mb-1.5 in-data-[skin=ridge]:text-base in-data-[skin=ridge]:font-medium in-data-[skin=ridge]:text-gray-900"
           >
             {label}
           </label>

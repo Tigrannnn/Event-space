@@ -133,6 +133,39 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 		);
 	}
 
+	if (skin === 'ridge') {
+		return (
+			<button
+				type="button"
+				onClick={handleClick}
+				aria-label={isFavorite ? translate('favorites.remove') : translate('favorites.add')}
+				aria-pressed={isFavorite}
+				className={cn(
+					'relative z-20 flex size-10 items-center justify-center rounded-full transition-colors',
+					isFavorite
+						? 'bg-primary'
+						: variant === 'plain'
+							? 'bg-gray-100 hover:bg-gray-200'
+							: 'bg-white hover:bg-gray-100',
+					className,
+				)}
+				disabled={isUserLoading || isFavoritesLoading}
+			>
+				{isUserLoading || (isFavoritesLoading && user) ? (
+					<Skeleton className="size-4 rounded-full" />
+				) : (
+					<Heart
+						className={cn(
+							'size-5',
+							isFavorite ? 'fill-white stroke-white' : 'fill-transparent stroke-gray-900',
+						)}
+						strokeWidth={1.75}
+					/>
+				)}
+			</button>
+		);
+	}
+
 	if (skin === 'capsule') {
 		// A white circle with the heart in the brand's colour; once saved the circle fills with that
 		// colour and the heart turns white.

@@ -3,7 +3,7 @@ import { mailSkinVariables, resolveMailSkin } from './mail-skin';
 import { buildBrandLogoBlock, type MailBrand } from './mail-brand';
 import type { BrandSkin } from '@event-space/shared';
 
-const SKINS: BrandSkin[] = ['classic', 'minimal', 'listing', 'soft', 'market', 'drawer', 'capsule'];
+const SKINS: BrandSkin[] = ['classic', 'minimal', 'listing', 'soft', 'market', 'drawer', 'capsule', 'ridge'];
 
 const VARIABLES = {
 	TITLE: 'Подтверждение',

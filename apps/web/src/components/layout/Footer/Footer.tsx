@@ -11,6 +11,7 @@ import { getCategoryTranslation } from '@event-space/shared';
 import { useSkin } from '@/providers/BrandProvider';
 import { cn } from '@/utils/cn';
 import ContactIcons from '../Header/ContactIcons';
+import FooterRidge from './FooterRidge';
 import FooterCapsule from './FooterCapsule';
 
 export default function Footer() {
@@ -39,6 +40,7 @@ export default function Footer() {
 
 	if (pathname.includes('/admin')) return null;
 
+	if (skin === 'ridge') return <FooterRidge />;
 	if (skin === 'capsule') return <FooterCapsule />;
 
 	return (

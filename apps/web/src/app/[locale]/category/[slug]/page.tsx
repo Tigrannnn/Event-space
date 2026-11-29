@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { headers } from 'next/headers';
 import { getCategoryTranslation, type Category } from '@event-space/shared';
+import { RidgeHomePanel } from '@/components/shared/Ridge';
 import EventsList from '../../(home)/_components/EventsList';
 import { CATALOGUE_FETCH_LIMIT } from '../../(home)/_components/events-grid';
 import {
@@ -66,6 +67,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
 
 	const locale = await getRequestLocale();
 	const translation = getCategoryTranslation(category, locale);
+	const isRidge = getBrandForHost((await headers()).get('host')).skin === 'ridge';
 
 	const query = await searchParams;
 	const searchQuery = query.search ?? '';
@@ -94,6 +96,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
 				<h1>{translation.name}</h1>
 				{translation.description && <p>{translation.description}</p>}
 			</div>
+
+			{isRidge && <RidgeHomePanel categorySlug={slug} title={translation.name} />}
 
 			<EventsList
 				initialEvents={initialData.data}

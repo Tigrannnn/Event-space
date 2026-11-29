@@ -18,6 +18,16 @@ export default function EventCardSkeleton() {
 		);
 	}
 
+	if (skin === 'ridge') {
+		return (
+			<div>
+				<Skeleton className="aspect-square w-full rounded-[22px] sm:aspect-4/5" />
+				<Skeleton className="mt-4 h-6 w-4/5 rounded-full" />
+				<Skeleton className="mt-3 h-5 w-1/3 rounded-full" />
+			</div>
+		);
+	}
+
 	if (skin === 'minimal') {
 		return (
 			<div>

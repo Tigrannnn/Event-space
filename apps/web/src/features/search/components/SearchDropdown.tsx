@@ -113,6 +113,18 @@ const LOOK: Record<BrandSkin, Look> = {
 		remove:
 			'rounded-full p-1.5 text-gray-400 hover:bg-gray-200 hover:text-gray-700 dark:hover:bg-neutral-700 dark:hover:text-white',
 	},
+	ridge: {
+		panel: 'overflow-hidden rounded-[26px] bg-white p-2 shadow-xl ring-1 ring-gray-200',
+		heading: 'px-4 pt-3 pb-1.5 text-sm text-gray-500',
+		row: 'flex w-full cursor-pointer items-center gap-3 rounded-[18px] px-2 py-1.5 text-left',
+		rowActive: 'bg-gray-100',
+		thumb: 'rounded-[14px]',
+		title: 'text-base font-medium text-gray-900',
+		meta: 'text-sm text-gray-500',
+		price: 'text-base whitespace-nowrap text-gray-900 tabular-nums',
+		icon: 'text-gray-400',
+		remove: 'rounded-full p-1.5 text-gray-400 hover:bg-gray-200 hover:text-gray-900',
+	},
 	capsule: {
 		panel: 'overflow-hidden rounded-[2rem] bg-white p-2 shadow-xl ring-1 ring-(--capsule-line)',
 		heading: 'capsule-star text-primary px-4 pt-3 pb-1.5 text-sm font-extrabold',

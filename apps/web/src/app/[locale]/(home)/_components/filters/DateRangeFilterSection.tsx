@@ -1,6 +1,7 @@
 'use client';
 
 import { addDays, endOfMonth, startOfMonth, startOfToday } from 'date-fns';
+import { useSkin } from '@/providers/BrandProvider';
 import { useTranslation } from '@/hooks/translation';
 import { DateRangePicker, type DateRangePreset } from '@/components/filters';
 import type { EventsFiltersState } from './types';
@@ -19,6 +20,7 @@ export function DateRangeFilterSection({
 	variant = 'popover',
 }: DateRangeFilterSectionProps) {
 	const translate = useTranslation();
+	const skin = useSkin();
 
 	const presets: DateRangePreset[] = [
 		{
@@ -55,7 +57,7 @@ export function DateRangeFilterSection({
 		<DateRangePicker
 			value={filters.dateRange}
 			onChange={(dateRange) => onFiltersChange({ ...filters, dateRange })}
-			placeholder={translate('filters.when')}
+			placeholder={translate(skin === 'ridge' ? 'filters.anyDate' : 'filters.when')}
 			// Tours can only be booked forward.
 			disabled={{ before: startOfToday() }}
 			presets={presets}

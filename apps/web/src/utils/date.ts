@@ -93,6 +93,13 @@ export const formatDateYear = (date: string | Date | null | undefined, locale: L
 	return formatWithOwnedMonth(d, locale, { day: 'numeric', month: 'long', year: 'numeric' }, 'long');
 };
 
+export const formatDayMonth = (date: string | Date | null | undefined, locale: LocaleIntlEnum): string => {
+	const d = getValidDate(date);
+	if (!d) return '';
+
+	return formatWithOwnedMonth(d, locale, { day: 'numeric', month: 'long' }, 'long', true);
+};
+
 export const formatDateShort = (date: string | Date | null | undefined, locale: LocaleIntlEnum): string => {
 	const d = getValidDate(date);
 	if (!d) return '';

@@ -26,8 +26,10 @@ import { VerticalScroll } from '@/components/ui/VerticalScroll';
 import { OccurrencePrice } from '../OccurrencePrice';
 import { OccurrenceChips } from '../OccurrencePicker/OccurrenceChips';
 import { OccurrenceRows } from '../OccurrencePicker/OccurrenceRows';
+import { OccurrenceCards } from '../OccurrencePicker/OccurrenceCards';
 import { OccurrencePills } from '../OccurrencePicker/OccurrencePills';
 import { useModuleEnabled, useSkin } from '@/providers/BrandProvider';
+import { RidgeBand } from '@/components/shared/Ridge';
 import { FlashValue } from '@/components/ui/FlashValue';
 import { useApiError } from '@/hooks/apiError';
 import { useModalStore } from '@/stores/modalStore/modalStore';
@@ -68,7 +70,17 @@ export default function BookingForm({
 	const isListing = skin === 'listing';
 	const isMarket = skin === 'market';
 	const isCapsule = skin === 'capsule';
-	const DatePicker = isListing ? OccurrenceRows : isCapsule ? OccurrencePills : OccurrenceChips;
+	const isRidge = skin === 'ridge';
+	const [step, setStep] = useState<'when' | 'who'>('when');
+	const showsWhen = !isRidge || step === 'when';
+	const showsWho = !isRidge || step === 'who';
+	const DatePicker = isListing
+		? OccurrenceRows
+		: isCapsule
+			? OccurrencePills
+			: isRidge
+				? OccurrenceCards
+				: OccurrenceChips;
 	const selectedRef = useRef<HTMLButtonElement>(null);
 	const apiError = useApiError();
 	const promoQuote = usePromoCodeQuote(selectedOccurrence?.id, quantity, appliedPromoCode);
@@ -169,20 +181,36 @@ export default function BookingForm({
 		);
 	};
 
-	return (
-		<div className="p-5 sm:p-6">
-			<ModalHeader title={title} onClose={onClose} />
+	const ridgeTitle =
+		step === 'when'
+			? translate('booking.whenAndHowMany')
+			: translate(isGuest ? 'booking.whereToSend' : 'booking.howToReach');
 
-			<h3 className="font-bold text-gray-800 dark:text-white">{t.title}</h3>
-			<p className="text-sm text-gray-500 dark:text-gray-400">{t.location}</p>
+	return (
+		<>
+		{isRidge && <RidgeBand slug={event.category?.slug} />}
+		<div className="p-5 sm:p-6 in-data-[skin=ridge]:sm:p-8">
+			<ModalHeader title={isRidge ? ridgeTitle : title} onClose={onClose} />
+
+			<h3 className="font-bold text-gray-800 in-data-[skin=ridge]:font-normal in-data-[skin=ridge]:text-gray-500 dark:text-white">
+				{t.title}
+			</h3>
+			{!isRidge && <p className="text-sm text-gray-500 dark:text-gray-400">{t.location}</p>}
+			{isRidge && step === 'who' && selectedOccurrence && (
+				<p className="mt-1 text-gray-900">
+					{formatDateTime(selectedOccurrence.date)}, {quantity}{' '}
+					{translate(quantity === 1 ? 'booking.spot' : 'booking.spots')}
+				</p>
+			)}
 
 			{/* Occurrence Selector */}
+			{showsWhen && (
 			<div className="mt-6 space-y-2">
 				<p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
 					{translate('booking.selectDate')}
 				</p>
 				<TimeZoneNote />
-				{futureOccurrences.length > 0 && (isMinimal || isListing || isMarket || isCapsule) ? (
+				{futureOccurrences.length > 0 && (isMinimal || isListing || isMarket || isCapsule || isRidge) ? (
 					<DatePicker
 						occurrences={futureOccurrences}
 						selectedId={selectedOccurrence?.id}
@@ -194,6 +222,7 @@ export default function BookingForm({
 						isBooked={isOccurrenceBooked}
 						disabled={isLoading}
 						disableBooked
+						{...(isRidge ? { isPlain: true } : {})}
 					/>
 				) : futureOccurrences.length > 0 ? (
 					<VerticalScroll
@@ -251,10 +280,12 @@ export default function BookingForm({
 					</p>
 				)}
 			</div>
+			)}
 
 			{/* Quantity and Phone - shown only when occurrence is selected */}
 			{selectedOccurrence && (
 				<>
+					{showsWhen && (
 					<QuantitySelector
 						quantity={quantity}
 						maxQuantity={maxQuantity}
@@ -263,14 +294,15 @@ export default function BookingForm({
 						disabled={isLoading}
 						label={translate('booking.selectSpots')}
 					/>
+					)}
 
-					{isGuest && (
+					{isGuest && showsWho && (
 						<div className="mt-4 space-y-4">
-							<div className="rounded-xl border border-gray-200 p-4 dark:border-gray-700">
-								<p className="text-sm font-semibold text-gray-900 dark:text-white">
+							<div className="rounded-xl border border-gray-200 p-4 in-data-[skin=ridge]:rounded-[22px] in-data-[skin=ridge]:border-0 in-data-[skin=ridge]:bg-gray-100 in-data-[skin=ridge]:p-5 dark:border-gray-700">
+								<p className="text-sm font-semibold text-gray-900 in-data-[skin=ridge]:text-base in-data-[skin=ridge]:font-medium dark:text-white">
 									{translate('booking.guestPreferAccountTitle')}
 								</p>
-								<p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+								<p className="mt-1 text-xs text-gray-500 in-data-[skin=ridge]:text-sm dark:text-gray-400">
 									{translate('booking.guestPreferAccountHint')}
 								</p>
 								<div className="mt-3 flex gap-2">
@@ -278,7 +310,7 @@ export default function BookingForm({
 										type="button"
 										variant="secondary"
 										size="sm"
-										className="flex-1"
+										className="flex-1 in-data-[skin=ridge]:bg-white"
 										onClick={() => openModal(ModalType.Login)}
 									>
 										{translate('booking.guestLogin')}
@@ -287,7 +319,7 @@ export default function BookingForm({
 										type="button"
 										variant="secondary"
 										size="sm"
-										className="flex-1"
+										className="flex-1 in-data-[skin=ridge]:bg-white"
 										onClick={() => openModal(ModalType.Register)}
 									>
 										{translate('booking.guestRegister')}
@@ -295,15 +327,15 @@ export default function BookingForm({
 								</div>
 							</div>
 
-							<div className="rounded-xl bg-amber-50 p-4 dark:bg-amber-950/30">
-								<p className="text-sm font-semibold text-amber-900 dark:text-amber-200">
+							<div className="rounded-xl bg-amber-50 p-4 in-data-[skin=ridge]:rounded-[22px] in-data-[skin=ridge]:p-5 dark:bg-amber-950/30">
+								<p className="text-sm font-semibold text-amber-900 in-data-[skin=ridge]:text-base in-data-[skin=ridge]:font-medium dark:text-amber-200">
 									{translate('booking.guestWhyTitle')}
 								</p>
-								<ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-amber-900/90 dark:text-amber-100/90">
+								<ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-amber-900/90 in-data-[skin=ridge]:text-sm dark:text-amber-100/90">
 									<li>{translate('booking.guestWhy1')}</li>
 									<li>{translate('booking.guestWhy2')}</li>
 									<li>{translate('booking.guestWhy3')}</li>
-									<li className="font-semibold">{translate('booking.guestWhy4')}</li>
+									<li className="font-semibold in-data-[skin=ridge]:font-medium">{translate('booking.guestWhy4')}</li>
 								</ul>
 							</div>
 
@@ -361,6 +393,7 @@ export default function BookingForm({
 						</div>
 					)}
 
+					{showsWho && (
 					<div className="mt-4">
 						<Input
 							label={translate('booking.phone')}
@@ -372,8 +405,9 @@ export default function BookingForm({
 							required
 						/>
 					</div>
+					)}
 
-					{promoCodesEnabled && (
+					{promoCodesEnabled && showsWho && (
 						<div className="mt-4">
 							{appliedPromoCode ? (
 								<div className="space-y-1">
@@ -447,12 +481,13 @@ export default function BookingForm({
 						)}
 						<div className="flex items-center justify-between">
 							<span className="text-gray-600 dark:text-gray-400">{translate('booking.totalPrice')}</span>
-							<span className="text-primary text-2xl font-bold">{formatCurrency(quote.total)}</span>
+							<span className="text-primary text-2xl font-bold in-data-[skin=ridge]:font-medium">{formatCurrency(quote.total)}</span>
 						</div>
 					</div>
 				</>
 			)}
 
+			{showsWho && (
 			<p className="mt-6 text-xs text-gray-500 dark:text-gray-400">
 				{translate('legal.agreeNote')
 					.split(/(\{terms\}|\{privacy\})/)
@@ -482,21 +517,39 @@ export default function BookingForm({
 						return <span key={index}>{part}</span>;
 					})}
 			</p>
+			)}
 
 			<div className="mt-4 flex gap-3">
-				<Button variant="secondary" onClick={onClose} disabled={isLoading} className="flex-1">
-					{translate('booking.cancel')}
-				</Button>
 				<Button
-					variant="primary"
-					onClick={handleSubmitClick}
-					isLoading={isLoading}
-					disabled={!selectedOccurrence || !isPhoneValid || !isGuestValid || isLoading}
+					variant="secondary"
+					onClick={isRidge && step === 'who' ? () => setStep('when') : onClose}
+					disabled={isLoading}
 					className="flex-1"
 				>
-					{submitLabel}
+					{isRidge && step === 'who' ? translate('event.back') : translate('booking.cancel')}
 				</Button>
+				{showsWho ? (
+					<Button
+						variant="primary"
+						onClick={handleSubmitClick}
+						isLoading={isLoading}
+						disabled={!selectedOccurrence || !isPhoneValid || !isGuestValid || isLoading}
+						className="flex-1"
+					>
+						{submitLabel}
+					</Button>
+				) : (
+					<Button
+						variant="primary"
+						onClick={() => setStep('who')}
+						disabled={!selectedOccurrence || maxQuantity < 1}
+						className="flex-1"
+					>
+						{translate('booking.next')}
+					</Button>
+				)}
 			</div>
 		</div>
+		</>
 	);
 }

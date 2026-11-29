@@ -33,6 +33,11 @@ const LOOK = {
 	},
 	drawer: { light: BARE_LIGHT, dark: BARE_DARK, stroke: 1.6 },
 	classic: { light: BARE_LIGHT, dark: BARE_DARK, stroke: 1.6 },
+	ridge: {
+		light: 'rounded-full bg-gray-100 text-gray-900 hover:bg-gray-200',
+		dark: BARE_DARK,
+		stroke: 1.75,
+	},
 	// Capsule draws one "Contact" pill instead of a row (see ContactTile); kept for completeness.
 	capsule: {
 		light: 'rounded-full bg-(--capsule-wash) text-primary hover:bg-primary hover:text-white',
@@ -87,7 +92,7 @@ export default function ContactIcons({
 	].filter((item): item is Exclude<typeof item, '' | undefined> => typeof item === 'object');
 
 	return (
-		<div className={cn('flex items-center gap-1', className)}>
+		<div className={cn('flex items-center gap-1 in-data-[skin=ridge]:gap-2', className)}>
 			{items.map(({ type, value, label, Icon }) => (
 				<button
 					key={type}

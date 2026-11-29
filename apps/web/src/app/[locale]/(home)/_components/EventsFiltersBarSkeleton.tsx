@@ -74,14 +74,27 @@ function EventsFiltersBarSkeletonCapsule() {
 	);
 }
 
+function EventsFiltersBarSkeletonRidge() {
+	return (
+		<div className="mx-auto flex max-w-[1280px] items-center gap-2.5 overflow-hidden pt-6 pb-2">
+			{Array.from({ length: 5 }).map((_, index) => (
+				<Skeleton key={index} className="h-10 w-28 shrink-0 rounded-full" />
+			))}
+		</div>
+	);
+}
+
 export default function EventsFiltersBarSkeleton() {
 	return (
 		<>
-			<div className="in-data-[skin=listing]:hidden in-data-[skin=minimal]:hidden in-data-[skin=market]:hidden in-data-[skin=drawer]:hidden in-data-[skin=capsule]:hidden">
+			<div className="in-data-[skin=listing]:hidden in-data-[skin=minimal]:hidden in-data-[skin=ridge]:hidden in-data-[skin=market]:hidden in-data-[skin=drawer]:hidden in-data-[skin=capsule]:hidden">
 				<EventsFiltersBarSkeletonClassic />
 			</div>
 			<div className="hidden in-data-[skin=minimal]:block">
 				<EventsFiltersBarSkeletonMinimal />
+			</div>
+			<div className="hidden in-data-[skin=ridge]:block">
+				<EventsFiltersBarSkeletonRidge />
 			</div>
 			<div className="hidden in-data-[skin=listing]:block">
 				<EventsFiltersBarSkeletonListing />

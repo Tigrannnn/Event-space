@@ -11,6 +11,7 @@ import { FlashValue } from '@/components/ui/FlashValue';
 import { useSkin } from '@/providers/BrandProvider';
 import { OccurrenceChips } from './OccurrenceChips';
 import { OccurrenceRows } from './OccurrenceRows';
+import { OccurrenceCards } from './OccurrenceCards';
 import { OccurrencePills } from './OccurrencePills';
 
 export interface OccurrencePickerProps {
@@ -209,6 +210,7 @@ export function OccurrencePicker(props: OccurrencePickerProps) {
 
 	if (skin === 'minimal' || skin === 'market') return <OccurrenceChips {...props} />;
 	if (skin === 'listing') return <OccurrenceRows {...props} />;
+	if (skin === 'ridge') return <OccurrenceCards {...props} />;
 	if (skin === 'capsule') return <OccurrencePills {...props} />;
 
 	return <OccurrencePickerClassic {...props} />;

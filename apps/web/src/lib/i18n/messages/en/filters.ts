@@ -18,4 +18,5 @@ export const filters = {
 	searchCategories: 'Search category...',
 	noCategoriesFound: 'No categories found',
 	showTours: 'Show',
+	anyDate: 'Any date',
 };

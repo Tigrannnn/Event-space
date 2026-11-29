@@ -40,4 +40,9 @@ export const event: Messages['event'] = {
 	reviewsCount: 'Отзывов: {count}',
 	nextDeparture: 'Ближайший выезд',
 	viewDetailsFor: 'Подробнее: {title}',
+	alsoDates: '{date} и ещё {count}',
+	newDatesSoon: 'Скоро новые даты',
+	countMeIn: 'Я еду',
+	allTours: 'Все туры',
+	showAllDates: 'Все даты: {count}',
 };

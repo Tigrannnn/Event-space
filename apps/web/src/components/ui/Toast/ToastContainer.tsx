@@ -23,6 +23,7 @@ const WRAPPER: Record<BrandSkin, string> = {
 	soft: 'right-4 bottom-24 left-4 sm:right-8 sm:bottom-8 sm:left-auto sm:w-96',
 	market: 'right-4 bottom-20 left-4 items-center sm:right-auto sm:bottom-8 sm:left-1/2 sm:-translate-x-1/2',
 	drawer: 'right-4 bottom-20 left-4 items-center sm:right-auto sm:bottom-8 sm:left-1/2 sm:-translate-x-1/2',
+	ridge: 'right-4 bottom-20 left-4 items-center sm:right-auto sm:bottom-8 sm:left-1/2 sm:-translate-x-1/2',
 	capsule: 'top-4 right-4 left-4 items-center sm:top-24 sm:right-auto sm:left-1/2 sm:-translate-x-1/2',
 };
 
@@ -33,6 +34,7 @@ const VARIANTS: Record<BrandSkin, Variants> = {
 	soft: ToastVariantsByPlacement.fromBottom,
 	market: ToastVariantsByPlacement.fromBottom,
 	drawer: ToastVariantsByPlacement.fromBottom,
+	ridge: ToastVariantsByPlacement.fromBottom,
 	capsule: ToastVariantsByPlacement.fromTop,
 };
 
@@ -135,6 +137,21 @@ function CapsuleToast({ toast }: { toast: Toast }) {
 	);
 }
 
+const RIDGE_DOT: Record<ToastType, string> = {
+	success: 'bg-[#d2dd8a]',
+	error: 'bg-[#ee7650]',
+	info: 'bg-[#a4d8de]',
+};
+
+function RidgeToast({ toast }: { toast: Toast }) {
+	return (
+		<div className="bg-primary flex max-w-md items-center gap-3 rounded-full py-3 pr-6 pl-5 text-base text-white shadow-xl">
+			<span className={cn('size-3 shrink-0 rounded-full', RIDGE_DOT[toast.type])} />
+			<span>{toast.message}</span>
+		</div>
+	);
+}
+
 const BODY: Record<BrandSkin, (props: { toast: Toast }) => React.ReactElement> = {
 	classic: ClassicToast,
 	minimal: MinimalToast,
@@ -142,6 +159,7 @@ const BODY: Record<BrandSkin, (props: { toast: Toast }) => React.ReactElement> =
 	soft: SoftToast,
 	market: MinimalToast,
 	drawer: MinimalToast,
+	ridge: RidgeToast,
 	capsule: CapsuleToast,
 };
 

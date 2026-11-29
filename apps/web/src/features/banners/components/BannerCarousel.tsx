@@ -59,7 +59,14 @@ const INDICATOR: Record<
 		dot: '',
 		active: '',
 		inactive: '',
-	},	// Drawn by the capsule branch below the slides: long pill for the active slide.
+	},
+	ridge: {
+		container: 'mt-4 justify-center gap-1.5',
+		dot: 'h-1.5 rounded-full',
+		active: 'w-6 bg-gray-900',
+		inactive: 'w-1.5 bg-gray-300 hover:bg-gray-400',
+	},
+	// Drawn by the capsule branch below the slides: long pill for the active slide.
 	capsule: {
 		container: 'mt-6 justify-center gap-2 sm:justify-start',
 		dot: 'h-2 rounded-full',
@@ -97,6 +104,13 @@ const ARROW: Record<
 		base: 'h-10 w-10 rounded-sm bg-black/50 text-white hover:bg-black/75',
 		prev: 'left-0',
 		next: 'right-0',
+		arrows: false,
+		icon: 'h-5 w-5',
+	},
+	ridge: {
+		base: 'size-11 rounded-full bg-white text-gray-900 hover:bg-gray-100',
+		prev: 'left-3',
+		next: 'right-3',
 		arrows: false,
 		icon: 'h-5 w-5',
 	},

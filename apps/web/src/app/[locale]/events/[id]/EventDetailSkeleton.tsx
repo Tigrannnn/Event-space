@@ -177,14 +177,37 @@ function EventDetailSkeletonDrawer() {
 	);
 }
 
+function EventDetailSkeletonRidge() {
+	return (
+		<div className="mx-auto w-full max-w-[calc(1280px+4rem)] px-4 pt-3 pb-14 sm:px-6 lg:px-8">
+			<Skeleton className="h-10 w-24 rounded-full" />
+			<Skeleton className="mt-4 h-14 w-3/5 rounded-2xl" />
+			<Skeleton className="mt-5 h-8 w-64 rounded-full" />
+			<Skeleton className="mt-7 aspect-4/3 w-full rounded-t-[34px] rounded-b-none sm:aspect-2/1" />
+			<div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-20">
+				<div className="space-y-4">
+					<Skeleton className="h-8 w-40 rounded-full" />
+					<Skeleton className="h-5 w-full rounded-full" />
+					<Skeleton className="h-5 w-11/12 rounded-full" />
+					<Skeleton className="h-5 w-2/3 rounded-full" />
+				</div>
+				<Skeleton className="order-first h-96 w-full rounded-[28px] lg:order-none" />
+			</div>
+		</div>
+	);
+}
+
 export default function EventDetailSkeleton() {
 	return (
 		<>
-			<div className="in-data-[skin=listing]:hidden in-data-[skin=minimal]:hidden in-data-[skin=market]:hidden in-data-[skin=drawer]:hidden in-data-[skin=capsule]:hidden">
+			<div className="in-data-[skin=listing]:hidden in-data-[skin=minimal]:hidden in-data-[skin=ridge]:hidden in-data-[skin=market]:hidden in-data-[skin=drawer]:hidden in-data-[skin=capsule]:hidden">
 				<EventDetailSkeletonClassic />
 			</div>
 			<div className="hidden in-data-[skin=minimal]:block">
 				<EventDetailSkeletonMinimal />
+			</div>
+			<div className="hidden in-data-[skin=ridge]:block">
+				<EventDetailSkeletonRidge />
 			</div>
 			<div className="hidden in-data-[skin=listing]:block">
 				<EventDetailSkeletonListing />

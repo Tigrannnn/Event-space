@@ -48,4 +48,5 @@ export const common: Messages['common'] = {
 	photoNumber: 'Фото {number}',
 	footerContacts: 'Контакты',
 	footerOffice: 'Наш офис',
+	toursHeadline: 'Туры по Армении',
 };

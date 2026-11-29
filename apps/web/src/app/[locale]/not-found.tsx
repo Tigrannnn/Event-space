@@ -1,5 +1,6 @@
 'use client';
 
+import { RidgePanel } from '@/components/shared/Ridge';
 import { ArrowLeft, Compass, Home } from 'lucide-react';
 import Button from '@/components/ui/Buttons';
 import PageState from '@/components/ui/PageState';
@@ -15,6 +16,25 @@ export default function NotFound() {
 	const translate = useTranslation();
 	const navigation = useLocalizedNavigation();
 	const skin = useSkin();
+
+	if (skin === 'ridge') {
+		return (
+			<div className="mx-auto w-full max-w-[calc(1280px+4rem)] px-4 pt-1 pb-14 sm:px-6 lg:px-8">
+				<RidgePanel>
+					<p className="text-[clamp(64px,10vw,130px)] leading-none font-medium tracking-tight text-gray-900">
+						404
+					</p>
+				</RidgePanel>
+				<h1 className="mt-8 text-4xl leading-tight font-medium tracking-tight text-gray-900">
+					{translate('common.notFoundTitle')}
+				</h1>
+				<p className="mt-3 max-w-xl text-lg text-gray-500">{translate('common.notFoundDescription')}</p>
+				<Button className="mt-7" onClick={() => navigation.push('/')}>
+					{translate('common.goHome')}
+				</Button>
+			</div>
+		);
+	}
 
 	if (skin === 'minimal') {
 		return (

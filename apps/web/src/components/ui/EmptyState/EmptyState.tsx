@@ -2,6 +2,7 @@
 
 import type { LucideIcon } from 'lucide-react';
 import Button from '@/components/ui/Buttons/Button';
+import { RidgeBand } from '@/components/shared/Ridge';
 import { useSkin } from '@/providers/BrandProvider';
 import { cn } from '@/utils/cn';
 
@@ -78,6 +79,21 @@ export default function EmptyState({
 				<Heading className="mt-6 text-2xl font-bold text-gray-900 dark:text-white">{title}</Heading>
 				<p className="mt-2 text-gray-500 dark:text-gray-400">{description}</p>
 				<Button variant="primary" className="mt-6" onClick={onAction}>
+					{actionLabel}
+				</Button>
+			</div>
+		);
+	}
+
+	if (skin === 'ridge') {
+		return (
+			<div className="mx-auto w-full max-w-2xl flex-1 px-4 py-12">
+				<RidgeBand isTall className="rounded-[30px]" />
+				<Heading className="mt-7 text-3xl leading-tight font-medium tracking-tight text-gray-900">
+					{title}
+				</Heading>
+				<p className="mt-3 text-lg text-gray-500">{description}</p>
+				<Button variant="primary" className="mt-7" onClick={onAction}>
 					{actionLabel}
 				</Button>
 			</div>

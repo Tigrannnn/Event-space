@@ -40,4 +40,9 @@ export const event: Messages['event'] = {
 	reviewsCount: 'Կարծիքներ՝ {count}',
 	nextDeparture: 'Մոտակա մեկնարկ',
 	viewDetailsFor: 'Մանրամասներ՝ {title}',
+	alsoDates: '{date} և ևս {count}',
+	newDatesSoon: 'Շուտով նոր օրեր',
+	countMeIn: 'Ես գալիս եմ',
+	allTours: 'Բոլոր տուրերը',
+	showAllDates: 'Բոլոր օրերը՝ {count}',
 };

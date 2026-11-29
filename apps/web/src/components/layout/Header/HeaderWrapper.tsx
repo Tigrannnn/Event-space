@@ -7,6 +7,7 @@ import HeaderListing from './HeaderListing';
 import HeaderSoft from './HeaderSoft';
 import HeaderMarket from './HeaderMarket';
 import HeaderDrawer from './HeaderDrawer';
+import HeaderRidge from './HeaderRidge';
 import HeaderCapsule from './HeaderCapsule';
 import { useSkin } from '@/providers/BrandProvider';
 import TopBar from '@/components/ui/TopBar';
@@ -85,7 +86,9 @@ export default function HeaderWrapper() {
 	return (
 		<Suspense fallback={<div className="h-20 animate-pulse bg-gray-100" />}>
 			<div ref={headerRef} className="sticky top-0 z-50">
-				{skin === 'capsule' ? (
+				{skin === 'ridge' ? (
+					<HeaderRidge />
+				) : skin === 'capsule' ? (
 					<HeaderCapsule />
 				) : skin === 'minimal' ? (
 					<HeaderMinimal />

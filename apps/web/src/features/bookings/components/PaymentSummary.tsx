@@ -17,6 +17,21 @@ export default function PaymentSummary({ title, date, quantity, total }: Payment
 	const spotsLabel = translate('booking.spots');
 	const totalLabel = translate('booking.total');
 
+	if (skin === 'ridge') {
+		return (
+			<div className="rounded-[22px] bg-gray-100 px-5 py-4 text-gray-900">
+				{title && <p className="text-lg leading-snug font-medium">{title}</p>}
+				{date && <p className="mt-1 text-base text-gray-500">{date}</p>}
+				<p className="mt-3 flex items-baseline justify-between gap-4 tabular-nums">
+					<span className="text-base text-gray-500">
+						{quantity} {spotsLabel}
+					</span>
+					<span className="text-2xl font-medium">{total}</span>
+				</p>
+			</div>
+		);
+	}
+
 	if (skin === 'minimal') {
 		return (
 			<div className="border-y border-gray-200 py-4 dark:border-neutral-800">

@@ -20,4 +20,5 @@ export const filters: Messages['filters'] = {
 	searchCategories: 'Փնտրել կատեգորիա...',
 	noCategoriesFound: 'Կատեգորիաներ չեն գտնվել',
 	showTours: 'Ցույց տալ',
+	anyDate: 'Ցանկացած օր',
 };

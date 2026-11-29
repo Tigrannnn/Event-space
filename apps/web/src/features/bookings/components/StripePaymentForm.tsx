@@ -27,6 +27,8 @@ import { useApiError } from '@/hooks/apiError';
 import { useParams } from 'next/navigation';
 import { useLocalizedNavigation } from '@/lib/i18n/navigation';
 import { rememberGuestEmail } from './GuestBookingNotice';
+import { RidgeBand } from '@/components/shared/Ridge';
+import { useSkin } from '@/providers/BrandProvider';
 import { useFormatCurrency } from '@/hooks/format';
 import { useFormatDate } from '@/hooks/format/useFormatDate';
 import { getEventTranslation } from '@event-space/shared';
@@ -59,6 +61,7 @@ function StripePaymentFormContent({
 	const apiError = useApiError();
 	const locale = translate.locale;
 	const { formatDateTimeZone } = useFormatDate();
+	const skin = useSkin();
 	const formatCurrency = useFormatCurrency();
 	const params = useParams();
 	const { openModal } = useModalStore();
@@ -182,7 +185,9 @@ function StripePaymentFormContent({
 	};
 
 	return (
-		<form onSubmit={handleSubmit} className="space-y-5 p-5 sm:p-6">
+		<>
+		{skin === 'ridge' && <RidgeBand slug={event.category?.slug} />}
+		<form onSubmit={handleSubmit} className="space-y-5 p-5 sm:p-6 in-data-[skin=ridge]:sm:p-8">
 			<ModalHeader title={translate('booking.completePayment')} onClose={handleClose} />
 
 			<p className="text-sm text-gray-500 dark:text-gray-400">{translate('booking.cardDetails')}</p>
@@ -201,7 +206,7 @@ function StripePaymentFormContent({
 				booking={booking}
 			/>
 
-			<div className="relative min-h-40 rounded-md border border-gray-200 p-3 in-data-[skin=listing]:rounded-md in-data-[skin=listing]:border-gray-300 in-data-[skin=market]:rounded-xl in-data-[skin=drawer]:rounded-xl in-data-[skin=market]:border-gray-300 in-data-[skin=drawer]:border-gray-300 in-data-[skin=minimal]:rounded-lg in-data-[skin=minimal]:border-gray-300 in-data-[skin=soft]:rounded-3xl in-data-[skin=soft]:border-0 in-data-[skin=soft]:bg-white in-data-[skin=soft]:p-4 in-data-[skin=soft]:shadow-sm in-data-[skin=soft]:ring-1 in-data-[skin=soft]:ring-black/5 dark:border-gray-700 in-data-[skin=soft]:dark:bg-gray-800 in-data-[skin=soft]:dark:ring-white/10 in-data-[skin=capsule]:rounded-[2rem] in-data-[skin=capsule]:border-(--capsule-line) in-data-[skin=capsule]:p-4">
+			<div className="relative min-h-40 rounded-md border border-gray-200 p-3 in-data-[skin=listing]:rounded-md in-data-[skin=listing]:border-gray-300 in-data-[skin=market]:rounded-xl in-data-[skin=drawer]:rounded-xl in-data-[skin=market]:border-gray-300 in-data-[skin=drawer]:border-gray-300 in-data-[skin=minimal]:rounded-lg in-data-[skin=ridge]:rounded-lg in-data-[skin=minimal]:border-gray-300 in-data-[skin=ridge]:border-gray-300 in-data-[skin=soft]:rounded-3xl in-data-[skin=soft]:border-0 in-data-[skin=soft]:bg-white in-data-[skin=soft]:p-4 in-data-[skin=soft]:shadow-sm in-data-[skin=soft]:ring-1 in-data-[skin=soft]:ring-black/5 dark:border-gray-700 in-data-[skin=soft]:dark:bg-gray-800 in-data-[skin=soft]:dark:ring-white/10 in-data-[skin=capsule]:rounded-[2rem] in-data-[skin=capsule]:border-(--capsule-line) in-data-[skin=capsule]:p-4">
 				{!isPaymentReady && <Skeleton className="absolute inset-3 rounded-lg" />}
 				<div className={isPaymentReady ? '' : 'opacity-0'}>
 					<PaymentElement onReady={() => setIsPaymentReady(true)} />
@@ -228,6 +233,7 @@ function StripePaymentFormContent({
 				</Button>
 			</div>
 		</form>
+		</>
 	);
 }
 

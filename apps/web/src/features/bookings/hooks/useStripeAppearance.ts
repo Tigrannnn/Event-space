@@ -27,5 +27,17 @@ export function useStripeAppearance(): Appearance {
 		};
 	}
 
+	if (skin === 'ridge') {
+		return {
+			theme: 'stripe',
+			variables: {
+				colorPrimary: brand.colorPrimary,
+				colorText: '#1b1b1a',
+				borderRadius: '16px',
+				fontFamily: 'Jost, system-ui, sans-serif',
+			},
+		};
+	}
+
 	return { theme: theme === 'dark' ? 'night' : 'stripe' };
 }

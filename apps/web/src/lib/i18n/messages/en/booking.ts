@@ -154,4 +154,8 @@ export const booking = {
 	adminReviewLinkCopied: 'Review link copied',
 	adminCopyLink: 'Copy link',
 	adminLinksHint: 'No email needed: send the link through any messenger',
+	whenAndHowMany: 'When, and how many of you',
+	whereToSend: 'Where to send the ticket',
+	howToReach: 'How to reach you',
+	next: 'Next',
 };

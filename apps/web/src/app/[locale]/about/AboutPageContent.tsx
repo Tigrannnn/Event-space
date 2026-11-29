@@ -1,5 +1,6 @@
 'use client';
 
+import { RidgePanel } from '@/components/shared/Ridge';
 import { History, Mail, Target, type LucideIcon } from 'lucide-react';
 import ContactIcons from '@/components/layout/Header/ContactIcons';
 import { useTranslation } from '@/hooks/translation';
@@ -16,6 +17,32 @@ export default function AboutPageContent() {
 		{ key: 'story', title: translate('about.storyTitle'), body: about.storyBody, Icon: History },
 		{ key: 'contact', title: translate('about.contactTitle'), body: about.contactBody, Icon: Mail },
 	];
+
+	if (skin === 'ridge') {
+		return (
+			<div className="mx-auto w-full max-w-[calc(1280px+4rem)] px-4 pt-1 pb-14 sm:px-6 lg:px-8">
+				<RidgePanel>
+					<h1 className="max-w-[9ch] text-[clamp(40px,6vw,82px)] leading-none font-medium tracking-tight text-gray-900">
+						{brand.name}
+					</h1>
+				</RidgePanel>
+				<p className="mt-8 max-w-[34ch] text-[clamp(24px,3vw,36px)] leading-tight font-medium tracking-tight text-balance text-gray-900">
+					{about.tagline}
+				</p>
+				<div className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-3">
+					{sections.map(({ key, title, body }) => (
+						<section key={key}>
+							<h2 className="text-[25px] leading-tight font-medium tracking-tight text-gray-900">
+								{title}
+							</h2>
+							<p className="mt-3 text-lg leading-relaxed text-gray-600">{body}</p>
+							{key === 'contact' && <ContactIcons className="mt-5" />}
+						</section>
+					))}
+				</div>
+			</div>
+		);
+	}
 
 	if (skin === 'minimal') {
 		return (

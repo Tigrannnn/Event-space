@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist_Mono, Manrope, Montserrat } from 'next/font/google';
+import { Geist_Mono, Jost, Manrope, Montserrat } from 'next/font/google';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/fraunces';
 import '@fontsource-variable/noto-sans-armenian';
@@ -16,7 +16,9 @@ import { AuthHintProvider } from '@/providers/AuthHintProvider';
 import { getBrandForHost, isDemoHost } from '@/config/brands';
 import { PRIVATE_PAGE_ROBOTS } from '@/lib/seo';
 import { isFlatSkin } from '@/utils/skin';
-import { DEFAULT_BRAND_SKIN, EnvKey } from '@event-space/shared';
+import { ridgeToneCss } from '@/utils/ridge';
+import { serverFetch } from '@/lib/server.api';
+import { DEFAULT_BRAND_SKIN, EnvKey, type Category } from '@event-space/shared';
 import { clientEnv } from '@/config/env';
 import { defaultLocale, isLocale, localeOpenGraph } from '@/lib/i18n/config';
 import { getRequestSiteUrl } from '@/lib/site-url';
@@ -46,6 +48,14 @@ const fontMontserrat = Montserrat({
 	subsets: ['latin', 'cyrillic'],
 	weight: ['400', '500', '600', '700', '800', '900'],
 	display: 'swap',
+});
+
+const fontJost = Jost({
+	variable: '--font-jost',
+	subsets: ['latin', 'cyrillic'],
+	weight: ['400', '500', '600', '700'],
+	display: 'swap',
+	preload: false,
 });
 
 const geistMono = Geist_Mono({
@@ -112,6 +122,10 @@ export default async function Layout({ children, params }: LayoutProps) {
 	const authHint = (await cookies()).get('refreshToken') ? 'user' : 'guest';
 	const skin = brand.skin ?? DEFAULT_BRAND_SKIN;
 	const isFlat = isFlatSkin(skin);
+	const toneCss =
+		skin === 'ridge'
+			? ridgeToneCss(await serverFetch<Category[]>('/categories').catch(() => []))
+			: '';
 
 	if (!googleClientId) {
 		throw new Error('Missing GOOGLE_CLIENT_ID environment variable');
@@ -122,13 +136,13 @@ export default async function Layout({ children, params }: LayoutProps) {
 			lang={locale}
 			translate="no"
 			data-skin={skin}
-			className={`notranslate ${fontSans.variable} ${fontMontserrat.variable} ${geistMono.variable}`}
+			className={`notranslate ${fontSans.variable} ${fontMontserrat.variable} ${fontJost.variable} ${geistMono.variable}`}
 			suppressHydrationWarning
 		>
 			<head>
 				{/* A minimal or listing site runs on one colour: the accent follows the primary, which also
 				    flattens every primary-to-accent gradient on the way. */}
-				<style>{`:root { --color-primary: ${brand.colorPrimary}; --color-accent: ${isFlat ? brand.colorPrimary : brand.colorAccent}; --brand-accent: ${brand.colorAccent}; }`}</style>
+				<style>{`:root { --color-primary: ${brand.colorPrimary}; --color-accent: ${isFlat ? brand.colorPrimary : brand.colorAccent}; --brand-accent: ${brand.colorAccent}; }${toneCss}`}</style>
 				{/* Read at request time so the API origin follows the running
 				    environment instead of being frozen into the built bundle. */}
 				<script
@@ -152,7 +166,7 @@ export default async function Layout({ children, params }: LayoutProps) {
 						? 'bg-gray-50 dark:bg-gray-900'
 						: skin === 'drawer'
 							? 'bg-stone-50 dark:bg-neutral-950'
-							: skin === 'capsule'
+							: skin === 'capsule' || skin === 'ridge'
 								? 'bg-white'
 								: isFlat
 								? skin === 'listing'

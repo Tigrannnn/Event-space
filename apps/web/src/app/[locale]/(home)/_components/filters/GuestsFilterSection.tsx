@@ -112,7 +112,7 @@ export function GuestsFilterSection({
 			) : (
 				<div
 					className={
-						skin === 'minimal'
+						(skin === 'minimal' || skin === 'ridge')
 							? 'mt-5 flex items-center justify-between'
 							: 'mt-4 flex items-center justify-between rounded-xl border border-gray-200/80 bg-white px-3 py-2 dark:border-gray-600/60 dark:bg-gray-800/80'
 					}
@@ -120,7 +120,7 @@ export function GuestsFilterSection({
 					<Button
 						type="button"
 						variant="outline"
-						size={skin === 'minimal' ? 'icon-lg' : 'icon-sm'}
+						size={(skin === 'minimal' || skin === 'ridge') ? 'icon-lg' : 'icon-sm'}
 						onClick={handleDecrement}
 						aria-label={translate('common.lessGuests')}
 						disabled={draftGuests <= MIN_GUESTS}
@@ -129,7 +129,7 @@ export function GuestsFilterSection({
 					</Button>
 					<span
 						className={
-							skin === 'minimal'
+							(skin === 'minimal' || skin === 'ridge')
 								? 'min-w-10 text-center text-2xl font-semibold text-foreground dark:text-white'
 								: 'min-w-8 text-center text-base font-semibold text-foreground dark:text-white'
 						}
@@ -139,7 +139,7 @@ export function GuestsFilterSection({
 					<Button
 						type="button"
 						variant="outline"
-						size={skin === 'minimal' ? 'icon-lg' : 'icon-sm'}
+						size={(skin === 'minimal' || skin === 'ridge') ? 'icon-lg' : 'icon-sm'}
 						onClick={handleIncrement}
 						aria-label={translate('common.moreGuests')}
 						disabled={draftGuests >= MAX_GUESTS}

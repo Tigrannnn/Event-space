@@ -7,6 +7,7 @@ export function isFlatSkin(skin: BrandSkin): boolean {
 		skin === 'listing' ||
 		skin === 'market' ||
 		skin === 'drawer' ||
-		skin === 'capsule'
+		skin === 'capsule' ||
+		skin === 'ridge'
 	);
 }

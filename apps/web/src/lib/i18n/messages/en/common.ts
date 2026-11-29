@@ -46,4 +46,5 @@ export const common = {
 	photoNumber: 'Photo {number}',
 	footerContacts: 'Contacts',
 	footerOffice: 'Our office',
+	toursHeadline: 'Tours around Armenia',
 };

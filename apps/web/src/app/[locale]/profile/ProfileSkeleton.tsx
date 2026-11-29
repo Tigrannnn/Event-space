@@ -163,10 +163,10 @@ function ProfileSkeletonDrawer() {
 export default function ProfileSkeleton() {
 	return (
 		<>
-			<div className="in-data-[skin=minimal]:hidden in-data-[skin=listing]:hidden in-data-[skin=soft]:hidden in-data-[skin=market]:hidden in-data-[skin=drawer]:hidden in-data-[skin=capsule]:hidden">
+			<div className="in-data-[skin=minimal]:hidden in-data-[skin=ridge]:hidden in-data-[skin=listing]:hidden in-data-[skin=soft]:hidden in-data-[skin=market]:hidden in-data-[skin=drawer]:hidden in-data-[skin=capsule]:hidden">
 				<ProfileSkeletonClassic />
 			</div>
-			<div className="hidden in-data-[skin=minimal]:block">
+			<div className="hidden in-data-[skin=minimal]:block in-data-[skin=ridge]:block">
 				<ProfileSkeletonMinimal />
 			</div>
 			<div className="hidden in-data-[skin=listing]:block">

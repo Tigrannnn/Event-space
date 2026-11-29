@@ -13,6 +13,7 @@ import ForgotPasswordForm from './ForgotPasswordForm';
 import { useTranslation } from '@/hooks/translation';
 import Image from 'next/image';
 import { ArrowUpRight, Check } from 'lucide-react';
+import { RidgeBand } from '@/components/shared/Ridge';
 import { useBrand, useSkin } from '@/providers/BrandProvider';
 import { cn } from '@/utils/cn';
 
@@ -59,6 +60,7 @@ export default function AuthModal() {
 		>
 			{config && (
 				<div className={cn(isMarket && 'md:grid md:grid-cols-[5fr_7fr]')}>
+				{skin === 'ridge' && <RidgeBand />}
 				{isCapsule && (
 					// The same deep-coloured block as the corner of the capsule header: the wordmark on
 					// the left and "Log in / Sign up" as two pills on the right.
@@ -112,7 +114,7 @@ export default function AuthModal() {
 						</ul>
 					</aside>
 				)}
-				<div className="w-full rounded-2xl bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-6 md:p-8 lg:p-10 dark:bg-gray-900 dark:shadow-black/50 in-data-[skin=minimal]:shadow-none in-data-[skin=listing]:shadow-none in-data-[skin=market]:shadow-none in-data-[skin=market]:dark:bg-neutral-900 in-data-[skin=drawer]:shadow-none in-data-[skin=drawer]:dark:bg-neutral-900 in-data-[skin=market]:sm:rounded-2xl in-data-[skin=market]:md:p-8 in-data-[skin=minimal]:sm:rounded-2xl in-data-[skin=listing]:sm:rounded-lg in-data-[skin=minimal]:dark:bg-neutral-900 in-data-[skin=listing]:dark:bg-neutral-900 in-data-[skin=capsule]:rounded-none in-data-[skin=capsule]:shadow-none in-data-[skin=capsule]:sm:rounded-none in-data-[skin=capsule]:pt-6">
+				<div className="w-full rounded-2xl bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-6 md:p-8 lg:p-10 dark:bg-gray-900 dark:shadow-black/50 in-data-[skin=minimal]:shadow-none in-data-[skin=ridge]:shadow-none in-data-[skin=listing]:shadow-none in-data-[skin=market]:shadow-none in-data-[skin=market]:dark:bg-neutral-900 in-data-[skin=drawer]:shadow-none in-data-[skin=drawer]:dark:bg-neutral-900 in-data-[skin=market]:sm:rounded-2xl in-data-[skin=market]:md:p-8 in-data-[skin=minimal]:sm:rounded-2xl in-data-[skin=ridge]:sm:rounded-2xl in-data-[skin=listing]:sm:rounded-lg in-data-[skin=minimal]:dark:bg-neutral-900 in-data-[skin=listing]:dark:bg-neutral-900 in-data-[skin=capsule]:rounded-none in-data-[skin=capsule]:shadow-none in-data-[skin=capsule]:sm:rounded-none in-data-[skin=capsule]:pt-6">
 					{isDrawer && (
 						<div className="mb-5 flex flex-col items-center gap-4 sm:mb-6">
 							<span className="text-primary text-3xl font-black tracking-tight">{brand.name}</span>

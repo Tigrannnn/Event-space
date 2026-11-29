@@ -157,4 +157,8 @@ export const booking: Messages['booking'] = {
 	adminReviewLinkCopied: 'Կարծիքի հղումը պատճենվեց',
 	adminCopyLink: 'Պատճենել հղումը',
 	adminLinksHint: 'Փոստ պետք չէ. ուղարկեք հղումը ցանկացած մեսենջերով',
+	whenAndHowMany: 'Ե՞րբ և քանի՞ հոգի եք',
+	whereToSend: 'Ո՞ւր ուղարկել տոմսը',
+	howToReach: 'Ինչպե՞ս կապվել ձեզ հետ',
+	next: 'Առաջ',
 };

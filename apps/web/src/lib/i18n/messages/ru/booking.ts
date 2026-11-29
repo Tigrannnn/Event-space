@@ -157,4 +157,8 @@ export const booking: Messages['booking'] = {
 	adminReviewLinkCopied: 'Ссылка на отзыв скопирована',
 	adminCopyLink: 'Скопировать ссылку',
 	adminLinksHint: 'Клиенту не нужна почта: отправьте ссылку в любом мессенджере',
+	whenAndHowMany: 'Когда и сколько вас',
+	whereToSend: 'Куда прислать билет',
+	howToReach: 'Как с вами связаться',
+	next: 'Дальше',
 };

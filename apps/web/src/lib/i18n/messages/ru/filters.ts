@@ -20,4 +20,5 @@ export const filters: Messages['filters'] = {
 	searchCategories: 'Поиск категории...',
 	noCategoriesFound: 'Категории не найдены',
 	showTours: 'Показать',
+	anyDate: 'Любая дата',
 };

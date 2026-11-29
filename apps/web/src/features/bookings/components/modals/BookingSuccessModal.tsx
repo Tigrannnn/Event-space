@@ -14,6 +14,7 @@ import { useCurrentUser } from '@/features/users';
 import GuestBookingNotice from '../GuestBookingNotice';
 import { useSkin } from '@/providers/BrandProvider';
 import { cn } from '@/utils/cn';
+import { RidgeBand } from '@/components/shared/Ridge';
 import type { BrandSkin } from '@event-space/shared';
 import { getEventTranslation } from '@event-space/shared';
 
@@ -57,7 +58,8 @@ export default function BookingSuccessModal() {
 
 	return (
 		<Modal onClose={closeModal} size="lg" ariaLabel={translate('booking.successTitle')}>
-			<div className="relative p-5 sm:p-6">
+			{skin === 'ridge' && <RidgeBand slug={event.category?.slug} isTall />}
+			<div className="relative p-5 sm:p-6 in-data-[skin=ridge]:sm:p-8">
 				<div className="absolute top-5 right-5 sm:top-6 sm:right-6">
 					<ModalCloseButton onClick={closeModal} aria-label={translate('booking.close')} />
 				</div>
@@ -213,7 +215,7 @@ function DetailRow({ skin, icon, label, value, href }: DetailRowProps) {
 		);
 	}
 
-	if (skin === 'minimal') {
+	if (skin === 'minimal' || skin === 'ridge') {
 		return (
 			<div className={row.box}>
 				<span className={row.label}>{label}</span>
@@ -352,6 +354,22 @@ const SUCCESS_UI: Record<BrandSkin, SuccessUi> = {
 			'mt-4 rounded-[1.75rem] bg-white p-5 shadow-sm ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10',
 		includedLabel: 'text-primary font-(family-name:--font-display) text-base font-semibold',
 	},
+	ridge: {
+		hero: 'items-start pt-0 text-left sm:pr-10',
+		badge: 'hidden',
+		badgeIcon: '',
+		heroText: '',
+		title: 'text-[29px] leading-tight font-medium tracking-tight text-gray-900',
+		lead: 'mt-2 max-w-md text-base text-gray-500',
+		ref: 'mt-6 rounded-[22px] bg-gray-100 px-5 py-4 text-left',
+		refLabel: 'text-sm text-gray-500',
+		refRow: 'mt-1 flex items-center justify-between gap-2',
+		refNumber: 'text-2xl font-medium tracking-wide text-gray-900 tabular-nums',
+		refTip: 'mt-1 text-sm text-gray-500',
+		grid: 'mt-4 grid gap-1',
+		included: 'mt-5',
+		includedLabel: 'text-lg font-medium text-gray-900',
+	},
 	// An arch of the brand's deep colour, like the photos in the catalogue, with the tick inside.
 	capsule: {
 		hero: 'capsule-pattern mt-8 rounded-t-[999px] rounded-b-[2rem] px-6 pt-14 pb-8 text-white',
@@ -421,6 +439,13 @@ const DETAIL_UI: Record<BrandSkin, DetailUi> = {
 		label: 'text-xs font-medium',
 		value:
 			'mt-2 block font-(family-name:--font-display) text-base font-semibold text-gray-900 dark:text-white',
+	},
+	ridge: {
+		box: 'flex items-baseline justify-between gap-6 py-1.5',
+		head: '',
+		icon: '',
+		label: 'shrink-0 text-base text-gray-500',
+		value: 'text-right text-base text-gray-900',
 	},
 	capsule: {
 		box: 'flex items-center gap-3 rounded-[1.75rem] bg-(--capsule-wash) py-2 pr-5 pl-2',

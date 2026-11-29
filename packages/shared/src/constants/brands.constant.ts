@@ -26,7 +26,7 @@ export interface BrandAboutContent {
  * How a site looks beyond its colours: layout of the header, the tour cards and the catalogue.
  * Two companies that sell side by side should not read as one site in two paints.
  */
-export type BrandSkin = 'classic' | 'minimal' | 'listing' | 'soft' | 'market' | 'drawer' | 'capsule';
+export type BrandSkin = 'classic' | 'minimal' | 'listing' | 'soft' | 'market' | 'drawer' | 'capsule' | 'ridge';
 
 export const DEFAULT_BRAND_SKIN: BrandSkin = 'classic';
 
@@ -36,6 +36,12 @@ export function isBrandModuleEnabled(brand: Brand, module: BrandModule): boolean
 	return !brand.disabledModules?.includes(module);
 }
 
+export interface BrandScenery {
+	mark?: string;
+	peak: string;
+	cut?: string;
+}
+
 export interface Brand {
 	name: string;
 	skin?: BrandSkin;
@@ -43,6 +49,7 @@ export interface Brand {
 	logo?: string;
 	/** The same wordmark in light colours, for dark surfaces such as the capsule footer. */
 	logoOnDark?: string;
+	scenery?: BrandScenery;
 	disabledModules?: BrandModule[];
 	colorPrimary: string;
 	colorAccent: string;
@@ -377,11 +384,16 @@ const brands: Record<string, Brand> = {
 	},
 	'imaginetour.event-space.space': {
 		name: 'Imagine Tour',
-		skin: 'capsule',
+		skin: 'ridge',
 		colorPrimary: '#111111',
 		colorAccent: '#2B7F8C',
 		description: siteConfig.description,
 		ogImage: '/brands/imaginetour-logo.jpg',
+		scenery: {
+			mark: '/brands/imaginetour-mark.png',
+			peak: '/brands/imaginetour-peak.png',
+			cut: '/brands/imaginetour-cut.svg',
+		},
 		contact: {
 			instagram: 'https://www.instagram.com/tour_imagine/',
 		},

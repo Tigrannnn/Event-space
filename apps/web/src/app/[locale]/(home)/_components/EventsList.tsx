@@ -194,6 +194,24 @@ export default function EventsList({
 		);
 	}
 
+	if (!filteredEvents.length && skin === 'ridge') {
+		return (
+			<div>
+				{filtersBar}
+				<div className="mx-auto max-w-[1280px] pt-8 pb-12">
+					<p className="text-3xl leading-tight font-medium tracking-tight text-gray-900">
+						{searchQuery ? translate('common.noEventsFound') : translate('common.noEventsYet')}
+					</p>
+					<p className="mt-3 max-w-xl text-lg text-gray-500">
+						{searchQuery
+							? `${translate('common.noEventsFound')}: "${searchQuery}". ${translate('common.noEventsSearchDescription')}`
+							: translate('common.noEventsDescription')}
+					</p>
+				</div>
+			</div>
+		);
+	}
+
 	if (!filteredEvents.length) {
 		return (
 			<div>

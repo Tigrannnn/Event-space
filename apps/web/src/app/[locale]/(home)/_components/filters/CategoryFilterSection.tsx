@@ -1,8 +1,9 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { Category, getCategoryTranslation } from '@event-space/shared';
 import { useTranslation } from '@/hooks/translation';
+import { ridgeTone } from '@/utils/ridge';
 import { useSkin } from '@/providers/BrandProvider';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/primitives/popover';
 import {
@@ -100,6 +101,11 @@ export function CategoryFilterSection({
 				<CategoryPill
 					key={category.id}
 					isActive={isActive}
+					style={
+						skin === 'ridge'
+							? ({ ...ridgeTone(category.slug), '--pill': 'var(--c)', '--pill-text': '#1b1b1a' } as CSSProperties)
+							: undefined
+					}
 					onClick={() => toggleCategory(category.slug)}
 					className={fullWidth ? 'w-full text-left' : undefined}
 				>

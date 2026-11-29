@@ -64,7 +64,7 @@ export function FiltersDrawer({
 			)}
 			<SheetContent
 				side="bottom"
-				className="flex max-h-[80vh] overflow-y-auto flex-col rounded-t-3xl border-t border-gray-200/80 bg-gray-50/95 p-0 shadow-lg backdrop-blur-md dark:border-gray-700/80 dark:bg-gray-900/95"
+				className="flex max-h-[80vh] overflow-y-auto flex-col rounded-t-3xl border-t border-gray-200/80 bg-gray-50/95 p-0 shadow-lg backdrop-blur-md in-data-[skin=ridge]:bg-white in-data-[skin=ridge]:md:mx-auto in-data-[skin=ridge]:md:max-w-xl dark:border-gray-700/80 dark:bg-gray-900/95"
 				showCloseButton
 			>
 				<SheetHeader className="border-b border-gray-200/70 px-4 py-4 dark:border-gray-700/70">
@@ -75,11 +75,16 @@ export function FiltersDrawer({
 
 				<SheetFooter className="flex-row items-center justify-between border-t border-gray-200/70 bg-white/90 px-4 py-4 dark:border-gray-700/70 dark:bg-gray-900/90">
 					{canReset && (
-						<Button type="button" variant="ghost" onClick={onReset}>
+						<Button type="button" variant="ghost"
+							className="in-data-[skin=ridge]:h-11 in-data-[skin=ridge]:rounded-full in-data-[skin=ridge]:px-5 in-data-[skin=ridge]:text-base"
+							onClick={onReset}
+						>
 							{translate('filters.reset')}
 						</Button>
 					)}
-					<Button type="button" className="ml-auto" onClick={onApply}>
+					<Button type="button" className="ml-auto in-data-[skin=ridge]:h-11 in-data-[skin=ridge]:rounded-full in-data-[skin=ridge]:px-6 in-data-[skin=ridge]:text-base"
+						onClick={onApply}
+					>
 						{applyLabel}
 					</Button>
 				</SheetFooter>

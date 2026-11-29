@@ -24,11 +24,11 @@ export default function LegalPageContent({ document }: LegalPageContentProps) {
 		</>
 	);
 
-	if (skin === 'minimal') {
+	if (skin === 'minimal' || skin === 'ridge') {
 		return (
 			<div className="min-h-full px-4 py-10 sm:py-16">
 				<div className="mx-auto max-w-2xl">
-					<h1 className="text-4xl leading-tight font-semibold tracking-tight text-gray-900 sm:text-5xl dark:text-white">
+					<h1 className="text-4xl leading-tight font-semibold tracking-tight text-gray-900 in-data-[skin=ridge]:font-medium sm:text-5xl dark:text-white">
 						{content.title}
 					</h1>
 					<p className="mt-3 text-sm text-gray-500 dark:text-gray-400">{translate('legal.updated')}</p>
@@ -39,7 +39,7 @@ export default function LegalPageContent({ document }: LegalPageContentProps) {
 					<div className="mt-10 divide-y divide-gray-200 border-t border-gray-200 dark:divide-neutral-800 dark:border-neutral-800">
 						{content.sections.map((section) => (
 							<section key={section.title} className="py-8">
-								<h2 className="text-xl font-semibold text-gray-900 dark:text-white">{section.title}</h2>
+								<h2 className="text-xl font-semibold text-gray-900 in-data-[skin=ridge]:text-2xl in-data-[skin=ridge]:font-medium dark:text-white">{section.title}</h2>
 								<div className="mt-3 flex flex-col gap-3">
 									{section.body.map((paragraph) => (
 										<p key={paragraph} className="leading-relaxed text-gray-600 dark:text-gray-300">

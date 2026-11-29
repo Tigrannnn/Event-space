@@ -5,6 +5,7 @@ import { localeIntl } from '@/lib/i18n/config';
 import {
     formatDateYear,
     formatDateShort,
+    formatDayMonth,
     formatDateTime,
     formatDuration,
     formatRelativeTime,
@@ -21,6 +22,7 @@ export function useFormatDate() {
 
     return {
         formatDateYear: (date: string | Date | null | undefined) => formatDateYear(date, intlLocale),
+        formatDayMonth: (date: string | Date | null | undefined) => formatDayMonth(date, intlLocale),
         formatDateShort: (date: string | Date | null | undefined) => formatDateShort(date, intlLocale),
         formatDateTime: (date: string | Date | null | undefined) => formatDateTime(date, intlLocale),
         formatTime: (date: string | Date | null | undefined) => formatTime(date, intlLocale),

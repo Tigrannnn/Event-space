@@ -1,11 +1,13 @@
 'use client';
 
 import { isFlatSkin } from '@/utils/skin';
+import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useTranslation } from '@/hooks/translation';
 import { useSkin } from '@/providers/BrandProvider';
 import { cn } from '@/utils/cn';
 import { Button } from '@/components/ui/primitives/button';
+import { CategoryPill, FilterTriggerButton } from '@/components/filters';
 import { HorizontalScroll } from '@/components/ui/HorizontalScroll';
 import { CategoryFilterSection } from './CategoryFilterSection';
 import { DateRangeFilterSection } from './DateRangeFilterSection';
@@ -29,11 +31,73 @@ export function EventsFiltersBar({
 	const isListing = skin === 'listing';
 	const isMarket = skin === 'market' || skin === 'drawer';
 	const isCapsule = skin === 'capsule';
+	const [isDrawerOpen, setDrawerOpen] = useState(false);
 	const hasActiveFilters = countActiveFilters(filters) > 0;
 
 	const handleReset = () => {
 		onFiltersChange(createEmptyFilters());
 	};
+
+	if (skin === 'ridge') {
+		const foldedCount =
+			(filters.guests ? 1 : 0) +
+			(filters.priceRange ? 1 : 0) +
+			(filters.difficulties?.length ? 1 : 0);
+
+		return (
+			<div className="mx-auto max-w-[1280px] pt-6 pb-2">
+				<HorizontalScroll className="min-h-11 items-center gap-2.5" fadeClassName="from-white">
+					<DateRangeFilterSection filters={filters} onFiltersChange={onFiltersChange} />
+
+					<div className="mx-1 h-6 w-px shrink-0 bg-gray-200" />
+
+					<CategoryPill
+						isActive={filters.categories.length === 0}
+						onClick={() => onFiltersChange({ ...filters, categories: [] })}
+					>
+						{translate('common.all')}
+					</CategoryPill>
+					{!isLoadingCategories && (
+						<CategoryFilterSection
+							categories={categories}
+							filters={filters}
+							onFiltersChange={onFiltersChange}
+						/>
+					)}
+					<FilterTriggerButton
+						showChevron={false}
+						isActive={foldedCount > 0}
+						onClick={() => setDrawerOpen(true)}
+					>
+						{foldedCount > 0
+							? `${translate('filters.filters')}: ${foldedCount}`
+							: translate('filters.filters')}
+					</FilterTriggerButton>
+
+					{hasActiveFilters && (
+						<button
+							type="button"
+							onClick={handleReset}
+							className="h-10 shrink-0 px-2 text-sm text-gray-500 underline underline-offset-4 hover:text-gray-900"
+						>
+							{translate('filters.reset')}
+						</button>
+					)}
+				</HorizontalScroll>
+
+				<EventsFiltersDrawer
+					categories={categories}
+					priceBounds={priceBounds}
+					filters={filters}
+					onFiltersChange={onFiltersChange}
+					isLoadingCategories={isLoadingCategories}
+					open={isDrawerOpen}
+					onOpenChange={setDrawerOpen}
+					showTrigger={false}
+				/>
+			</div>
+		);
+	}
 
 	if (isListing) {
 		// One row at every width, no drawer: the filters first, then the categories, each a plain

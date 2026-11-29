@@ -43,6 +43,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 	const isMarket = skin === 'market' || skin === 'drawer';
 	const isDrawer = skin === 'drawer';
 	const isCapsule = skin === 'capsule';
+	const isRidge = skin === 'ridge';
 	const cardClassName = isMinimal
 		? 'rounded-2xl border border-gray-200 bg-white p-6 shadow-lg dark:border-neutral-800 dark:bg-neutral-900'
 		: 'rounded-2xl border border-gray-100 bg-white p-5 shadow-xl sm:rounded-[2.5rem] sm:p-6 md:p-8 dark:border-gray-700 dark:bg-gray-800 dark:shadow-gray-900/50';
@@ -114,6 +115,14 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 
 	const eventIsAvailable = isEventAvailable(event);
 
+	if (!upcomingOccurrences.length && isRidge) {
+		return (
+			<div className="rounded-[28px] bg-gray-100 px-7 py-8 text-lg text-gray-900">
+				{translate('event.noUpcomingOccurrences')}
+			</div>
+		);
+	}
+
 	if (!upcomingOccurrences.length && isCapsule) {
 		return (
 			<div className="rounded-[2.5rem] bg-(--capsule-wash) px-6 py-10 text-center">
@@ -156,6 +165,63 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 			</div>
 		</div>
 	);
+
+	if (isRidge) {
+		return (
+			<div className="rounded-[28px] bg-gray-100 p-6 sm:p-7">
+				<p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 tabular-nums">
+					<span className="text-[31px] leading-tight font-medium tracking-tight text-gray-900">
+						{formatCurrency(quote.unitPrice)}
+					</span>
+					{quote.discountPercent > 0 && (
+						<>
+							<s className="text-lg text-gray-500">{formatCurrency(quote.baseUnitPrice)}</s>
+							<span className="text-lg font-medium text-red-500">
+								{translate('event.discountOff', { percent: quote.discountPercent })}
+							</span>
+						</>
+					)}
+					<span className="text-base text-gray-500">{translate('event.perPerson')}</span>
+				</p>
+
+				<div className="mt-5">
+					<OccurrencePicker
+						occurrences={upcomingOccurrences}
+						selectedId={selectedOccurrence?.id}
+						onSelect={setSelectedOccId}
+						price={event.price}
+						isBooked={isOccurrenceBooked}
+					/>
+				</div>
+
+				<div className="mt-5">
+					{!eventIsAvailable ? (
+						<p className="text-center text-base text-gray-500">{translate('event.eventEnded')}</p>
+					) : isUserLoading || isMyBookingsLoading ? (
+						<Skeleton className="h-[52px] w-full rounded-full" />
+					) : hasBooking ? (
+						<div className="flex flex-col gap-2">
+							<Button variant="primary" className="w-full" onClick={handleViewBooking}>
+								{translate('event.viewMyBooking')}
+							</Button>
+							<Button
+								variant="secondary"
+								className="w-full in-data-[skin=ridge]:bg-white"
+								onClick={handleBookClick}
+							>
+								{translate('event.bookAnotherSpot')}
+							</Button>
+						</div>
+					) : (
+						<Button variant="primary" className="w-full" onClick={handleBookClick} disabled={isSoldOut}>
+							{isSoldOut ? translate('event.noSpotsLeft') : translate('event.countMeIn')}
+						</Button>
+					)}
+					<TimeZoneNote className="mt-3 justify-center" />
+				</div>
+			</div>
+		);
+	}
 
 	if (isSoft) {
 		return (

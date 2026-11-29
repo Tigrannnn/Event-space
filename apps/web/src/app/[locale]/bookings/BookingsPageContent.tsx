@@ -30,7 +30,7 @@ export default function BookingsPageContent() {
 	const navigation = useLocalizedNavigation();
 	const skin = useSkin();
 	const isListing = skin === 'listing';
-	const isMinimal = skin === 'minimal';
+	const isMinimal = skin === 'minimal' || skin === 'ridge';
 	const isSoft = skin === 'soft';
 	const isMarket = skin === 'market';
 	const isDrawer = skin === 'drawer';

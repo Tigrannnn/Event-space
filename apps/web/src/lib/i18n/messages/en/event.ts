@@ -38,4 +38,9 @@ export const event = {
 	reviewsCount: 'Reviews: {count}',
 	nextDeparture: 'Next departure',
 	viewDetailsFor: 'View details: {title}',
+	alsoDates: '{date} and {count} more',
+	newDatesSoon: 'New dates soon',
+	countMeIn: 'Count me in',
+	allTours: 'All tours',
+	showAllDates: 'All dates: {count}',
 };

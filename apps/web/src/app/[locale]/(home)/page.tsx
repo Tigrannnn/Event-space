@@ -10,7 +10,8 @@ import { getRequestLocale, localeAlternates, requestLocaleUrl } from '@/lib/seo'
 import { buildWebSiteJsonLd, serializeJsonLd } from '@/lib/structured-data';
 import { serverFetch } from '@/lib/server.api';
 import type { PaginatedEventsResponse } from '@/features/events/api/events.api';
-import { BannerCarousel } from '@/features/banners';
+import { RidgeHomePanel } from '@/components/shared/Ridge';
+import { BannerCarousel, BannerStrip } from '@/features/banners';
 import type { Banner } from '@event-space/shared';
 import { parseFiltersFromSearchParams } from './_components/filters/filter-utils';
 import { buildEventsApiUrl } from './_components/filters/catalogue-url';
@@ -65,6 +66,7 @@ interface HomePageProps {
 export default async function Home({ searchParams }: HomePageProps) {
 	const locale = await getRequestLocale();
 	const brand = getBrandForHost((await headers()).get('host'));
+	const isRidge = brand.skin === 'ridge';
 	const siteJsonLd = buildWebSiteJsonLd(brand.name, await requestLocaleUrl(locale));
 	const params = await searchParams;
 	const searchQuery = params.search || '';
@@ -103,7 +105,10 @@ export default async function Home({ searchParams }: HomePageProps) {
 			/>
 			<h1 className="sr-only">{translate(locale, 'common.homeHeading')}</h1>
 
-			{banners.length > 0 && <BannerCarousel banners={banners} />}
+			{isRidge && <RidgeHomePanel />}
+
+			{banners.length > 0 &&
+				(isRidge ? <BannerStrip banners={banners} /> : <BannerCarousel banners={banners} />)}
 
 			<Suspense
 				fallback={
