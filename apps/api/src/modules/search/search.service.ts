@@ -10,6 +10,7 @@ import {
 	EventStatusEnum,
 	SEARCH_QUERY_MAX_LENGTH,
 	SEARCH_QUERY_MIN_LENGTH,
+	eventPricing,
 } from '@event-space/shared';
 import { PrismaService } from '@infra/prisma/prisma.service';
 import { eventMatchesSearch, parseSearchQuery } from '../event/event-search.util';
@@ -181,7 +182,7 @@ export class SearchService {
 				occurrences: {
 					where: { date: { gt: new Date() }, status: EventOccurrenceStatusEnum.enum.ACTIVE },
 					orderBy: { date: 'asc' },
-					select: { date: true },
+					select: { date: true, discountPercent: true },
 				},
 			},
 			orderBy: { id: 'asc' },
@@ -189,9 +190,15 @@ export class SearchService {
 	}
 
 	private toSuggestedEvent(event: SuggestRow): SearchSuggestedEvent {
+		const pricing = eventPricing({
+			price: Number(event.price),
+			occurrences: event.occurrences,
+		});
+
 		return {
 			id: event.id,
-			price: Number(event.price),
+			price: pricing.fromPrice,
+			discountPercent: pricing.maxDiscountPercent,
 			imageUrl: event.images[0]?.url ?? null,
 			nextDate: event.occurrences[0]?.date ?? null,
 			translations: event.translations.map(({ locale, title, location }) => ({

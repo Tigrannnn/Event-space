@@ -4,13 +4,16 @@ const translations = (title: string) => [
 	{ locale: 'ru', title, location: 'Армения', description: '' },
 ];
 
-const event = (id: string, title: string) => ({
+const event = (id: string, title: string, discounts: (number | null)[] = [null]) => ({
 	id,
 	price: 5000,
 	translations: translations(title),
 	images: [{ url: `https://img/${id}.jpg` }],
 	category: { translations: [{ locale: 'ru', name: 'Походы' }] },
-	occurrences: [{ date: new Date('2030-01-01T08:00:00Z') }],
+	occurrences: discounts.map((discountPercent, index) => ({
+		date: new Date(Date.UTC(2030, 0, index + 1, 8)),
+		discountPercent,
+	})),
 });
 
 function build(options: {
@@ -58,6 +61,17 @@ describe('search suggestions', () => {
 
 		expect(result.events.map((item) => item.id)).toEqual(['b']);
 		expect(result.events[0]).toMatchObject({ price: 5000, imageUrl: 'https://img/b.jpg' });
+	});
+
+	it('gives the cheapest upcoming price and the discount behind it', async () => {
+		const { service } = build({
+			events: [event('a', 'Гарни', [null, 20, 10]), event('b', 'Гарни и Гегард')],
+		});
+		const result = await service.suggest('гарни');
+		const byId = new Map(result.events.map((item) => [item.id, item]));
+
+		expect(byId.get('a')).toMatchObject({ price: 4000, discountPercent: 20 });
+		expect(byId.get('b')).toMatchObject({ price: 5000, discountPercent: 0 });
 	});
 
 	it('suggests a category by its name', async () => {

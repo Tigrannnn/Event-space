@@ -224,8 +224,15 @@ export function SearchDropdown({ box }: { box: SearchBox }) {
 		const event: SearchSuggestedEvent = item.event;
 		const title = pickName(event.translations, locale, (t) => t.title);
 		const place = pickName(event.translations, locale, (t) => t.location);
+		const isDiscounted = event.discountPercent > 0;
+		const price = `${isDiscounted ? `${translate('event.priceFrom')} ` : ''}${formatCurrency(event.price)}`;
+		const discount = isDiscounted && (
+			<span className={cn('font-medium text-red-500 tabular-nums', !isRidge && 'text-xs')}>
+				{translate('event.discountOff', { percent: event.discountPercent })}
+			</span>
+		);
 		const meta = isRidge
-			? [event.nextDate ? formatDayMonth(event.nextDate) : '', formatCurrency(event.price)]
+			? [event.nextDate ? formatDayMonth(event.nextDate) : '', price]
 			: [place, event.nextDate ? formatDateShort(event.nextDate) : ''];
 
 		return (
@@ -245,9 +252,15 @@ export function SearchDropdown({ box }: { box: SearchBox }) {
 					</span>
 					<span className={cn('block truncate', look.meta)}>
 						{meta.filter(Boolean).join(isRidge ? ', ' : ' · ')}
+						{isRidge && isDiscounted && <> {discount}</>}
 					</span>
 				</span>
-				{!isRidge && <span className={look.price}>{formatCurrency(event.price)}</span>}
+				{!isRidge && (
+					<span className="flex shrink-0 flex-col items-end">
+						<span className={look.price}>{price}</span>
+						{discount}
+					</span>
+				)}
 			</Row>
 		);
 	};

@@ -12,6 +12,7 @@ export type RecordSearchQueryData = z.infer<typeof RecordSearchQuerySchema>;
 export const SearchSuggestedEventSchema = z.object({
 	id: z.string(),
 	price: z.coerce.number(),
+	discountPercent: z.number().int().default(0),
 	imageUrl: z.string().nullable(),
 	nextDate: z.coerce.date().nullable(),
 	translations: z.array(z.object({ locale: z.string(), title: z.string(), location: z.string() })),
