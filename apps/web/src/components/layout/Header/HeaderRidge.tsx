@@ -1,9 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import Link from 'next/link';
 import { Search, X } from 'lucide-react';
 import { localizePath } from '@/lib/i18n/config';
+import { useCategories } from '@/features/categories/hooks/useCategories';
 import { ModalType } from '@/stores';
 import { SEARCH_FIELD_DIM, SEARCH_INPUT_PROPS, SearchDropdown } from '@/features/search';
 import LanguageMenu from '@/components/ui/LanguageSwitcher/LanguageMenu';
@@ -17,7 +19,10 @@ const navLink =
 const pill =
 	'flex h-11 items-center rounded-full bg-gray-100 px-5 text-base font-medium whitespace-nowrap text-gray-900 transition-colors hover:bg-gray-200';
 
+const SEARCH_LIMITS = { historyLimit: 3, recommendedLimit: 3, toursLimit: 4 };
+
 export default function HeaderRidge() {
+	const { data: categories } = useCategories();
 	const {
 		navigation,
 		translate,
@@ -34,16 +39,27 @@ export default function HeaderRidge() {
 		handleSubmitSearch,
 		handleKeyDown,
 		searchBox,
-	} = useHeaderControls();
+	} = useHeaderControls({ ...SEARCH_LIMITS, categories });
 	const [isSearchShown, setSearchShown] = useState(false);
+	const inputRef = useRef<HTMLInputElement>(null);
 	const isFieldShown = isSearchShown || Boolean(inputValue);
+
+	const toggleSearch = () => {
+		if (isFieldShown) {
+			setSearchShown(false);
+			return;
+		}
+		flushSync(() => setSearchShown(true));
+		inputRef.current?.focus();
+		searchBox.setOpen(true);
+	};
 
 	const count = (value: number) =>
 		value > 0 && <span className="text-gray-500 tabular-nums">{value}</span>;
 
 	return (
 		<header className="relative z-40 bg-white px-4 sm:px-6 lg:px-8">
-			<div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-2 gap-y-2 py-3">
+			<div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center gap-x-2 gap-y-2 py-3 md:flex-nowrap">
 				<Link
 					href={localizePath('/', navigation.locale)}
 					className="mr-auto flex min-w-0 items-center gap-3 text-lg font-medium text-gray-900 sm:text-xl"
@@ -57,18 +73,20 @@ export default function HeaderRidge() {
 				<div
 					ref={searchBox.containerRef}
 					className={cn(
-						'relative order-last w-full items-center md:order-none md:flex md:w-64 lg:w-80',
+						'relative order-last w-full items-center motion-reduce:transition-none md:order-none md:ml-4 md:flex md:w-auto md:min-w-0 md:flex-1 md:transition-[max-width] md:duration-300 md:ease-out',
 						isFieldShown ? 'flex' : 'hidden',
+						searchBox.open ? 'md:max-w-[560px]' : 'md:max-w-[360px]',
 					)}
 				>
 					<div
 						className={cn(
-							'flex h-11 w-full items-center rounded-full bg-gray-100 pr-1.5 pl-5',
+							'flex h-[50px] w-full items-center rounded-full bg-gray-100 pr-2 pl-6',
 							searchBox.open && SEARCH_FIELD_DIM,
 						)}
 					>
 						<input
 							{...SEARCH_INPUT_PROPS}
+							ref={inputRef}
 							value={inputValue}
 							onChange={(event) => {
 								setInputValue(event.target.value);
@@ -77,7 +95,7 @@ export default function HeaderRidge() {
 							onFocus={() => searchBox.setOpen(true)}
 							onKeyDown={handleKeyDown}
 							placeholder={translate('header.searchPlaceholder')}
-							className="min-w-0 flex-1 bg-transparent text-base text-gray-900 placeholder-gray-500 focus:outline-none"
+							className="min-w-0 flex-1 bg-transparent text-[17px] text-gray-900 placeholder-gray-500 focus:outline-none"
 						/>
 						{inputValue && (
 							<button
@@ -103,16 +121,23 @@ export default function HeaderRidge() {
 
 				<button
 					type="button"
-					onClick={() => setSearchShown((shown) => !shown)}
+					onClick={toggleSearch}
 					aria-label={translate('header.search')}
 					aria-expanded={isFieldShown}
 					className="flex size-10 items-center justify-center rounded-full text-gray-900 hover:bg-gray-100 md:hidden"
 				>
 					<Search className="size-5" strokeWidth={1.75} />
 				</button>
-				<LanguageMenu />
+				<div className={cn(searchBox.open && 'md:max-xl:hidden')}>
+					<LanguageMenu />
+				</div>
 
-				<nav className="hidden shrink-0 items-center gap-1 md:flex">
+				<nav
+					className={cn(
+						'hidden shrink-0 items-center gap-1 md:flex',
+						searchBox.open && 'md:max-xl:hidden',
+					)}
+				>
 					{!isHydrated || isUserLoading ? (
 						<AuthSkeleton hint={authHint} />
 					) : user ? (

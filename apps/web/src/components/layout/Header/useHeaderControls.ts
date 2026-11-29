@@ -11,10 +11,10 @@ import { useAuthHint } from '@/hooks/authHint/useAuthHint';
 import { useLocalizedNavigation } from '@/lib/i18n/navigation';
 import { useTranslation } from '@/hooks/translation';
 import { useBrand } from '@/providers/BrandProvider';
-import { useRecordSearchQuery, useSearchBox } from '@/features/search';
+import { useRecordSearchQuery, useSearchBox, type SearchOffer } from '@/features/search';
 
 /** What every header variant needs: the search box, the signed-in visitor and their counters. */
-export function useHeaderControls() {
+export function useHeaderControls(searchOffer?: SearchOffer) {
 	const navigation = useLocalizedNavigation();
 	const searchParams = useSearchParams();
 	const urlSearchQuery = searchParams.get('search') || '';
@@ -54,6 +54,7 @@ export function useHeaderControls() {
 		value: inputValue,
 		setValue: setInputValue,
 		submit: submitSearch,
+		...searchOffer,
 	});
 
 	return {

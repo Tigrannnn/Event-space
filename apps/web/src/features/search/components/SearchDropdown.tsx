@@ -10,6 +10,7 @@ import { useFormatCurrency, useFormatDate } from '@/hooks/format';
 import { EventImageWithFallback } from '@/features/events/components/EventImage';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { cn } from '@/utils/cn';
+import { ridgeTone } from '@/utils/ridge';
 import type { SearchBox, SearchItem } from '../hooks/useSearchBox';
 
 interface Look {
@@ -23,6 +24,7 @@ interface Look {
 	price: string;
 	icon: string;
 	remove: string;
+	thumbSize?: string;
 }
 
 const LOOK: Record<BrandSkin, Look> = {
@@ -114,13 +116,14 @@ const LOOK: Record<BrandSkin, Look> = {
 			'rounded-full p-1.5 text-gray-400 hover:bg-gray-200 hover:text-gray-700 dark:hover:bg-neutral-700 dark:hover:text-white',
 	},
 	ridge: {
-		panel: 'overflow-hidden rounded-[26px] bg-white p-2 shadow-xl ring-1 ring-gray-200',
-		heading: 'px-4 pt-3 pb-1.5 text-sm text-gray-500',
-		row: 'flex w-full cursor-pointer items-center gap-3 rounded-[18px] px-2 py-1.5 text-left',
+		panel: 'rounded-[30px] bg-white p-3 shadow-xl',
+		heading: 'px-3 pt-4 pb-2 text-base text-gray-500',
+		row: 'flex min-h-12 w-full cursor-pointer items-center gap-4 rounded-[22px] p-2.5 text-left',
 		rowActive: 'bg-gray-100',
-		thumb: 'rounded-[14px]',
-		title: 'text-base font-medium text-gray-900',
-		meta: 'text-sm text-gray-500',
+		thumb: 'rounded-[16px]',
+		thumbSize: 'size-16',
+		title: 'text-lg leading-snug font-medium text-gray-900',
+		meta: 'text-base text-gray-500 tabular-nums',
 		price: 'text-base whitespace-nowrap text-gray-900 tabular-nums',
 		icon: 'text-gray-400',
 		remove: 'rounded-full p-1.5 text-gray-400 hover:bg-gray-200 hover:text-gray-900',
@@ -150,7 +153,7 @@ function PlaceholderRows({ look }: { look: Look }) {
 			</div>
 			{Array.from({ length: PLACEHOLDER_ROWS }, (_, index) => (
 				<div key={index} className={cn(look.row, 'cursor-default')}>
-					<Skeleton className={cn('size-11 shrink-0', look.thumb)} />
+					<Skeleton className={cn('shrink-0', look.thumbSize ?? 'size-11', look.thumb)} />
 					<span className="flex min-w-0 flex-1 flex-col gap-2">
 						<Skeleton className="h-3.5 w-3/5" />
 						<Skeleton className="h-3 w-2/5" />
@@ -211,7 +214,8 @@ export function SearchDropdown({ box }: { box: SearchBox }) {
 	const translate = useTranslation();
 	const locale = translate.locale;
 	const formatCurrency = useFormatCurrency();
-	const { formatDateShort } = useFormatDate();
+	const { formatDateShort, formatDayMonth } = useFormatDate();
+	const isRidge = skin === 'ridge';
 
 	if (!box.open) return null;
 	if (box.items.length === 0 && !box.isLoading) return <SearchClickCatcher box={box} skin={skin} />;
@@ -220,33 +224,39 @@ export function SearchDropdown({ box }: { box: SearchBox }) {
 		const event: SearchSuggestedEvent = item.event;
 		const title = pickName(event.translations, locale, (t) => t.title);
 		const place = pickName(event.translations, locale, (t) => t.location);
-		const meta = [place, event.nextDate ? formatDateShort(event.nextDate) : ''].filter(Boolean);
+		const meta = isRidge
+			? [event.nextDate ? formatDayMonth(event.nextDate) : '', formatCurrency(event.price)]
+			: [place, event.nextDate ? formatDateShort(event.nextDate) : ''];
 
 		return (
 			<Row key={item.key} look={look} box={box} item={item} index={index}>
 				<span
 					className={cn(
-						'relative h-11 w-11 shrink-0 overflow-hidden bg-gray-100 dark:bg-gray-700',
+						'relative shrink-0 overflow-hidden bg-gray-100 dark:bg-gray-700',
+						look.thumbSize ?? 'h-11 w-11',
 						look.thumb,
 					)}
 				>
 					<EventImageWithFallback src={event.imageUrl ?? ''} alt={title} />
 				</span>
 				<span className="min-w-0 flex-1">
-					<span className={cn('block truncate', look.title)}>
+					<span className={cn(isRidge ? 'line-clamp-2' : 'block truncate', look.title)}>
 						{box.typing ? highlight(title, box.text) : title}
 					</span>
-					<span className={cn('block truncate', look.meta)}>{meta.join(' · ')}</span>
+					<span className={cn('block truncate', look.meta)}>
+						{meta.filter(Boolean).join(isRidge ? ', ' : ' · ')}
+					</span>
 				</span>
-				<span className={look.price}>{formatCurrency(event.price)}</span>
+				{!isRidge && <span className={look.price}>{formatCurrency(event.price)}</span>}
 			</Row>
 		);
 	};
 
-	const sections: { heading?: string; rows: ReactNode[] }[] = [];
+	const hasHistory = box.items.some((item) => item.kind === 'history');
+	const sections: { heading?: string; rows: ReactNode[]; isPills?: boolean }[] = [];
 	const push = (heading: string | undefined, node: ReactNode) => {
 		const last = sections[sections.length - 1];
-		if (last && last.heading === heading) last.rows.push(node);
+		if (last && !last.isPills && last.heading === heading) last.rows.push(node);
 		else sections.push({ heading, rows: [node] });
 	};
 
@@ -276,9 +286,35 @@ export function SearchDropdown({ box }: { box: SearchBox }) {
 			);
 		} else if (item.kind === 'event') {
 			push(
-				box.typing ? translate('search.tours') : translate('search.recommended'),
+				!box.typing
+					? translate('search.recommended')
+					: isRidge && !hasHistory
+						? undefined
+						: translate('search.tours'),
 				eventRow(item, index),
 			);
+		} else if (item.kind === 'category' && isRidge) {
+			const pill = (
+				<button
+					key={item.key}
+					type="button"
+					role="option"
+					aria-selected={box.activeIndex === index}
+					tabIndex={-1}
+					onMouseEnter={() => box.setActiveIndex(index)}
+					onClick={() => box.choose(item)}
+					style={ridgeTone(item.category.slug)}
+					className={cn(
+						'cursor-pointer rounded-full bg-(--c) px-5 py-2 text-base font-medium text-gray-900',
+						box.activeIndex === index && 'ring-2 ring-gray-900 ring-inset',
+					)}
+				>
+					{pickName(item.category.translations, locale, (t) => t.name)}
+				</button>
+			);
+			const last = sections[sections.length - 1];
+			if (last?.isPills) last.rows.push(pill);
+			else sections.push({ rows: [pill], isPills: true });
 		} else if (item.kind === 'category') {
 			push(
 				translate('search.categories'),
@@ -325,7 +361,11 @@ export function SearchDropdown({ box }: { box: SearchBox }) {
 				{sections.map((section, index) => (
 					<div key={`${section.heading ?? 'tail'}-${index}`}>
 						{section.heading && <p className={look.heading}>{section.heading}</p>}
-						{section.rows}
+						{section.isPills ? (
+							<div className="flex flex-wrap gap-2 p-2">{section.rows}</div>
+						) : (
+							section.rows
+						)}
 					</div>
 				))}
 			</div>

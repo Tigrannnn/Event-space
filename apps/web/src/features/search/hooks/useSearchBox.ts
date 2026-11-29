@@ -80,7 +80,14 @@ function usePrefetchEmptyField(userId: string | undefined) {
 	}, [queryClient, userId]);
 }
 
-interface UseSearchBoxParams {
+export interface SearchOffer {
+	historyLimit?: number;
+	recommendedLimit?: number;
+	toursLimit?: number;
+	categories?: SearchSuggestedCategory[];
+}
+
+interface UseSearchBoxParams extends SearchOffer {
 	value: string;
 	setValue: (value: string) => void;
 	submit: (value: string) => void;
@@ -91,7 +98,15 @@ interface UseSearchBoxParams {
  * recommended tours while the field is empty, matching tours and categories while it is not),
  * which row the arrow keys are on, and what each row does when chosen.
  */
-export function useSearchBox({ value, setValue, submit }: UseSearchBoxParams) {
+export function useSearchBox({
+	value,
+	setValue,
+	submit,
+	historyLimit,
+	recommendedLimit,
+	toursLimit,
+	categories,
+}: UseSearchBoxParams) {
 	const navigation = useLocalizedNavigation();
 	const { data: user } = useCurrentUser();
 	usePrefetchEmptyField(user?.id);
@@ -145,12 +160,17 @@ export function useSearchBox({ value, setValue, submit }: UseSearchBoxParams) {
 	const items = useMemo<SearchItem[]>(() => {
 		if (!typing) {
 			return [
-				...(user ? (history.data ?? []) : []).map((entry): SearchItem => ({
+				...(categories ?? []).map((category): SearchItem => ({
+					kind: 'category',
+					key: `c-${category.slug}`,
+					category,
+				})),
+				...(user ? (history.data ?? []).slice(0, historyLimit) : []).map((entry): SearchItem => ({
 					kind: 'history',
 					key: `h-${entry.id}`,
 					history: entry,
 				})),
-				...(recommended.data ?? []).map((event): SearchItem => ({
+				...(recommended.data ?? []).slice(0, recommendedLimit).map((event): SearchItem => ({
 					kind: 'event',
 					key: `r-${event.id}`,
 					event,
@@ -158,25 +178,43 @@ export function useSearchBox({ value, setValue, submit }: UseSearchBoxParams) {
 			];
 		}
 
+		const tourItems = (suggestions.data?.events ?? []).slice(0, toursLimit).map(
+			(event): SearchItem => ({
+				kind: 'event',
+				key: `e-${event.id}`,
+				event,
+			}),
+		);
+		const categoryItems = (suggestions.data?.categories ?? []).map(
+			(category): SearchItem => ({
+				kind: 'category',
+				key: `c-${category.slug}`,
+				category,
+			}),
+		);
+
 		return [
 			...matchingHistory.map((entry): SearchItem => ({
 				kind: 'history',
 				key: `h-${entry.id}`,
 				history: entry,
 			})),
-			...(suggestions.data?.events ?? []).map((event): SearchItem => ({
-				kind: 'event',
-				key: `e-${event.id}`,
-				event,
-			})),
-			...(suggestions.data?.categories ?? []).map((category): SearchItem => ({
-				kind: 'category',
-				key: `c-${category.slug}`,
-				category,
-			})),
+			...(categories ? [...categoryItems, ...tourItems] : [...tourItems, ...categoryItems]),
 			{ kind: 'submit', key: 'submit', query: text },
 		];
-	}, [typing, user, history.data, matchingHistory, recommended.data, suggestions.data, text]);
+	}, [
+		typing,
+		user,
+		history.data,
+		matchingHistory,
+		recommended.data,
+		suggestions.data,
+		text,
+		historyLimit,
+		recommendedLimit,
+		toursLimit,
+		categories,
+	]);
 
 	useEffect(() => {
 		setActiveIndex(-1);
