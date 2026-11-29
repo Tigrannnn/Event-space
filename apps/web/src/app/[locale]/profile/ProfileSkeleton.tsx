@@ -79,20 +79,37 @@ function ProfileSkeletonMinimal() {
 }
 
 function ProfileSkeletonListing() {
+	const onBar = 'bg-white/25 in-data-[skin=listing]:dark:bg-white/25';
+
 	return (
-		<div>
-			<div className="bg-primary/80">
-				<div className="mx-auto flex max-w-[1336px] items-center gap-4 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-					<Skeleton className="size-16 shrink-0 rounded-md bg-white/30 sm:size-20" />
-					<div className="w-full space-y-2">
-						<Skeleton className="h-8 w-2/3 rounded bg-white/30 sm:w-64" />
-						<Skeleton className="h-5 w-3/4 rounded bg-white/30 sm:w-72" />
+		<div className="pb-24 md:pb-10">
+			<div className="bg-(--brand-bar)">
+				<div className="mx-auto flex max-w-[1336px] flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:px-6 sm:py-8 lg:px-8">
+					<Skeleton className={`size-16 shrink-0 rounded-md sm:size-20 ${onBar}`} />
+					<div className="min-w-0 flex-1 space-y-2.5">
+						<Skeleton className={`h-7 w-56 max-w-full rounded ${onBar}`} />
+						<Skeleton className={`h-4 w-72 max-w-full rounded ${onBar}`} />
+						<Skeleton className={`h-5 w-24 rounded ${onBar}`} />
+					</div>
+					<div className="flex items-center justify-center gap-2 rounded-md border border-white/30 px-4 py-2">
+						<Skeleton className={`size-4 rounded ${onBar}`} />
+						<Skeleton className={`my-1 h-3 w-14 rounded ${onBar}`} />
 					</div>
 				</div>
 			</div>
 			<div className="mx-auto grid max-w-[1336px] grid-cols-1 gap-4 px-4 py-6 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:px-8">
 				{[1, 2, 3].map((i) => (
-					<Skeleton key={i} className="h-[5.5rem] rounded-lg" />
+					<div
+						key={i}
+						className="flex items-center gap-4 rounded-lg border border-gray-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900"
+					>
+						<Skeleton className="size-11 shrink-0 rounded-md" />
+						<div className="min-w-0 flex-1 space-y-2.5 py-1">
+							<Skeleton className="h-4 w-1/2 rounded" />
+							<Skeleton className="h-3.5 w-4/5 rounded" />
+						</div>
+						<Skeleton className="size-5 shrink-0 rounded" />
+					</div>
 				))}
 			</div>
 		</div>

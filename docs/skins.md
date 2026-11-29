@@ -150,6 +150,7 @@
 | `components/ui/LanguageSwitcher/LanguageCode.tsx` (новый) | язык: квадрат с кодом `RU`, в меню строки «код + название» |
 | `components/layout/Header/ContactIcons.tsx` | проп `square`: контакты квадратными кнопками с рамкой (шапка и футер `listing`) |
 | `components/layout/Header/HeaderListing.tsx` | «Избранное» и «Брони» значком над подписью |
+| Заглушки загрузки `listing` | `AuthSkeletonListing.tsx` (вход, регистрация и профиль в шапке: ширина берётся из настоящих подписей, поэтому шапка не прыгает), `BookingCardSkeletonListing.tsx` (брони и страница брони по ссылке), `ListingCategoriesSkeleton` в `EventsFiltersBarSkeleton.tsx`; избранное, профиль, страница тура и форма отзыва в своих файлах скелетонов. На синих полосах блоки белые полупрозрачные |
 | `components/ui/Modal/Modal.tsx`, `ModalHeader`, `ModalCloseButton` | цветная верхняя кромка, заголовок слева с линией под ним, квадратная кнопка закрытия |
 | `app/[locale]/not-found.tsx` | у каждого скина своя 404: классическая, левая тихая надпись у `minimal`, карточка с двумя кнопками у `listing` |
 

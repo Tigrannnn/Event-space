@@ -42,7 +42,7 @@ export default function EventCardListing({ event }: EventCardProps) {
 	const control = !eventIsAvailable ? (
 		<span className="text-sm font-medium text-gray-400">{translate('event.eventEndedButton')}</span>
 	) : isUserLoading || (isMyBookingsLoading && user) ? (
-		<Skeleton className="h-10 w-full rounded-md sm:w-40" />
+		<Skeleton className="h-10 w-full rounded-md" />
 	) : hasBooking ? (
 		<div className="relative z-20 flex w-full items-center gap-2">
 			<Link

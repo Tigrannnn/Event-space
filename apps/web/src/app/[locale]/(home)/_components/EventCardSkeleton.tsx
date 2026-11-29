@@ -75,15 +75,29 @@ export default function EventCardSkeleton() {
 	if (skin === 'listing') {
 		return (
 			<div className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white sm:flex-row dark:border-neutral-800 dark:bg-neutral-900">
-				<Skeleton className="aspect-video w-full rounded-none sm:aspect-auto sm:min-h-52 sm:w-64 lg:w-80" />
-				<div className="flex flex-1 flex-col gap-3 p-4">
-					<Skeleton className="h-6 w-3/4 rounded" />
-					<Skeleton className="h-4 w-1/2 rounded" />
-					<Skeleton className="h-4 w-2/5 rounded" />
-					<Skeleton className="mt-auto h-5 w-32 rounded" />
+				<div className="relative aspect-video w-full shrink-0 sm:aspect-auto sm:min-h-52 sm:w-64 lg:w-80">
+					<Skeleton className="absolute inset-0 rounded-none" />
+					<div className="absolute top-2.5 right-2.5 size-9 rounded-md border border-gray-300 bg-white dark:border-neutral-700 dark:bg-neutral-900" />
 				</div>
-				<div className="flex flex-col justify-end gap-3 border-t border-gray-200 p-4 sm:w-52 sm:border-t-0 sm:border-l lg:w-60 dark:border-neutral-800">
-					<Skeleton className="ml-auto h-7 w-28 rounded" />
+				<div className="flex min-w-0 flex-1 flex-col gap-3 p-4">
+					<div className="flex items-start justify-between gap-3">
+						<Skeleton className="h-6 w-3/5 rounded" />
+						<Skeleton className="size-8 shrink-0 rounded-md rounded-bl-none" />
+					</div>
+					<div className="flex items-center gap-1.5">
+						<Skeleton className="size-4 shrink-0 rounded" />
+						<Skeleton className="h-3.5 w-1/2 rounded" />
+					</div>
+					<div className="flex items-center gap-1.5">
+						<Skeleton className="size-4 shrink-0 rounded" />
+						<Skeleton className="h-3.5 w-2/5 rounded" />
+					</div>
+				</div>
+				<div className="flex shrink-0 flex-col justify-end gap-3 border-t border-gray-200 p-4 sm:w-52 sm:border-t-0 sm:border-l lg:w-60 dark:border-neutral-800">
+					<div className="flex flex-col items-end gap-2">
+						<Skeleton className="h-6 w-32 rounded" />
+						<Skeleton className="h-3 w-12 rounded" />
+					</div>
 					<Skeleton className="h-10 w-full rounded-md" />
 				</div>
 			</div>

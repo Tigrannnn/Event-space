@@ -416,7 +416,7 @@ export default function ProfileContent({ initialUser }: ProfileContentProps) {
 		if (isListing) {
 			return (
 				<div className="pb-24 md:pb-10">
-					<div className="bg-primary text-white">
+					<div className="bg-(--brand-bar) text-white">
 						<div className="mx-auto flex max-w-[1336px] flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:px-6 sm:py-8 lg:px-8">
 							<div className="text-primary flex size-16 shrink-0 items-center justify-center rounded-md bg-white text-2xl font-bold sm:size-20 sm:text-3xl">
 								{initial}

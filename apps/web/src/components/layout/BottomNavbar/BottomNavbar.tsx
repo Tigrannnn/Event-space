@@ -158,7 +158,17 @@ export default function BottomNavbar() {
 					);
 				})}
 
-				{isUserLoading && <NavSkeleton count={skeletonCount} className={itemClassName(false)} />}
+				{isUserLoading && (
+					<NavSkeleton
+						count={skeletonCount}
+						className={itemClassName(false)}
+						{...(isListing && {
+							iconClassName: 'size-6 rounded bg-white/25 in-data-[skin=listing]:dark:bg-white/25',
+							labelClassName:
+								'my-[3px] h-2.5 w-12 rounded-sm bg-white/25 in-data-[skin=listing]:dark:bg-white/25',
+						})}
+					/>
+				)}
 
 				{!isUserLoading &&
 					(user ? (

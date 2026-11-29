@@ -37,18 +37,42 @@ function EventsFiltersBarSkeletonMinimal() {
 	);
 }
 
+function ListingFilterSkeleton({ bar }: { bar: string }) {
+	return (
+		<div className="flex h-10 shrink-0 items-center gap-2 rounded-md border border-gray-300 bg-white px-4 dark:border-neutral-700 dark:bg-neutral-950">
+			<Skeleton className="size-4 rounded" />
+			<Skeleton className={`h-3.5 rounded ${bar}`} />
+			<Skeleton className="ml-2 size-3 rounded" />
+		</div>
+	);
+}
+
 function EventsFiltersBarSkeletonListing() {
 	return (
 		<div className="-mx-4 mb-4 border-b border-gray-200 bg-white px-4 py-2.5 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 dark:border-neutral-800 dark:bg-neutral-950">
-			<div className="mx-auto flex min-h-11 max-w-[1336px] items-center gap-3 overflow-x-auto">
-				<Skeleton className="h-10 w-28 shrink-0 rounded-md" />
-				<Skeleton className="h-10 w-24 shrink-0 rounded-md" />
-				<Skeleton className="h-10 w-32 shrink-0 rounded-md" />
-				<Skeleton className="h-10 w-24 shrink-0 rounded-md" />
+			<div className="mx-auto flex min-h-11 max-w-[1336px] items-center gap-3 overflow-hidden">
+				<ListingFilterSkeleton bar="w-12" />
+				<ListingFilterSkeleton bar="w-10" />
+				<ListingFilterSkeleton bar="w-20" />
+				<ListingFilterSkeleton bar="w-9" />
 				<div className="h-6 w-px shrink-0 bg-gray-200 dark:bg-neutral-800" />
-				<Skeleton className="h-10 w-28 shrink-0 rounded-md" />
-				<Skeleton className="h-10 w-32 shrink-0 rounded-md" />
+				<ListingCategoriesSkeleton />
 			</div>
+		</div>
+	);
+}
+
+export function ListingCategoriesSkeleton() {
+	return (
+		<div aria-hidden className="flex items-center gap-2">
+			{['w-36', 'w-14', 'w-20', 'w-24'].map((bar) => (
+				<div
+					key={bar}
+					className="flex h-10 shrink-0 items-center rounded-md border border-gray-300 bg-white px-4 dark:border-neutral-700 dark:bg-neutral-950"
+				>
+					<Skeleton className={`h-3.5 rounded ${bar}`} />
+				</div>
+			))}
 		</div>
 	);
 }

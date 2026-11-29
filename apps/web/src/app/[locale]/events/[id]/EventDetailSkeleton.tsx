@@ -82,30 +82,96 @@ function EventDetailSkeletonMinimal() {
 }
 
 function EventDetailSkeletonListing() {
+	const box =
+		'rounded-lg border border-gray-200 bg-white dark:border-neutral-800 dark:bg-neutral-900';
+	const control =
+		'flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 dark:border-neutral-700 dark:bg-neutral-900';
+
 	return (
 		<div className="mx-auto max-w-[1200px] px-4 py-5 sm:px-6 lg:px-8">
-			<div className="mb-4 flex items-center justify-between">
-				<Skeleton className="h-5 w-40 rounded" />
-				<Skeleton className="h-9 w-48 rounded-md" />
+			<div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+				<div className="flex items-center gap-2">
+					<Skeleton className="h-4 w-16 rounded" />
+					<Skeleton className="h-4 w-20 rounded" />
+				</div>
+				<div className="flex items-center gap-2">
+					{['w-12', 'w-20'].map((width) => (
+						<div key={width} className={control}>
+							<Skeleton className="size-4 rounded" />
+							<Skeleton className={`my-1 h-3 rounded ${width}`} />
+						</div>
+					))}
+					<div className="flex size-9 items-center justify-center rounded-md border border-gray-300 bg-white dark:border-neutral-700 dark:bg-neutral-900">
+						<Skeleton className="size-4 rounded" />
+					</div>
+				</div>
 			</div>
-			<Skeleton className="mb-2 h-9 w-2/3 rounded" />
-			<Skeleton className="mb-4 h-4 w-1/3 rounded" />
-			<Skeleton className="h-64 w-full rounded-lg sm:h-[26rem]" />
+			<div className="mb-4 flex items-start justify-between gap-4">
+				<div className="w-full space-y-3">
+					<Skeleton className="h-8 w-3/5 rounded sm:h-9" />
+					<Skeleton className="h-4 w-2/5 rounded" />
+				</div>
+				<Skeleton className="h-9 w-11 shrink-0 rounded-md rounded-bl-none" />
+			</div>
+			<div className="grid h-64 grid-cols-1 gap-1.5 overflow-hidden rounded-lg sm:h-[26rem] sm:grid-cols-4 sm:grid-rows-2">
+				<Skeleton className="rounded-none sm:col-span-2 sm:row-span-2" />
+				<Skeleton className="hidden rounded-none sm:col-span-2 sm:block" />
+				<Skeleton className="hidden rounded-none sm:block" />
+				<Skeleton className="hidden rounded-none sm:block" />
+			</div>
 			<div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
 				<div className="space-y-5 lg:col-span-2">
-					<Skeleton className="h-[4.5rem] w-full rounded-lg" />
-					<Skeleton className="h-12 w-full rounded-lg" />
-					<div className="space-y-3 rounded-lg border border-gray-200 p-6 dark:border-neutral-800">
-						<Skeleton className="h-6 w-40 rounded" />
+					<div
+						className={`${box} grid grid-cols-1 divide-y divide-gray-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-neutral-800`}
+					>
+						{[1, 2, 3].map((i) => (
+							<div key={i} className="flex items-center gap-3 p-4">
+								<Skeleton className="size-10 shrink-0 rounded-md" />
+								<div className="w-full space-y-2">
+									<Skeleton className="h-3 w-1/2 rounded" />
+									<Skeleton className="h-3.5 w-3/4 rounded" />
+								</div>
+							</div>
+						))}
+					</div>
+					<div className={`${box} flex gap-6 px-4 py-4`}>
+						<Skeleton className="h-4 w-14 rounded" />
+						<Skeleton className="h-4 w-24 rounded" />
+						<Skeleton className="h-4 w-16 rounded" />
+					</div>
+					<div className={`${box} space-y-3 p-5 sm:p-6`}>
+						<Skeleton className="mb-4 h-6 w-40 rounded" />
 						<Skeleton className="h-4 w-full rounded" />
+						<Skeleton className="h-4 w-11/12 rounded" />
 						<Skeleton className="h-4 w-full rounded" />
 						<Skeleton className="h-4 w-2/3 rounded" />
 					</div>
 				</div>
-				<div className="overflow-hidden rounded-lg border border-gray-300 dark:border-neutral-700">
-					<Skeleton className="h-20 w-full rounded-none" />
-					<div className="space-y-4 p-5">
-						<Skeleton className="h-32 w-full rounded-md" />
+				<div className="overflow-hidden rounded-lg border border-gray-300 bg-white dark:border-neutral-700 dark:bg-neutral-900">
+					<div className="bg-primary/8 border-b border-gray-200 px-5 py-4 dark:border-neutral-800">
+						<Skeleton className="h-4 w-28 rounded" />
+						<Skeleton className="mt-3 h-8 w-44 rounded" />
+					</div>
+					<div className="space-y-5 p-5">
+						<div>
+							<Skeleton className="mb-3 h-4 w-12 rounded" />
+							<div className="divide-y divide-gray-200 rounded-md border border-gray-300 dark:divide-neutral-800 dark:border-neutral-700">
+								{[1, 2, 3, 4].map((i) => (
+									<div key={i} className="flex h-[43px] items-center gap-3 px-3">
+										<Skeleton className="size-4 shrink-0 rounded-full" />
+										<Skeleton className="h-4 w-32 rounded" />
+										<Skeleton className="ml-auto h-4 w-20 rounded" />
+									</div>
+								))}
+							</div>
+						</div>
+						<div>
+							<div className="mb-2 flex justify-between">
+								<Skeleton className="h-3.5 w-28 rounded" />
+								<Skeleton className="h-3.5 w-24 rounded" />
+							</div>
+							<Skeleton className="h-1.5 w-full rounded-sm" />
+						</div>
 						<Skeleton className="h-12 w-full rounded-md" />
 					</div>
 				</div>

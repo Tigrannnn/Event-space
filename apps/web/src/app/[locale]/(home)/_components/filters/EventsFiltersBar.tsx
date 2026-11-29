@@ -14,6 +14,7 @@ import { DateRangeFilterSection } from './DateRangeFilterSection';
 import { DifficultyFilterSection } from './DifficultyFilterSection';
 import { GuestsFilterSection } from './GuestsFilterSection';
 import { PriceRangeFilterSection } from './PriceRangeFilterSection';
+import { ListingCategoriesSkeleton } from '../EventsFiltersBarSkeleton';
 import { EventsFiltersDrawer } from './EventsFiltersDrawer';
 import { countActiveFilters, createEmptyFilters } from './filter-utils';
 import type { EventsFiltersBarProps } from './types';
@@ -122,10 +123,7 @@ export function EventsFiltersBar({
 
 						<div className="flex min-w-0 shrink-0 items-center">
 							{isLoadingCategories ? (
-								<div className="flex items-center gap-2 text-sm text-gray-500">
-									<Loader2 className="size-4 animate-spin" />
-									{translate('common.loading')}
-								</div>
+								<ListingCategoriesSkeleton />
 							) : (
 								<CategoryFilterSection
 									categories={categories}
