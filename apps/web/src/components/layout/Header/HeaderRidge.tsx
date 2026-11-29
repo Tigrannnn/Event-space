@@ -140,6 +140,13 @@ export default function HeaderRidge() {
 							<button type="button" onClick={() => openModal(ModalType.Login)} className={pill}>
 								{translate('header.logIn')}
 							</button>
+							<button
+								type="button"
+								onClick={() => openModal(ModalType.Register)}
+								className={cn(pill, 'bg-gray-900 text-white hover:bg-gray-700')}
+							>
+								{translate('header.signUp')}
+							</button>
 						</>
 					)}
 				</nav>
