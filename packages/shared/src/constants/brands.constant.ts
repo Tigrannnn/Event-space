@@ -375,6 +375,18 @@ const brands: Record<string, Brand> = {
 		},
 		about: placeholderAbout('Luna Tour'),
 	},
+	'imaginetour.event-space.space': {
+		name: 'Imagine Tour',
+		skin: 'capsule',
+		colorPrimary: '#111111',
+		colorAccent: '#2B7F8C',
+		description: siteConfig.description,
+		ogImage: '/brands/imaginetour-logo.jpg',
+		contact: {
+			instagram: 'https://www.instagram.com/tour_imagine/',
+		},
+		about: placeholderAbout('Imagine Tour'),
+	},
 };
 
 /** The domain the demo subdomains hang off. */
