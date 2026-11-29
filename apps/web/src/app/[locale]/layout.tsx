@@ -122,6 +122,10 @@ export default async function Layout({ children, params }: LayoutProps) {
 	const authHint = (await cookies()).get('refreshToken') ? 'user' : 'guest';
 	const skin = brand.skin ?? DEFAULT_BRAND_SKIN;
 	const isFlat = isFlatSkin(skin);
+	const darkCss =
+		brand.colorPrimaryDark && skin !== 'capsule' && skin !== 'ridge'
+			? `@media (prefers-color-scheme: dark) { :root { --color-primary: ${brand.colorPrimaryDark};${isFlat ? ` --color-accent: ${brand.colorPrimaryDark};` : ''} } }`
+			: '';
 	const toneCss =
 		skin === 'ridge'
 			? ridgeToneCss(await serverFetch<Category[]>('/categories').catch(() => []))
@@ -142,7 +146,7 @@ export default async function Layout({ children, params }: LayoutProps) {
 			<head>
 				{/* A minimal or listing site runs on one colour: the accent follows the primary, which also
 				    flattens every primary-to-accent gradient on the way. */}
-				<style>{`:root { --color-primary: ${brand.colorPrimary}; --color-accent: ${isFlat ? brand.colorPrimary : brand.colorAccent}; --brand-accent: ${brand.colorAccent}; }${toneCss}`}</style>
+				<style>{`:root { --color-primary: ${brand.colorPrimary}; --color-accent: ${isFlat ? brand.colorPrimary : brand.colorAccent}; --brand-accent: ${brand.colorAccent}; --brand-bar: ${brand.colorPrimary}; }${darkCss}${toneCss}`}</style>
 				{/* Read at request time so the API origin follows the running
 				    environment instead of being frozen into the built bundle. */}
 				<script

@@ -47,7 +47,8 @@ export default function Footer() {
 		<footer
 			className={cn(
 				'mt-10 border-t border-gray-200 bg-white px-4 py-6 pb-20 md:pb-6 dark:border-gray-800 dark:bg-gray-900 in-data-[skin=minimal]:dark:border-neutral-800 in-data-[skin=minimal]:dark:bg-neutral-950',
-				onColor && 'bg-primary dark:bg-primary border-transparent text-white dark:border-transparent',
+				onColor &&
+					'border-transparent bg-(--brand-bar) text-white dark:border-transparent dark:bg-(--brand-bar)',
 				isSoft && 'mt-16 rounded-t-[2rem] sm:rounded-t-[2.5rem] sm:py-8',
 				isDrawer &&
 					'mt-16 rounded-t-[2.5rem] border-transparent bg-white/70 pt-10 text-gray-900 backdrop-blur-xl sm:px-8 sm:pt-14 sm:pb-8 dark:border-transparent dark:bg-neutral-900/80 dark:text-white',

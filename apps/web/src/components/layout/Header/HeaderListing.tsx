@@ -40,12 +40,15 @@ export default function HeaderListing() {
 		'relative flex min-w-16 flex-col items-center gap-0.5 rounded-md px-3 py-1.5 text-[11px] font-medium text-white/90 transition-colors hover:bg-white/15 hover:text-white';
 
 	return (
-		<header className="bg-primary relative z-40 text-white">
+		<header className="relative z-40 bg-(--brand-bar) text-white">
 			<div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-4 gap-y-3 px-4 pt-3 pb-4 sm:px-6 lg:px-8">
 				<Link
 					href={localizePath('/', navigation.locale)}
-					className="max-w-full shrink-0 text-xl font-bold tracking-tight text-white sm:text-2xl"
+					className="flex max-w-full shrink-0 items-center gap-3 text-xl font-bold tracking-tight text-white sm:text-2xl"
 				>
+					{brand.markOnDark && (
+						<img src={brand.markOnDark} alt="" aria-hidden className="h-10 w-auto shrink-0 sm:h-12" />
+					)}
 					{brand.name}
 				</Link>
 

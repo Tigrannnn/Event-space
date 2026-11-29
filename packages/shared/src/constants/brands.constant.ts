@@ -49,9 +49,11 @@ export interface Brand {
 	logo?: string;
 	/** The same wordmark in light colours, for dark surfaces such as the capsule footer. */
 	logoOnDark?: string;
+	markOnDark?: string;
 	scenery?: BrandScenery;
 	disabledModules?: BrandModule[];
 	colorPrimary: string;
+	colorPrimaryDark?: string;
 	colorAccent: string;
 	description: string;
 	ogImage: string;
@@ -398,6 +400,22 @@ const brands: Record<string, Brand> = {
 			instagram: 'https://www.instagram.com/tour_imagine/',
 		},
 		about: placeholderAbout('Imagine Tour'),
+	},
+	'trichq.event-space.space': {
+		name: 'Trichq Hiking Club',
+		skin: 'listing',
+		colorPrimary: '#05294D',
+		colorPrimaryDark: '#3A79BE',
+		colorAccent: '#5A8216',
+		description: siteConfig.description,
+		ogImage: '/brands/trichq-icon.png',
+		markOnDark: '/brands/trichq-mark-light.svg',
+		contact: {
+			instagram: 'https://www.instagram.com/trichq_hiking_club_/',
+			phone: '+374 43 919911',
+			email: 'trichqhikingclub@gmail.com',
+		},
+		about: placeholderAbout('Trichq Hiking Club'),
 	},
 };
 

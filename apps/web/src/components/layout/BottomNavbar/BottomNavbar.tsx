@@ -129,7 +129,7 @@ export default function BottomNavbar() {
 					isCapsule &&
 						'capsule-pattern right-3 bottom-3 left-3 rounded-full p-1.5 shadow-xl shadow-primary/30',
 					isListing || isCapsule
-						? isListing && 'bg-primary'
+						? isListing && 'bg-(--brand-bar)'
 						: 'border-t border-gray-200 bg-white/95 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/95',
 				)}
 			>
