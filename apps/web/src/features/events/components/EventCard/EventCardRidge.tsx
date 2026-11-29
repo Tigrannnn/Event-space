@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { getEventCoverImageUrl } from '@event-space/shared';
+import { Skeleton } from '@/components/ui/Skeleton';
 import { FavoriteButton } from '@/features/favorites/components/FavoriteButton';
 import { useFormatCurrency, useFormatDate } from '@/hooks/format';
 import { localizePath } from '@/lib/i18n/config';
@@ -20,12 +21,17 @@ export default function EventCardRidge({ event }: EventCardProps) {
 		additionalOccurrencesCount,
 		hasBooking,
 		myBookingPath,
+		user,
+		isUserLoading,
+		isMyBookingsLoading,
+		handleBookClick,
 	} = useEventCardState(event);
 	const formatCurrency = useFormatCurrency();
 	const { formatDayMonth, formatTime } = useFormatDate();
 
 	const percent = pricing.maxDiscountPercent ?? 0;
 	const isDiscounted = percent > 0;
+	const canBook = eventIsAvailable && Boolean(firstOccurrenceDate);
 
 	const dateLabel = !eventIsAvailable
 		? translate('event.eventEndedButton')
@@ -47,19 +53,21 @@ export default function EventCardRidge({ event }: EventCardProps) {
 				className="focus-visible:ring-primary absolute inset-0 z-10 rounded-[22px] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-4"
 			/>
 
-			<div className="relative aspect-square w-full overflow-hidden rounded-[22px] rounded-bl-none bg-gray-100 sm:aspect-4/5">
-				<div className="size-full transition-transform duration-700 group-hover:scale-103">
-					<EventImageWithFallback
-						src={getEventCoverImageUrl(event) ?? ''}
-						alt={eventTranslation.title}
+			<div className="relative">
+				<div className="relative aspect-square w-full overflow-hidden rounded-[22px] rounded-bl-none bg-gray-100 sm:aspect-4/5">
+					<div className="size-full transition-transform duration-700 group-hover:scale-103">
+						<EventImageWithFallback
+							src={getEventCoverImageUrl(event) ?? ''}
+							alt={eventTranslation.title}
+						/>
+					</div>
+					<span
+						aria-hidden
+						className="pointer-events-none absolute inset-0 rounded-[22px] rounded-bl-none ring-1 ring-black/10 ring-inset"
 					/>
-				</div>
-				<span
-					aria-hidden
-					className="pointer-events-none absolute inset-0 rounded-[22px] rounded-bl-none ring-1 ring-black/10 ring-inset"
-				/>
-				<div className="absolute top-3 right-3 z-20">
-					<FavoriteButton eventId={event.id} />
+					<div className="absolute top-3 right-3 z-20">
+						<FavoriteButton eventId={event.id} />
+					</div>
 				</div>
 				<span className="ridge-notch">
 					<span
@@ -75,23 +83,41 @@ export default function EventCardRidge({ event }: EventCardProps) {
 				{eventTranslation.title}
 			</h3>
 
-			<p
-				className="mt-2 flex flex-wrap items-baseline gap-x-2 text-lg text-gray-900 tabular-nums"
-				suppressHydrationWarning
-			>
-				<span>
-					{isDiscounted ? `${translate('event.priceFrom')} ` : ''}
-					{formatCurrency(pricing.fromPrice)}
-				</span>
-				{isDiscounted && (
-					<>
-						<s className="text-gray-500">{formatCurrency(pricing.basePrice)}</s>
-						<span className="font-medium text-red-500">
-							{translate('event.discountOff', { percent })}
-						</span>
-					</>
+			<div className="mt-2 flex items-center justify-between gap-3">
+				<p
+					className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-lg text-gray-900 tabular-nums"
+					suppressHydrationWarning
+				>
+					<span>
+						{isDiscounted ? `${translate('event.priceFrom')} ` : ''}
+						{formatCurrency(pricing.fromPrice)}
+					</span>
+					{isDiscounted && (
+						<>
+							<s className="text-gray-500">{formatCurrency(pricing.basePrice)}</s>
+							<span className="font-medium text-red-500">
+								{translate('event.discountOff', { percent })}
+							</span>
+						</>
+					)}
+				</p>
+
+				{!canBook ? null : isUserLoading || (isMyBookingsLoading && user) ? (
+					<Skeleton className="h-10 w-24 shrink-0 rounded-full" />
+				) : (
+					!hasBooking && (
+						<button
+							type="button"
+							onClick={handleBookClick}
+							aria-label={`${translate('event.countMeIn')}: ${eventTranslation.title}`}
+							data-no-tooltip
+							className="focus-visible:ring-primary relative z-20 flex h-10 shrink-0 items-center rounded-full bg-gray-100 px-5 text-base font-medium whitespace-nowrap text-gray-900 transition-colors group-hover:bg-gray-900 group-hover:text-white focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+						>
+							{translate('event.countMeIn')}
+						</button>
+					)
 				)}
-			</p>
+			</div>
 
 			{hasBooking && (
 				<Link

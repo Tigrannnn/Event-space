@@ -361,11 +361,11 @@
 .ridge-notch {
 	position: absolute;
 	z-index: 1;
-	left: -1px;
-	bottom: -1px;
+	left: -2px;
+	bottom: -2px;
 	max-width: calc(100% - 20px);
 	background: #ffffff;
-	padding: 10px 10px 1px 1px;
+	padding: 10px 10px 2px 2px;
 	border-radius: 0 26px 0 0;
 }
 
@@ -373,19 +373,21 @@
 .ridge-notch::after {
 	content: '';
 	position: absolute;
-	width: 20px;
-	height: 20px;
 	background: radial-gradient(circle at 100% 0, transparent 19.5px, #ffffff 20px);
 }
 
 .ridge-notch::before {
 	left: 0;
 	top: -20px;
+	width: 22px;
+	height: 21px;
 }
 
 .ridge-notch::after {
 	right: -20px;
 	bottom: 0;
+	width: 21px;
+	height: 22px;
 }
 
 .ridge-cut {
