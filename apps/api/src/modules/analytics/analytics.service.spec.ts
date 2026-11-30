@@ -115,4 +115,24 @@ describe('isBot', () => {
 		expect(isBot('TelegramBot (like TwitterBot)')).toBe(true);
 		expect(isBot(undefined)).toBe(true);
 	});
+
+	it.each([
+		'GoogleOther',
+		'Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)',
+		'meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)',
+		'Mozilla/5.0 (compatible; CensysInspect/1.1; +https://about.censys.io/)',
+		'Go-http-client/2.0',
+	])('skips the scanner %s', (userAgent) => {
+		expect(isBot(userAgent)).toBe(true);
+	});
+
+	it.each([
+		'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+		'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22B83 Instagram 356.0.0.29.102 (iPhone15,2; iOS 18_1; ru_RU)',
+		'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 Telegram-Android/11.4.2 (Samsung SM-S918B; Android 14; SDK 34; HIGH)',
+		'Mozilla/5.0 (Linux; Android 14; SM-S918B; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/490.0.0.0;]',
+		'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0',
+	])('counts the person behind %s', (userAgent) => {
+		expect(isBot(userAgent)).toBe(false);
+	});
 });

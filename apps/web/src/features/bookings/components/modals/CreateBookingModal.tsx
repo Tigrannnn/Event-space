@@ -39,8 +39,9 @@ export default function CreateBookingModal() {
 	const defaultOccurrence = modalData?.selectedOccurrence || null;
 
 	useEffect(() => {
-		if (cardEvent?.id) trackAnalytics('BOOKING_STARTED', cardEvent.id);
-	}, [cardEvent?.id]);
+		if (!cardEvent?.id || isUserLoading || user?.role === 'ADMIN') return;
+		trackAnalytics('BOOKING_STARTED', cardEvent.id);
+	}, [cardEvent?.id, isUserLoading, user?.role]);
 
 	const [clientSecret, setClientSecret] = useState<string | null>(null);
 	const [booking, setBooking] = useState<BookingWithEstimate | null>(null);

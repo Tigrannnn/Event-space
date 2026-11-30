@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { platformFromReferrer } from '@event-space/shared';
 import { stripLocaleFromPathname } from '@/lib/i18n/config';
 import { tourIdFromPath, trackAnalytics } from '@/utils/analytics';
+import { onHumanSignal } from '@/utils/humanSignal';
 import { readSourceRef, refFromSearch, rememberSourceRef, withoutSourceParams } from '@/utils/sourceRef';
 
 let arrivalHandled = false;
@@ -23,20 +24,25 @@ function rememberArrival() {
 
 export default function SourceRefTracker() {
 	const pathname = usePathname();
-	const { data: user } = useCurrentUser();
+	const { data: user, isLoading: isUserLoading } = useCurrentUser();
+	const isAdmin = user?.role === 'ADMIN';
 
 	useEffect(() => {
 		rememberArrival();
 
 		const cleanUrl = withoutSourceParams(window.location.href);
 		if (cleanUrl !== window.location.href) window.history.replaceState(null, '', cleanUrl);
-
-		if (stripLocaleFromPathname(pathname).startsWith('/admin')) return;
-
-		trackAnalytics('VISIT');
-		const tourId = tourIdFromPath(pathname);
-		if (tourId) trackAnalytics('TOUR_VIEW', tourId);
 	}, [pathname]);
+
+	useEffect(() => {
+		if (isUserLoading || isAdmin || stripLocaleFromPathname(pathname).startsWith('/admin')) return;
+
+		return onHumanSignal(() => {
+			trackAnalytics('VISIT');
+			const tourId = tourIdFromPath(pathname);
+			if (tourId) trackAnalytics('TOUR_VIEW', tourId);
+		});
+	}, [pathname, isUserLoading, isAdmin]);
 
 	useEffect(() => {
 		if (!user || user.role === 'ADMIN' || usersWithSource.has(user.id)) return;
