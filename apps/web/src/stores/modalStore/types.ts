@@ -79,6 +79,7 @@ export interface ImagePreviewData {
 	/** Start the video as soon as the view opens on it, because the play button was what opened it. */
 	autoplayVideo?: boolean;
 	initialIndex?: number;
+	title?: string;
 }
 
 export interface VerifyEmailModalData {

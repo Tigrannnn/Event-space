@@ -41,7 +41,13 @@ interface EventPageListingProps {
 	initialEvent: Event;
 }
 
-const MAX_GALLERY_IMAGES = 5;
+const MAX_GALLERY_IMAGES = 4;
+
+function galleryTileClass(index: number, count: number): string {
+	if (count < 3) return '';
+	if (index === 0) return 'sm:row-span-2';
+	return index === 1 || count === 3 ? 'sm:col-span-2' : '';
+}
 
 /**
  * The listing skin's tour page: a trail of links over the title with its score, a mosaic of
@@ -75,6 +81,7 @@ export default function EventPageListing({ initialEvent }: EventPageListingProps
 			images: slides,
 			videoUrl: event.videoUrl,
 			initialIndex: index,
+			title: eventTranslation.title,
 		});
 
 	const handleShareClick = () => share(eventTranslation.title);
@@ -185,9 +192,9 @@ export default function EventPageListing({ initialEvent }: EventPageListingProps
 			) : (
 				<div className="relative">
 					<div
-						className={`grid h-64 gap-1.5 overflow-hidden rounded-lg sm:h-[26rem] ${
+						className={`grid h-64 gap-1.5 overflow-hidden rounded-lg sm:h-[28rem] ${
 							shown.length >= 3
-								? 'grid-cols-1 sm:grid-cols-4 sm:grid-rows-2'
+								? 'grid-cols-1 sm:grid-cols-[3fr_1fr_1fr] sm:grid-rows-2'
 								: shown.length === 2
 									? 'grid-cols-1 sm:grid-cols-2'
 									: 'grid-cols-1'
@@ -201,26 +208,14 @@ export default function EventPageListing({ initialEvent }: EventPageListingProps
 									hover="fade"
 									title={eventTranslation.title}
 									onOpen={() => openPreview(index)}
-									className={`${
-										index === 0 && shown.length >= 3
-											? 'sm:col-span-2 sm:row-span-2'
-											: index === 1 && shown.length >= 3
-												? 'sm:col-span-2'
-												: ''
-									} ${index > 0 ? 'hidden sm:block' : ''}`}
+									className={`${galleryTileClass(index, shown.length)} ${index > 0 ? 'hidden sm:block' : ''}`}
 								/>
 							) : (
 								<button
 									key={`${src}-${index}`}
 									type="button"
 									onClick={() => openPreview(index)}
-									className={`relative cursor-pointer overflow-hidden bg-gray-100 dark:bg-neutral-900 ${
-										index === 0 && shown.length >= 3
-											? 'sm:col-span-2 sm:row-span-2'
-											: index === 1 && shown.length >= 3
-												? 'sm:col-span-2'
-												: ''
-									} ${index > 0 ? 'hidden sm:block' : ''}`}
+									className={`relative cursor-pointer overflow-hidden bg-gray-100 dark:bg-neutral-900 ${galleryTileClass(index, shown.length)} ${index > 0 ? 'hidden sm:block' : ''}`}
 								>
 									<EventImage
 										src={src}

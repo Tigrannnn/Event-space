@@ -5,12 +5,20 @@ import { X, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { useModalStore, useModalData } from '@/stores/modalStore/modalStore';
 import { ModalType } from '@/stores/modalStore/types';
 import Modal from '../Modal';
+import ImagePreviewListing from './ImagePreviewListing';
 import Image from 'next/image';
 import { useTranslation } from '@/hooks/translation';
+import { useSkin } from '@/providers/BrandProvider';
 import { parseVideoUrl } from '@event-space/shared';
 import { GALLERY_VIDEO_SLIDE, VideoPlayer } from '@/features/events/components/GalleryVideo';
 
 export default function ImagePreviewModal() {
+	const skin = useSkin();
+
+	return skin === 'listing' ? <ImagePreviewListing /> : <ImagePreviewLightbox />;
+}
+
+function ImagePreviewLightbox() {
 	const { activeModal, closeModal } = useModalStore();
 	const translate = useTranslation();
 	const modalData = useModalData(ModalType.ImagePreview);

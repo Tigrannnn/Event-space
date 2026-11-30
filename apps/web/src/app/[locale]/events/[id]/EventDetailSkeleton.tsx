@@ -113,8 +113,8 @@ function EventDetailSkeletonListing() {
 				</div>
 				<Skeleton className="h-9 w-11 shrink-0 rounded-md rounded-bl-none" />
 			</div>
-			<div className="grid h-64 grid-cols-1 gap-1.5 overflow-hidden rounded-lg sm:h-[26rem] sm:grid-cols-4 sm:grid-rows-2">
-				<Skeleton className="rounded-none sm:col-span-2 sm:row-span-2" />
+			<div className="grid h-64 grid-cols-1 gap-1.5 overflow-hidden rounded-lg sm:h-[28rem] sm:grid-cols-[3fr_1fr_1fr] sm:grid-rows-2">
+				<Skeleton className="rounded-none sm:row-span-2" />
 				<Skeleton className="hidden rounded-none sm:col-span-2 sm:block" />
 				<Skeleton className="hidden rounded-none sm:block" />
 				<Skeleton className="hidden rounded-none sm:block" />
