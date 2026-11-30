@@ -408,7 +408,7 @@ const brands: Record<string, Brand> = {
 		colorPrimaryDark: '#3A79BE',
 		colorAccent: '#5A8216',
 		description: siteConfig.description,
-		ogImage: '/brands/trichq-icon.png',
+		ogImage: '/brands/trichq-logo.png',
 		markOnDark: '/brands/trichq-mark-light.svg',
 		contact: {
 			instagram: 'https://www.instagram.com/trichq_hiking_club_/',
