@@ -99,7 +99,7 @@ export default function BookingLinkContent({ bookingId }: { bookingId: string })
 	}
 
 	return (
-		<div className="mx-auto w-full max-w-xl px-4 py-8">
+		<div className="mx-auto w-full max-w-xl px-4 py-8 in-data-[skin=listing]:max-w-4xl">
 			<h1 className="text-primary mb-2 text-2xl font-black sm:text-3xl">
 				{translate('booking.guestPageTitle')}
 			</h1>
