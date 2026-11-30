@@ -260,6 +260,7 @@ Make sure production secrets are strong, `NODE_ENV=production` is set, and SMTP/
 - Sessions use httpOnly cookies with refresh-token rotation
 - API authorization is enforced with role-based guards for user and admin access
 - CORS is explicitly configured via `ALLOWED_ORIGINS`
+- Session cookies are `SameSite=Lax`; requests that change data are refused when their `Origin` is neither in `ALLOWED_ORIGINS` nor the host itself (`OriginGuard`)
 - Changing a real account's email requires the current password (when one is set) and a code sent to the new address; the old address is notified after the change
 - Do not commit `.env` files to source control
 

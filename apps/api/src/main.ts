@@ -7,7 +7,7 @@ import { AppModule } from './app.module';
 import { ConfigService } from '@nestjs/config';
 import cookieParser from 'cookie-parser';
 import express from 'express';
-import { AppExceptionFilter } from './shared';
+import { AppExceptionFilter, OriginGuard } from './shared';
 import { generateOpenApiComponents } from '@infra/swagger/swagger.registry';
 import type { Server } from 'http';
 
@@ -31,8 +31,8 @@ async function bootstrap() {
 	app.getHttpAdapter().getInstance().set('trust proxy', true);
 
 	const origins = configService
-		.get<string[]>(EnvKey.ALLOWED_ORIGINS)
-		?.concat(
+		.getOrThrow<string[]>(EnvKey.ALLOWED_ORIGINS)
+		.concat(
 			configService.get<string>(EnvKey.FRONTEND_URL) ?? '',
 			configService.get<string>(EnvKey.API_URL) ?? '',
 		);
@@ -41,6 +41,7 @@ async function bootstrap() {
 		origin: origins,
 		credentials: true,
 	});
+	app.useGlobalGuards(new OriginGuard(origins));
 
 	if (configService.get<string>(EnvKey.NODE_ENV) !== 'production') {
 		const { SwaggerModule, DocumentBuilder } = await import('@nestjs/swagger');
