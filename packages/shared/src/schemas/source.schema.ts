@@ -120,7 +120,7 @@ export const SourceStatsRowSchema = z.object({
 	viewedTours: z.number().int(),
 	startedBooking: z.number().int(),
 	bookings: z.number().int(),
-	siteBookings: z.number().int(),
+	bookedPeople: z.number().int(),
 	amount: z.number(),
 });
 
@@ -144,9 +144,9 @@ export const SourceStatsSchema = z.object({
 
 export type SourceStats = z.infer<typeof SourceStatsSchema>;
 
-export function sourceConversion(row: Pick<SourceStatsRow, 'visitors' | 'siteBookings'>): number | null {
+export function sourceConversion(row: Pick<SourceStatsRow, 'visitors' | 'bookedPeople'>): number | null {
 	if (row.visitors <= 0) return null;
-	return Math.min(1, row.siteBookings / row.visitors);
+	return Math.min(1, row.bookedPeople / row.visitors);
 }
 
 const SourceNameSchema = z.string().trim().min(1).max(SOURCE_NAME_MAX);

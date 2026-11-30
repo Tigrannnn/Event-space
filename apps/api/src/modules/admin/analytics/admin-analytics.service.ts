@@ -27,7 +27,7 @@ function daysBetween(from: string, to: string): string[] {
 }
 
 function emptyCounts(): Counts {
-	return { visitors: 0, viewedTours: 0, startedBooking: 0, bookings: 0, siteBookings: 0, amount: 0 };
+	return { visitors: 0, viewedTours: 0, startedBooking: 0, bookings: 0, bookedPeople: 0, amount: 0 };
 }
 
 const ACTIVITY_FIELD: Record<string, 'visitors' | 'viewedTours' | 'startedBooking'> = {
@@ -66,7 +66,13 @@ export class AdminAnalyticsService {
 				GROUP BY first_day`),
 			this.prisma.booking.findMany({
 				where: { createdAt, status: 'CONFIRMED' },
-				select: { sourceId: true, createdByAdminId: true, amount: true },
+				select: {
+					sourceId: true,
+					createdByAdminId: true,
+					amount: true,
+					userId: true,
+					user: { select: { role: true } },
+				},
 			}),
 			this.prisma.source.findMany(SOURCE_REF),
 			this.prisma.source.findMany({ where: { kind: 'PARTNER', isActive: true }, select: { id: true } }),
@@ -102,14 +108,21 @@ export class AdminAnalyticsService {
 			if (field) totals[field] = Number(row.count);
 		}
 
+		const people = new Map<Counts, Set<string>>();
 		for (const booking of bookings) {
 			const amount = Number(booking.amount);
+			const bookedOnSite = !booking.createdByAdminId && booking.user.role !== 'ADMIN';
 			for (const sum of [counts(booking.sourceId ?? NONE), totals]) {
 				sum.bookings += 1;
-				if (!booking.createdByAdminId) sum.siteBookings += 1;
 				sum.amount = round2(sum.amount + amount);
+				if (bookedOnSite) {
+					const users = people.get(sum) ?? new Set<string>();
+					users.add(booking.userId);
+					people.set(sum, users);
+				}
 			}
 		}
+		for (const [sum, users] of people) sum.bookedPeople = users.size;
 
 		for (const partner of partners) counts(partner.id);
 
@@ -155,9 +168,10 @@ export class AdminAnalyticsService {
 					createdAt,
 					status: 'CONFIRMED',
 					createdByAdminId: null,
+					user: { role: { not: 'ADMIN' } },
 					...(eventId ? { occurrence: { eventId } } : {}),
 				},
-				select: { occurrence: { select: { eventId: true } } },
+				select: { userId: true, occurrence: { select: { eventId: true } } },
 			}),
 		]);
 
@@ -176,7 +190,14 @@ export class AdminAnalyticsService {
 			else row(item.eventId).started = Number(item.count);
 		}
 		for (const item of favorites) row(item.eventId).favorites = item._count._all;
-		for (const booking of bookings) row(booking.occurrence.eventId).booked += 1;
+		const bookedBy = new Map<string, Set<string>>();
+		for (const booking of bookings) {
+			const { eventId: id } = booking.occurrence;
+			const users = bookedBy.get(id) ?? new Set<string>();
+			users.add(booking.userId);
+			bookedBy.set(id, users);
+		}
+		for (const [id, users] of bookedBy) row(id).booked = users.size;
 
 		if (eventId) row(eventId);
 

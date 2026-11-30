@@ -43,7 +43,7 @@ export default function SourceSummaryWidget({ from, to }: SourceSummaryWidgetPro
 		{ label: translate('admin.statsVisits'), value: data?.totals.visits },
 		{ label: translate('admin.statsViewedTours'), value: data?.totals.viewedTours },
 		{ label: translate('admin.statsStartedBooking'), value: data?.totals.startedBooking },
-		{ label: translate('admin.statsSiteBookings'), value: data?.totals.siteBookings },
+		{ label: translate('admin.statsSiteBookings'), value: data?.totals.bookedPeople },
 	];
 
 	return (

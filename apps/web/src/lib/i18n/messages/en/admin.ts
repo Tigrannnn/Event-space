@@ -261,7 +261,7 @@ export const admin = {
 	statsSiteBookings: 'Booked on the site',
 	statsAmount: 'Amount',
 	statsConversion: 'Conversion',
-	statsConversionHint: 'Bookings made on the site, out of visitors',
+	statsConversionHint: 'People who booked on the site, out of visitors',
 	statsTotal: 'Total',
 	statsFootnote: 'Visitors are people, each counted once over the period. The platform is recognised from where the person came; “Direct” means they opened the site themselves or the app did not say where from. Bookings are confirmed ones created in the period, including those added by hand. Admins and bots are not counted.',
 	statsSummaryTitle: 'Visitors',
