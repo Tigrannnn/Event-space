@@ -113,7 +113,22 @@ async function refreshAccessTokenIfNeeded(
 	}
 }
 
+function getWwwRedirect(request: NextRequest): URL | null {
+	const host = request.headers.get('host');
+
+	if (!host?.toLowerCase().startsWith('www.')) return null;
+
+	const protocol = request.headers.get('x-forwarded-proto') ?? 'https';
+	const { pathname, search } = request.nextUrl;
+
+	return new URL(`${protocol}://${host.slice(4)}${pathname}${search}`);
+}
+
 export async function middleware(request: NextRequest): Promise<NextResponse> {
+	const wwwRedirect = getWwwRedirect(request);
+
+	if (wwwRedirect) return NextResponse.redirect(wwwRedirect, 308);
+
 	const { pathname, search } = request.nextUrl;
 
 	if (shouldSkipI18n(pathname)) {
