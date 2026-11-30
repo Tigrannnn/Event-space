@@ -13,6 +13,7 @@ export const AnalyticsEventSchema = z.object({
   targetKey: z.string(),
   eventId: z.string().nullable(),
   sourceRef: z.string().nullable(),
+  fingerprint: z.string().nullable(),
   createdAt: z.coerce.date(),
 })
 

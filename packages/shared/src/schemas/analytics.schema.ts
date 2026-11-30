@@ -16,6 +16,7 @@ export const TrackAnalyticsSchema = z
 		visitId: z.string().uuid().optional(),
 		eventId: z.string().uuid().optional(),
 		ref: z.string().max(200).optional(),
+		device: z.string().max(100).optional(),
 	})
 	.refine((data) => data.type === 'VISIT' || Boolean(data.eventId), {
 		path: ['eventId'],
@@ -24,6 +25,11 @@ export const TrackAnalyticsSchema = z
 	.openapi({ description: 'A visitor opened the site, a tour page, or the booking form' });
 
 export type TrackAnalyticsData = z.infer<typeof TrackAnalyticsSchema>;
+
+export interface TrackAnalyticsResult {
+	recorded: boolean;
+	visitorId?: string;
+}
 
 export const RememberUserSourceSchema = z
 	.object({

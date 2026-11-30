@@ -99,10 +99,14 @@ model AnalyticsEvent {
   event     Event?             @relation("event_analytics", fields: [eventId], references: [id], onDelete: Cascade)
   sourceRef String?            @map("source_ref") @db.VarChar(60)
 
+  fingerprint String? @db.VarChar(64)
+
   createdAt DateTime @default(now()) @map("created_at")
 
   @@unique([type, visitorId, day, targetKey])
   @@index([type, day])
+  @@index([visitorId])
+  @@index([fingerprint, createdAt])
   @@index([eventId, type, day])
   @@map("analytics_events")
 }

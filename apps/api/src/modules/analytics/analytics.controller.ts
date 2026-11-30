@@ -39,7 +39,7 @@ export class AnalyticsController {
 			ANALYTICS_CONFIG.RATE_LIMITS.TRACK_MAX_PER_MINUTE,
 			ANALYTICS_CONFIG.RATE_LIMITS.TRACK_WINDOW_SEC,
 		);
-		return this.analytics.track(data, { userAgent, role: request.user?.role });
+		return this.analytics.track(data, { userAgent, role: request.user?.role, ip });
 	}
 
 	@Post('user-source')

@@ -1,5 +1,5 @@
 export const legal = {
-	updated: 'Last updated: 8 October 2026',
+	updated: 'Last updated: 30 November 2026',
 	agreeNote: 'By booking you agree to the {terms} and the {privacy}.',
 	termsLink: 'Terms of Service',
 	privacyLink: 'Privacy Policy',
@@ -20,7 +20,7 @@ export const legal = {
 				body: [
 					'Account: name, email address, phone number, and a profile picture if you sign in with Google. Passwords are stored only as an irreversible hash.',
 					'Bookings: which tour and date you booked, how many seats, the amount, the payment method, your booking number, and whether you were checked in.',
-					'Technical: sign-in sessions, your IP address while a verification code is active, and anonymous page statistics.',
+					'Technical: sign-in sessions, your IP address while a verification code is active, and visit statistics: a random number for your browser and an irreversible hash of your IP address, browser, screen size and language, so that one person is not counted twice. The IP address itself is not kept in the statistics.',
 				],
 			},
 			{
@@ -50,7 +50,7 @@ export const legal = {
 				body: [
 					'Bookings and payment records: as long as accounting rules require them.',
 					'Account data: until you ask us to delete the account.',
-					'Verification codes: 15 minutes. Sign-in sessions: until they expire or you sign out.',
+					'Verification codes: 15 minutes. Sign-in sessions: until they expire or you sign out. The statistics hash: 30 days.',
 				],
 			},
 			{
@@ -63,7 +63,7 @@ export const legal = {
 			{
 				title: 'Cookies',
 				body: [
-					'Only the ones that keep you signed in. There are no advertising or tracking cookies, which is why this site has no cookie banner.',
+					'The ones that keep you signed in, and those of our own statistics: a browser number kept for a year, a marker of the current visit kept for 30 minutes, and where you came from. They are used only by us, to count visits. There are no advertising cookies.',
 				],
 			},
 			{
