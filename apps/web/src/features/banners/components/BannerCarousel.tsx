@@ -36,7 +36,7 @@ const INDICATOR: Record<
 		inactive: 'bg-gray-200 hover:bg-gray-300 dark:bg-neutral-800 dark:hover:bg-neutral-700',
 	},
 	listing: {
-		container: 'absolute right-3 bottom-7 gap-1.5 rounded bg-black/45 px-2.5 py-2 sm:bottom-9',
+		container: 'absolute right-4 bottom-8 gap-1.5 rounded bg-black/45 px-2.5 py-2 sm:bottom-10',
 		dot: 'size-2 rounded-[2px]',
 		active: 'bg-white',
 		inactive: 'bg-white/40 hover:bg-white/70',
@@ -102,8 +102,8 @@ const ARROW: Record<
 	},
 	listing: {
 		base: 'h-10 w-10 rounded-sm bg-black/50 text-white hover:bg-black/75',
-		prev: 'left-0',
-		next: 'right-0',
+		prev: 'left-4',
+		next: 'right-4',
 		arrows: false,
 		icon: 'h-5 w-5',
 	},
@@ -277,7 +277,7 @@ export default function BannerCarousel({ banners }: BannerCarouselProps) {
 						: isMinimal
 							? 'h-[23rem] border border-gray-200 sm:h-72 dark:border-neutral-800'
 							: isListing
-								? 'h-56 rounded-lg border border-gray-200 sm:h-80 dark:border-neutral-800'
+								? 'h-64 rounded-lg border border-gray-200 sm:h-96 lg:h-[28rem] dark:border-neutral-800'
 								: isSoft
 									? 'aspect-16/9 rounded-3xl shadow-lg ring-4 ring-white sm:aspect-16/6 dark:ring-gray-800'
 									: isDrawer
