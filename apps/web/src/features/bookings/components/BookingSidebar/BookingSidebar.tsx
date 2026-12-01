@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, BookOpen, Calendar, CalendarCheck, MapPin, Navigation, Plus, Ticket } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Calendar, CalendarCheck, Check, CircleCheck, CirclePlus, Compass, Flag, MapPin, MapPinned, Navigation, Plus, Route, Ticket, TicketCheck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
@@ -303,7 +303,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 								{translate('event.bookAnotherSpot')}
 							</Button>
 							<Button variant="secondary" className="w-full" onClick={handleViewBooking}>
-								<Ticket className="h-4 w-4" />
+								<Check className="h-4 w-4" />
 								{translate('event.viewMyBooking')}
 							</Button>
 						</div>
@@ -319,13 +319,13 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 					</p>
 					<div className="space-y-4 border-t border-dashed border-gray-300 pt-4 dark:border-gray-600">
 						{placeRow(
-							<MapPin className="text-primary size-5" />,
+							<Compass className="text-primary size-5" />,
 							translate('event.location'),
 							eventTranslation.location,
 							event.locationUrl,
 						)}
 						{placeRow(
-							<Navigation className="text-primary size-5" />,
+							<Flag className="text-primary size-5" />,
 							translate('event.meetingLocationLabel'),
 							eventTranslation.meetingLocation,
 							event.meetingLocationUrl,
@@ -417,7 +417,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 									{translate('event.bookAnotherSpot')}
 								</Button>
 								<Button variant="secondary" className="w-full" onClick={handleViewBooking}>
-									<Ticket className="h-4 w-4" />
+									<CircleCheck className="h-4 w-4" />
 									{translate('event.viewMyBooking')}
 								</Button>
 							</div>
@@ -449,7 +449,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 							event.locationUrl,
 						)}
 						{placeRow(
-							<Navigation className="size-5" />,
+							<MapPinned className="size-5" />,
 							translate('event.meetingLocationLabel'),
 							eventTranslation.meetingLocation,
 							event.meetingLocationUrl,
@@ -552,7 +552,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 									onClick={handleViewBooking}
 									className="text-primary flex h-13 flex-1 items-center justify-center gap-2 rounded-full bg-(--capsule-wash) px-4 text-sm font-bold transition-colors hover:bg-(--capsule-line)"
 								>
-									<Ticket className="size-4 shrink-0" />
+									<TicketCheck className="size-4 shrink-0" />
 									<span className="truncate">{translate('event.viewMyBooking')}</span>
 								</button>
 								<button
@@ -590,7 +590,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 							event.locationUrl,
 						)}
 						{capsulePlace(
-							<Navigation className="size-4.5" />,
+							<Route className="size-4.5" />,
 							translate('event.meetingLocationLabel'),
 							eventTranslation.meetingLocation,
 							event.meetingLocationUrl,
@@ -681,7 +681,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 					) : hasBooking ? (
 						<div className="flex flex-col gap-2">
 							<Button variant="primary" className="w-full" onClick={handleBookClick}>
-								<Plus className="h-4 w-4" strokeWidth={2.5} />
+								<CirclePlus className="h-4 w-4" strokeWidth={2.5} />
 								{translate('event.bookAnotherSpot')}
 							</Button>
 							<Button variant="secondary" className="w-full" onClick={handleViewBooking}>
@@ -788,7 +788,6 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 								{translate('event.bookAnotherSpot')}
 							</Button>
 							<Button variant="secondary" className="w-full" onClick={handleViewBooking}>
-								<Ticket className="h-4 w-4" />
 								{translate('event.viewMyBooking')}
 							</Button>
 						</div>

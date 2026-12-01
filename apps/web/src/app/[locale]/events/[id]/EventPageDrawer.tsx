@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { ArrowLeft, Check, Clock, MapPin, Mountain, Share2, Star } from 'lucide-react';
+import { ChevronLeft, Check, Timer, MapPin, TrendingUp, Share2, Star } from 'lucide-react';
 import {
 	averageRating,
 	getCategoryTranslation,
@@ -112,7 +112,7 @@ export default function EventPageDrawer({ initialEvent }: EventPageDrawerProps) 
 
 				<div className="absolute top-4 right-4 left-4 flex items-center justify-between sm:top-6 sm:right-6 sm:left-6">
 					<button type="button" onClick={() => router.back()} className={frosted}>
-						<ArrowLeft className="size-4" />
+						<ChevronLeft className="size-4" />
 						{translate('event.back')}
 					</button>
 					<div className="flex items-center gap-2">
@@ -191,13 +191,13 @@ export default function EventPageDrawer({ initialEvent }: EventPageDrawerProps) 
 				<div className="min-w-0 space-y-8 lg:col-start-1 lg:row-start-1">
 					<div className="flex flex-wrap gap-3">
 						<span className="bg-primary/10 flex items-center gap-2 rounded-full px-4 py-2.5 text-gray-800 dark:text-gray-100">
-							<Clock className="text-primary size-5" />
+							<Timer className="text-primary size-5" />
 							<span className="text-gray-500">{translate('event.duration')}:</span>
 							<span className="font-semibold">{formatDuration(event.duration)}</span>
 						</span>
 						{event.difficulty !== 'NONE' && (
 							<span className="bg-primary/10 flex items-center gap-2 rounded-full px-4 py-2.5 text-gray-800 dark:text-gray-100">
-								<Mountain className="text-primary size-5" />
+								<TrendingUp className="text-primary size-5" />
 								<span className="text-gray-500">{translate('event.difficulty')}:</span>
 								<span className="font-semibold">{EVENT_DIFFICULTY_LABELS[event.difficulty]}</span>
 							</span>

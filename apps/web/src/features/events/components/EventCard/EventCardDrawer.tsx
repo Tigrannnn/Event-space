@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { CalendarDays, CalendarPlus, Plus, Star, Ticket } from 'lucide-react';
+import { CalendarRange, CalendarPlus, Plus, Star, QrCode } from 'lucide-react';
 import { getEventCoverImageUrl } from '@event-space/shared';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { FavoriteButton } from '@/features/favorites/components/FavoriteButton';
@@ -73,7 +73,7 @@ export default function EventCardDrawer({ event }: EventCardProps) {
 						title={translate('event.viewMyBooking')}
 						className={`${ACTION} ${solid}`}
 					>
-						<Ticket className="size-5" />
+						<QrCode className="size-5" />
 					</Link>
 					<button
 						type="button"
@@ -105,7 +105,7 @@ export default function EventCardDrawer({ event }: EventCardProps) {
 		<div className={`flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs ${tone}`}>
 			{occurrenceLabel && (
 				<span className="flex min-w-0 items-center gap-1">
-					<CalendarDays className="size-3.5 shrink-0" />
+					<CalendarRange className="size-3.5 shrink-0" />
 					<span className="truncate">{occurrenceLabel}</span>
 				</span>
 			)}

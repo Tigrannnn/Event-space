@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Calendar, MapPin, Plus, Ticket } from 'lucide-react';
+import { Calendar, MapPin, Plus, CircleCheck } from 'lucide-react';
 import { getEventCoverImageUrl } from '@event-space/shared';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { FavoriteButton } from '@/features/favorites/components/FavoriteButton';
@@ -50,7 +50,7 @@ export default function EventCardListing({ event }: EventCardProps) {
 				onClick={(e) => e.stopPropagation()}
 				className="text-primary border-primary hover:bg-primary/5 flex flex-1 items-center justify-center gap-1.5 rounded-md border px-3 py-2.5 text-sm font-semibold transition-colors"
 			>
-				<Ticket className="size-4" />
+				<CircleCheck className="size-4" />
 				<span>{translate('event.viewMyBooking')}</span>
 			</Link>
 			<button

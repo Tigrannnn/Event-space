@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { ArrowLeft, Check, Clock, MapPin, Mountain, Share2, Star } from 'lucide-react';
+import { ChevronLeft, CircleCheck, Clock, MapPin, Mountain, Share2, Star } from 'lucide-react';
 import {
 	averageRating,
 	getCategoryTranslation,
@@ -81,7 +81,7 @@ export default function EventPageMarket({ initialEvent }: EventPageMarketProps) 
 		<div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
 			<div className="mb-3 flex items-center justify-between">
 				<button type="button" onClick={() => router.back()} className={`${textButton} -ml-3`}>
-					<ArrowLeft className="size-4" />
+					<ChevronLeft className="size-4" />
 					{translate('event.back')}
 				</button>
 				<div className="flex items-center gap-1">
@@ -229,7 +229,7 @@ export default function EventPageMarket({ initialEvent }: EventPageMarketProps) 
 							<ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
 								{eventTranslation.whatsIncluded.map((item: string, index: number) => (
 									<li key={index} className="flex items-start gap-3 text-gray-700 dark:text-gray-300">
-										<Check className="text-primary mt-0.5 size-5 shrink-0" />
+										<CircleCheck className="text-primary mt-0.5 size-5 shrink-0" />
 										{item}
 									</li>
 								))}

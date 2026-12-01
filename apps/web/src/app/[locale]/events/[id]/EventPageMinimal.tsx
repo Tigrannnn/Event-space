@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { ArrowLeft, Check, Clock, Images, MapPin, Mountain, Share2 } from 'lucide-react';
+import { ArrowLeft, Check, Timer, Images, MapPin, Gauge, Share2 } from 'lucide-react';
 import {
 	getCategoryTranslation,
 	getEventImageUrls,
@@ -183,13 +183,13 @@ export default function EventPageMinimal({ initialEvent }: EventPageMinimalProps
 				<div className="space-y-8 lg:col-span-2 lg:col-start-1 lg:row-start-1">
 					<div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-gray-800 dark:text-gray-100">
 						<span className="flex items-center gap-2">
-							<Clock className="size-5 text-gray-500" />
+							<Timer className="size-5 text-gray-500" />
 							<span className="text-gray-500">{translate('event.duration')}:</span>
 							<span className="font-medium">{formatDuration(event.duration)}</span>
 						</span>
 						{event.difficulty !== 'NONE' && (
 							<span className="flex items-center gap-2">
-								<Mountain className="size-5 text-gray-500" />
+								<Gauge className="size-5 text-gray-500" />
 								<span className="text-gray-500">{translate('event.difficulty')}:</span>
 								<span className="font-medium">{EVENT_DIFFICULTY_LABELS[event.difficulty]}</span>
 							</span>

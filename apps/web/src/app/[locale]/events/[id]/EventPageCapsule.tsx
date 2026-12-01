@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
-import { ArrowLeft, Check, Clock, Images, MapPin, Mountain, Share2, Star } from 'lucide-react';
+import { ArrowLeft, Check, Hourglass, Images, MapPin, Flame, Share2, Star } from 'lucide-react';
 import {
 	averageRating,
 	getCategoryTranslation,
@@ -140,12 +140,12 @@ export default function EventPageCapsule({ initialEvent }: EventPageCapsuleProps
 							)}
 						</span>
 						<span className={fact}>
-							<Clock className="size-4 text-(--brand-accent)" />
+							<Hourglass className="size-4 text-(--brand-accent)" />
 							{formatDuration(event.duration)}
 						</span>
 						{event.difficulty !== 'NONE' && (
 							<span className={fact}>
-								<Mountain className="size-4 text-(--brand-accent)" />
+								<Flame className="size-4 text-(--brand-accent)" />
 								{EVENT_DIFFICULTY_LABELS[event.difficulty]}
 							</span>
 						)}

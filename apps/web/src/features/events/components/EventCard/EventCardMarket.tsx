@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { CalendarDays, Plus, Star, Ticket } from 'lucide-react';
+import { Calendar, CirclePlus, Star, Ticket } from 'lucide-react';
 import { getEventCoverImageUrl } from '@event-space/shared';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { FavoriteButton } from '@/features/favorites/components/FavoriteButton';
@@ -60,7 +60,7 @@ export default function EventCardMarket({ event }: EventCardProps) {
 				title={translate('event.bookAnotherSpot')}
 				className="bg-primary flex size-10 shrink-0 items-center justify-center rounded-xl text-white transition-colors hover:brightness-90"
 			>
-				<Plus className="size-4" strokeWidth={2.5} />
+				<CirclePlus className="size-4" strokeWidth={2.5} />
 			</button>
 		</div>
 	) : (
@@ -125,7 +125,7 @@ export default function EventCardMarket({ event }: EventCardProps) {
 				<div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500 dark:text-gray-400">
 					{occurrenceLabel && (
 						<span className="flex min-w-0 items-center gap-1">
-							<CalendarDays className="size-3.5 shrink-0" />
+							<Calendar className="size-3.5 shrink-0" />
 							<span className="truncate">{occurrenceLabel}</span>
 						</span>
 					)}

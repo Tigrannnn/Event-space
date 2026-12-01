@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, CalendarDays, Plus, Star, Ticket } from 'lucide-react';
+import { ArrowUpRight, CalendarHeart, Plus, Star, TicketCheck } from 'lucide-react';
 import { getEventCoverImageUrl } from '@event-space/shared';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { FavoriteButton } from '@/features/favorites/components/FavoriteButton';
@@ -45,7 +45,7 @@ export default function EventCardCapsule({ event }: EventCardProps) {
 				onClick={(e) => e.stopPropagation()}
 				className="text-primary bg-primary/10 hover:bg-primary/15 flex flex-1 items-center justify-center gap-1.5 rounded-full py-3 text-sm font-bold transition-colors"
 			>
-				<Ticket className="size-4" />
+				<TicketCheck className="size-4" />
 				{translate('event.viewMyBooking')}
 			</Link>
 			<button
@@ -92,7 +92,7 @@ export default function EventCardCapsule({ event }: EventCardProps) {
 				)}
 				{occurrenceLabel && (
 					<span className="text-primary absolute bottom-3 left-3 z-20 flex max-w-[calc(100%-4.5rem)] items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold backdrop-blur">
-						<CalendarDays className="size-3.5 shrink-0" />
+						<CalendarHeart className="size-3.5 shrink-0" />
 						<span className="truncate">{occurrenceLabel}</span>
 					</span>
 				)}

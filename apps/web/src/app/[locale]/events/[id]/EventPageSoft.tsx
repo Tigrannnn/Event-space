@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { ArrowLeft, Check, Clock, MapPin, Mountain, Share2, Star } from 'lucide-react';
+import { ArrowLeft, CircleCheck, Hourglass, Compass, Footprints, Share2, Star } from 'lucide-react';
 import {
 	averageRating,
 	getCategoryTranslation,
@@ -73,17 +73,17 @@ export default function EventPageSoft({ initialEvent }: EventPageSoftProps) {
 		'rounded-3xl border border-gray-200/70 bg-white p-6 shadow-sm sm:p-8 dark:border-gray-700 dark:bg-gray-800';
 
 	const facts = [
-		{ Icon: Clock, label: translate('event.duration'), value: formatDuration(event.duration) },
+		{ Icon: Hourglass, label: translate('event.duration'), value: formatDuration(event.duration) },
 		...(event.difficulty !== 'NONE'
 			? [
 					{
-						Icon: Mountain,
+						Icon: Footprints,
 						label: translate('event.difficulty'),
 						value: EVENT_DIFFICULTY_LABELS[event.difficulty],
 					},
 				]
 			: []),
-		{ Icon: MapPin, label: translate('event.location'), value: eventTranslation.location },
+		{ Icon: Compass, label: translate('event.location'), value: eventTranslation.location },
 	];
 
 	return (
@@ -121,7 +121,7 @@ export default function EventPageSoft({ initialEvent }: EventPageSoftProps) {
 				</h1>
 				<div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-gray-700 dark:text-gray-300">
 					<span className="flex items-center gap-1.5">
-						<MapPin className="text-primary size-4" />
+						<Compass className="text-primary size-4" />
 						{event.locationUrl ? (
 							<a
 								href={event.locationUrl}
@@ -221,7 +221,7 @@ export default function EventPageSoft({ initialEvent }: EventPageSoftProps) {
 								{eventTranslation.whatsIncluded.map((item: string, index: number) => (
 									<li key={index} className="flex items-start gap-3 text-gray-700 dark:text-gray-300">
 										<span className="bg-accent/15 text-accent mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full">
-											<Check className="size-3.5" strokeWidth={3} />
+											<CircleCheck className="size-3.5" strokeWidth={3} />
 										</span>
 										{item}
 									</li>
