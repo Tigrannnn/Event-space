@@ -21,7 +21,7 @@ export const event: Messages['event'] = {
 	bookAnotherSpot: 'Ավելին ամրագրել',
 	secureBooking: 'Անվտանգ ամրագում',
 	date: 'Ամսաթիվ',
-	location: 'Վայր',
+	location: 'Անցկացման վայր',
 	perPerson: '/ անձ',
 	priceFrom: 'սկսած',
 	discountOff: '−{percent}%',

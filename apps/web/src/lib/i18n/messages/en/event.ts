@@ -19,7 +19,7 @@ export const event = {
 	bookAnotherSpot: 'Book another spot',
 	secureBooking: 'Secure booking',
 	date: 'Date',
-	location: 'Location',
+	location: 'Event location',
 	perPerson: '/ person',
 	priceFrom: 'from',
 	discountOff: '−{percent}%',

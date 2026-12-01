@@ -21,7 +21,7 @@ export const event: Messages['event'] = {
 	bookAnotherSpot: 'Забронировать ещё место',
 	secureBooking: 'Безопасное бронирование',
 	date: 'Дата',
-	location: 'Место',
+	location: 'Место проведения',
 	perPerson: '/ чел.',
 	priceFrom: 'от',
 	discountOff: '−{percent}%',
