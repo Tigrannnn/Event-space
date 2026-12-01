@@ -1,12 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { MinusIcon, PlusIcon, UsersIcon } from 'lucide-react';
+import { MinusIcon, PlusIcon } from 'lucide-react';
 import { useTranslation } from '@/hooks/translation';
 import { useSkin } from '@/providers/BrandProvider';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/primitives/popover';
 import { Button } from '@/components/ui/primitives/button';
 import { FilterPopoverActions, FilterTriggerButton } from '@/components/filters';
+import { FilterIcon } from '@/components/filters/FilterIcon';
 import type { EventsFiltersState } from './types';
 
 const MIN_GUESTS = 1;
@@ -165,7 +166,7 @@ export function GuestsFilterSection({
 		<Popover open={isOpen} onOpenChange={handleOpenChange}>
 			<PopoverTrigger asChild>
 				<FilterTriggerButton isActive={isApplied}>
-					<UsersIcon className="size-4 text-primary/80" />
+					<FilterIcon kind="guests" className="size-4 text-primary/80" />
 					{label}
 				</FilterTriggerButton>
 			</PopoverTrigger>

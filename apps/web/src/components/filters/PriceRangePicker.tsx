@@ -1,13 +1,13 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { BanknoteIcon } from 'lucide-react';
 import { useTranslation } from '@/hooks/translation';
 import { useCurrencyMark, useFormatCurrency } from '@/hooks/format';
 import { useDebouncedCallback } from '@/hooks/debounce';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/primitives/popover';
 import { Slider } from '@/components/ui/primitives/slider';
 import { FilterPopoverActions } from './FilterPopoverActions';
+import { FilterIcon } from './FilterIcon';
 import { FilterTriggerButton } from './FilterTriggerButton';
 import type { NumberBounds } from './types';
 
@@ -192,7 +192,7 @@ export function PriceRangePicker({
 		<Popover open={isOpen} onOpenChange={handleOpenChange}>
 			<PopoverTrigger asChild>
 				<FilterTriggerButton isActive={isApplied}>
-					<BanknoteIcon className="text-primary/80 size-4" />
+					<FilterIcon kind="price" className="text-primary/80 size-4" />
 					{label}
 				</FilterTriggerButton>
 			</PopoverTrigger>

@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { CalendarIcon } from 'lucide-react';
 import type { DateRange, Matcher } from 'react-day-picker';
 import { useFormatDate } from '@/hooks/format';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/primitives/popover';
 import { Calendar } from '@/components/ui/primitives/calendar';
 import { Button } from '@/components/ui/primitives/button';
+import { FilterIcon } from './FilterIcon';
 import { FilterTriggerButton } from './FilterTriggerButton';
 import { FilterPopoverActions } from './FilterPopoverActions';
 import type { DateRangePreset, DateRangeValue } from './types';
@@ -168,7 +168,7 @@ export function DateRangePicker({
 			<PopoverTrigger asChild>
 				<FilterTriggerButton isActive={Boolean(value)}>
 					<div className="flex items-center gap-2">
-						<CalendarIcon className="text-primary/80 size-4 shrink-0" />
+						<FilterIcon kind="date" className="text-primary/80 size-4 shrink-0" />
 						<span className="truncate whitespace-nowrap" suppressHydrationWarning>
 							{label}
 						</span>

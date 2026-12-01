@@ -1,12 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { Mountain } from 'lucide-react';
 import { EventDifficultyEnum, type EventDifficulty } from '@event-space/shared';
 import { useTranslation } from '@/hooks/translation';
 import { useLabels } from '@/hooks/labels/useLabels';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/primitives/popover';
 import { CategoryPill, FilterPopoverActions, FilterTriggerButton } from '@/components/filters';
+import { FilterIcon } from '@/components/filters/FilterIcon';
 import type { EventsFiltersState } from './types';
 
 const DIFFICULTY_OPTIONS = EventDifficultyEnum.options;
@@ -90,7 +90,7 @@ export function DifficultyFilterSection({
 		<Popover open={isOpen} onOpenChange={handleOpenChange}>
 			<PopoverTrigger asChild>
 				<FilterTriggerButton isActive={isApplied}>
-					<Mountain className="text-primary/80 size-4" />
+					<FilterIcon kind="difficulty" className="text-primary/80 size-4" />
 					{label}
 				</FilterTriggerButton>
 			</PopoverTrigger>
