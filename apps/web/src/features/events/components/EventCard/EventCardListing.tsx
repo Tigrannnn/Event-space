@@ -69,7 +69,7 @@ export default function EventCardListing({ event }: EventCardProps) {
 			onClick={handleBookClick}
 			className="bg-primary relative z-20 w-full rounded-md px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:brightness-90"
 		>
-			{translate('event.chooseDates')}
+			{translate('event.bookTrip')}
 		</button>
 	);
 

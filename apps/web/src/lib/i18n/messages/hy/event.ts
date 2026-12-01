@@ -23,6 +23,7 @@ export const event: Messages['event'] = {
 	bookSpot: 'Ամրագրել տեղ',
 	wantToGo: 'Ուզում եմ գնալ',
 	perPersonLong: 'մեկ անձի համար',
+	bookTrip: 'Ամրագրել ուղևորությունը',
 	bookAnotherSpot: 'Ավելին ամրագրել',
 	secureBooking: 'Անվտանգ ամրագում',
 	date: 'Ամսաթիվ',

@@ -428,7 +428,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 								onClick={handleBookClick}
 								disabled={isSoldOut}
 							>
-								{isSoldOut ? translate('event.noSpotsLeft') : translate('event.book')}
+								{isSoldOut ? translate('event.noSpotsLeft') : translate('event.bookTrip')}
 							</Button>
 						)}
 						<ul className="mt-3 space-y-1.5 text-sm text-gray-700 dark:text-gray-300">

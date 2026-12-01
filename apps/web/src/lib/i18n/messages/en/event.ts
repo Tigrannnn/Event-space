@@ -21,6 +21,7 @@ export const event = {
 	bookSpot: 'Book a spot',
 	wantToGo: 'I want to go',
 	perPersonLong: 'per person',
+	bookTrip: 'Book a trip',
 	bookAnotherSpot: 'Book another spot',
 	secureBooking: 'Secure booking',
 	date: 'Date',

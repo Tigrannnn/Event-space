@@ -23,6 +23,7 @@ export const event: Messages['event'] = {
 	bookSpot: 'Забронировать место',
 	wantToGo: 'Хочу поехать',
 	perPersonLong: 'за человека',
+	bookTrip: 'Забронировать поездку',
 	bookAnotherSpot: 'Забронировать ещё место',
 	secureBooking: 'Безопасное бронирование',
 	date: 'Дата',
