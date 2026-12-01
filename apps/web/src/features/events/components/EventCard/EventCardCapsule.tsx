@@ -64,7 +64,7 @@ export default function EventCardCapsule({ event }: EventCardProps) {
 			onClick={handleBookClick}
 			className="bg-primary relative z-20 flex w-full items-center justify-center gap-1.5 rounded-full py-3 text-sm font-bold text-white transition-all hover:brightness-125 active:scale-[0.98]"
 		>
-			{translate('event.bookTour')}
+			{translate('event.wantToGo')}
 			<ArrowUpRight className="size-4" strokeWidth={2.5} />
 		</button>
 	);

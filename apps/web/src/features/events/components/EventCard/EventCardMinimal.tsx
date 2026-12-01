@@ -65,7 +65,7 @@ export default function EventCardMinimal({ event }: EventCardProps) {
 			onClick={handleBookClick}
 			className="bg-primary hover:bg-primary/90 relative z-20 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-colors"
 		>
-			{translate('event.bookTour')}
+			{translate('event.book')}
 		</button>
 	);
 

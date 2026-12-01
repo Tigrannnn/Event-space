@@ -66,7 +66,7 @@ export default function EventCardSoft({ event }: EventCardProps) {
 			onClick={handleBookClick}
 			className="bg-primary relative z-20 rounded-full px-6 py-3 text-sm font-bold text-white shadow-md transition-transform hover:scale-105 active:scale-95"
 		>
-			{translate('event.bookTour')}
+			{translate('event.signUp')}
 		</button>
 	);
 

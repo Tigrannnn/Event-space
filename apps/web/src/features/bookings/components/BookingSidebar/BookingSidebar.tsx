@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, BookOpen, Calendar, MapPin, Navigation, Plus, Ticket } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Calendar, CalendarCheck, MapPin, Navigation, Plus, Ticket } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
@@ -244,7 +244,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 							{formatCurrency(quote.unitPrice)}
 						</span>
 						<span className="text-sm text-gray-500 dark:text-gray-400">
-							{translate('event.perPerson')}
+							{translate('event.perPersonLong')}
 						</span>
 					</div>
 
@@ -309,8 +309,8 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 						</div>
 					) : (
 						<Button variant="primary" className="w-full" onClick={handleBookClick} disabled={isSoldOut}>
-							<BookOpen className="h-4 w-4" />
-							{isSoldOut ? translate('event.noSpotsLeft') : translate('event.bookTour')}
+							<CalendarCheck className="h-4 w-4" />
+							{isSoldOut ? translate('event.noSpotsLeft') : translate('event.signUp')}
 						</Button>
 					)}
 					<p className="flex items-center justify-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
@@ -428,7 +428,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 								onClick={handleBookClick}
 								disabled={isSoldOut}
 							>
-								{isSoldOut ? translate('event.noSpotsLeft') : translate('event.bookTour')}
+								{isSoldOut ? translate('event.noSpotsLeft') : translate('event.book')}
 							</Button>
 						)}
 						<ul className="mt-3 space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
@@ -506,7 +506,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 								{formatCurrency(quote.baseUnitPrice)}
 							</span>
 						)}
-						<span className="text-sm font-medium text-white/70">{translate('event.perPerson')}</span>
+						<span className="text-sm font-medium text-white/70">{translate('event.perPersonLong')}</span>
 					</div>
 
 					<div className="mt-5 flex items-center gap-3">
@@ -572,7 +572,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 								disabled={isSoldOut}
 								className="bg-primary flex h-13 w-full items-center justify-center gap-2 rounded-full text-base font-bold text-white transition-all hover:brightness-125 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
 							>
-								{isSoldOut ? translate('event.noSpotsLeft') : translate('event.bookTour')}
+								{isSoldOut ? translate('event.noSpotsLeft') : translate('event.wantToGo')}
 								{!isSoldOut && <ArrowUpRight className="size-5" strokeWidth={2.5} />}
 							</button>
 						)}
@@ -691,7 +691,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 						</div>
 					) : (
 						<Button variant="primary" className="w-full" onClick={handleBookClick} disabled={isSoldOut}>
-							{isSoldOut ? translate('event.noSpotsLeft') : translate('event.bookTour')}
+							{isSoldOut ? translate('event.noSpotsLeft') : translate(isDrawer ? 'event.book' : 'event.bookSpot')}
 						</Button>
 					)}
 					<p className="mt-3 flex items-center justify-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
@@ -794,7 +794,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 						</div>
 					) : (
 						<Button variant="primary" className="w-full" onClick={handleBookClick} disabled={isSoldOut}>
-							{isSoldOut ? translate('event.noSpotsLeft') : translate('event.bookTour')}
+							{isSoldOut ? translate('event.noSpotsLeft') : translate('event.book')}
 						</Button>
 					)}
 					<p className="mt-3 flex items-center justify-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">

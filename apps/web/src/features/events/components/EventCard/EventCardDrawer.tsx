@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, CalendarDays, Plus, Star, Ticket } from 'lucide-react';
+import { CalendarDays, CalendarPlus, Plus, Star, Ticket } from 'lucide-react';
 import { getEventCoverImageUrl } from '@event-space/shared';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { FavoriteButton } from '@/features/favorites/components/FavoriteButton';
@@ -92,11 +92,11 @@ export default function EventCardDrawer({ event }: EventCardProps) {
 			<button
 				type="button"
 				onClick={handleBookClick}
-				aria-label={translate('event.bookTour')}
-				title={translate('event.bookTour')}
+				aria-label={translate('event.book')}
+				title={translate('event.book')}
 				className={`${ACTION} ${solid}`}
 			>
-				<ArrowUpRight className="size-5" strokeWidth={2.5} />
+				<CalendarPlus className="size-5" strokeWidth={2.25} />
 			</button>
 		);
 	};

@@ -69,7 +69,7 @@ export default function EventCardMarket({ event }: EventCardProps) {
 			onClick={handleBookClick}
 			className="bg-primary relative z-20 w-full rounded-xl py-2.5 text-sm font-semibold text-white transition-all hover:brightness-90 active:scale-[0.98]"
 		>
-			{translate('event.bookTour')}
+			{translate('event.bookSpot')}
 		</button>
 	);
 
