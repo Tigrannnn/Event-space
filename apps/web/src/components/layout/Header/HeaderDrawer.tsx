@@ -6,7 +6,8 @@ import { Menu, Search, X } from 'lucide-react';
 import { localizePath } from '@/lib/i18n/config';
 import { ModalType } from '@/stores';
 import { SEARCH_FIELD_DIM, SEARCH_INPUT_PROPS, SearchDropdown } from '@/features/search';
-import { AuthSkeleton } from './AuthSkeleton';
+import { AuthGhost, GhostLabel, ghostTone } from './AuthGhost';
+import { cn } from '@/utils/cn';
 import { useHeaderControls } from './useHeaderControls';
 import MenuDrawer from './MenuDrawer';
 
@@ -35,6 +36,23 @@ export default function HeaderDrawer() {
 	} = useHeaderControls();
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 	const pending = myBookingsCount + myFavoritesCount;
+
+	const tone = ghostTone();
+	const ghost = (
+		<AuthGhost className="gap-2">
+			<span className="flex h-9 items-center rounded-full border-2 border-gray-300 px-3 text-xs font-bold md:h-11 md:px-5 md:text-sm dark:border-neutral-700">
+				<GhostLabel tone={tone}>{translate('header.logIn')}</GhostLabel>
+			</span>
+			<span
+				className={cn(
+					'flex h-9 items-center rounded-full px-3 text-xs font-bold text-transparent md:h-11 md:px-5 md:text-sm',
+					tone,
+				)}
+			>
+				{translate('header.signUp')}
+			</span>
+		</AuthGhost>
+	);
 
 	return (
 		<header className="relative z-40 border-b border-gray-200/60 bg-transparent backdrop-blur-xl dark:border-white/10 dark:bg-transparent">
@@ -85,7 +103,7 @@ export default function HeaderDrawer() {
 				</div>
 
 				<div className="order-3 hidden items-center gap-2 md:flex">
-					{!isHydrated || isUserLoading ? <AuthSkeleton hint={authHint} userCount={0} /> : null}
+					{(!isHydrated || isUserLoading) && authHint === 'guest' && ghost}
 					{isHydrated && !isUserLoading && !user && (
 						<>
 							<button

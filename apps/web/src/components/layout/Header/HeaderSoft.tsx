@@ -9,7 +9,7 @@ import LanguagePill from '@/components/ui/LanguageSwitcher/LanguagePill';
 import ContactIcons from './ContactIcons';
 import ContactTile from './ContactTile';
 import { SEARCH_INPUT_PROPS, SearchDropdown } from '@/features/search';
-import { AuthSkeleton } from './AuthSkeleton';
+import { AuthGhost, GhostLabel, GhostShape } from './AuthGhost';
 import { useHeaderControls } from './useHeaderControls';
 
 const countBadge =
@@ -43,6 +43,31 @@ export default function HeaderSoft() {
 	const pill =
 		'relative flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/25';
 
+	const ghost =
+		authHint === 'user' ? (
+			<AuthGhost className="gap-1.5">
+				{[favoritesLabel, bookingsLabel].map((label) => (
+					<span key={label} className={pill}>
+						<GhostShape className="size-[18px] rounded bg-white/30" />
+						<GhostLabel tone="bg-white/30">{label}</GhostLabel>
+					</span>
+				))}
+				<span className="flex items-center gap-2 rounded-full bg-white/35 py-1.5 pr-4 pl-1.5 text-sm font-bold">
+					<GhostShape className="size-7 rounded-full bg-white/50" />
+					<GhostLabel tone="bg-white/50">{translate('header.profile')}</GhostLabel>
+				</span>
+			</AuthGhost>
+		) : (
+			<AuthGhost className="gap-1.5">
+				<span className={pill}>
+					<GhostLabel tone="bg-white/30">{translate('header.logIn')}</GhostLabel>
+				</span>
+				<span className="rounded-full bg-white/35 px-5 py-2 text-sm font-bold text-transparent">
+					{translate('header.signUp')}
+				</span>
+			</AuthGhost>
+		);
+
 	return (
 		<header className="from-primary to-accent relative z-40 rounded-b-[2rem] bg-linear-to-r text-white shadow-lg sm:rounded-b-[2.5rem]">
 			<div className="relative mx-auto max-w-[1600px] px-4 pt-4 pb-5 sm:px-8 sm:pt-5 sm:pb-6">
@@ -64,7 +89,9 @@ export default function HeaderSoft() {
 					<nav className="ml-auto hidden shrink-0 items-center gap-1.5 md:flex">
 						<ContactIcons onDark className="mr-1" />
 						<LanguagePill onDark className="mr-1" />
-						{!isHydrated || isUserLoading ? <AuthSkeleton hint={authHint} onDark /> : user ? (
+						{!isHydrated || isUserLoading ? (
+							ghost
+						) : user ? (
 							<>
 								<Link href={localizePath('/favorites', navigation.locale)} className={pill}>
 									<span className="relative">

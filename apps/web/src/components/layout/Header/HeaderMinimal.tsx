@@ -8,7 +8,8 @@ import { ModalType } from '@/stores';
 import LanguageMenu from '@/components/ui/LanguageSwitcher/LanguageMenu';
 import ContactIcons from './ContactIcons';
 import { SEARCH_FIELD_DIM, SEARCH_INPUT_PROPS, SearchDropdown } from '@/features/search';
-import { AuthSkeleton } from './AuthSkeleton';
+import { AuthGhost, GhostLabel, GhostShape, ghostTone } from './AuthGhost';
+import { cn } from '@/utils/cn';
 import { useHeaderControls } from './useHeaderControls';
 
 const countBadge =
@@ -41,6 +42,32 @@ export default function HeaderMinimal() {
 
 	const actionLink =
 		'relative flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-neutral-800';
+
+	const tone = ghostTone();
+	const ghost =
+		authHint === 'user' ? (
+			<AuthGhost className="gap-1">
+				{[favoritesLabel, bookingsLabel].map((label) => (
+					<span key={label} className={actionLink}>
+						<GhostShape className={cn('size-5 rounded', tone)} />
+						<GhostLabel tone={tone}>{label}</GhostLabel>
+					</span>
+				))}
+				<span className="ml-1 flex items-center gap-2 rounded-full border border-gray-300 py-1.5 pr-4 pl-1.5 text-sm font-medium dark:border-neutral-700">
+					<GhostShape className={cn('size-7 rounded-full', tone)} />
+					<GhostLabel tone={tone}>{translate('header.profile')}</GhostLabel>
+				</span>
+			</AuthGhost>
+		) : (
+			<AuthGhost className="gap-1">
+				<span className={actionLink}>
+					<GhostLabel tone={tone}>{translate('header.logIn')}</GhostLabel>
+				</span>
+				<span className={cn('rounded-full px-5 py-2.5 text-sm font-semibold text-transparent', tone)}>
+					{translate('header.signUp')}
+				</span>
+			</AuthGhost>
+		);
 
 	return (
 		<header className="relative z-40 border-b border-gray-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
@@ -98,7 +125,9 @@ export default function HeaderMinimal() {
 				<nav className="hidden shrink-0 items-center gap-1 md:flex">
 					<ContactIcons className="mr-1 hidden xl:flex" />
 					<LanguageMenu className="mr-1" />
-					{!isHydrated || isUserLoading ? <AuthSkeleton hint={authHint} /> : user ? (
+					{!isHydrated || isUserLoading ? (
+						ghost
+					) : user ? (
 						<>
 							<Link href={localizePath('/favorites', navigation.locale)} className={actionLink}>
 								<span className="relative">

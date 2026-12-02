@@ -11,6 +11,7 @@ import { ModalType } from '@/stores';
 import LanguageTile from '@/components/ui/LanguageSwitcher/LanguageTile';
 import ContactTile from './ContactTile';
 import { SEARCH_INPUT_PROPS, SearchDropdown } from '@/features/search';
+import { AuthGhost, GhostLabel, GhostShape } from './AuthGhost';
 import { useHeaderControls } from './useHeaderControls';
 import { isRouteActive } from '@/utils/route';
 import { cn } from '@/utils/cn';
@@ -51,12 +52,30 @@ export default function HeaderCapsule() {
 		'relative flex flex-col items-center gap-1 rounded-2xl px-3 py-1.5 text-xs font-semibold text-white/80 transition-colors hover:bg-white/10 hover:text-white';
 
 	const account = isLoading ? (
-		<div
-			className={cn(
-				'h-10 animate-pulse rounded-full bg-white/15',
-				authHint === 'user' ? 'w-52' : 'w-40',
-			)}
-		/>
+		authHint === 'user' ? (
+			<AuthGhost className="gap-1">
+				{[favoritesLabel, bookingsLabel, translate('header.profile')].map((label) => (
+					<span key={label} className={accountLink}>
+						<GhostShape className="size-5 rounded bg-white/25" />
+						<GhostLabel tone="bg-white/25" bar="h-2">
+							{label}
+						</GhostLabel>
+					</span>
+				))}
+			</AuthGhost>
+		) : (
+			<AuthGhost className="gap-2">
+				<span className="flex items-center gap-2 px-4 py-2.5 text-base font-bold">
+					<GhostLabel tone="bg-white/25" bar="h-3">
+						{translate('header.logIn')}
+					</GhostLabel>
+					<GhostShape className="size-5 rounded bg-white/25" />
+				</span>
+				<span className="rounded-full bg-white/25 px-5 py-2.5 text-sm font-bold text-transparent">
+					{translate('header.signUp')}
+				</span>
+			</AuthGhost>
+		)
 	) : user ? (
 		<div className="flex items-center gap-1">
 			<Link href={localizePath('/favorites', navigation.locale)} className={accountLink}>

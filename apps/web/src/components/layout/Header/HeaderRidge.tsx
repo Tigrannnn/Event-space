@@ -10,7 +10,7 @@ import { ModalType } from '@/stores';
 import { SEARCH_FIELD_DIM, SEARCH_INPUT_PROPS, SearchDropdown } from '@/features/search';
 import LanguageMenu from '@/components/ui/LanguageSwitcher/LanguageMenu';
 import { cn } from '@/utils/cn';
-import { AuthSkeleton } from './AuthSkeleton';
+import { AuthGhost, GhostLabel } from './AuthGhost';
 import { useHeaderControls } from './useHeaderControls';
 
 const navLink =
@@ -56,6 +56,38 @@ export default function HeaderRidge() {
 
 	const count = (value: number) =>
 		value > 0 && <span className="text-gray-500 tabular-nums">{value}</span>;
+
+	const ghost =
+		authHint === 'user' ? (
+			<AuthGhost className="gap-1">
+				{[translate('header.favorites'), translate('header.bookings')].map((label) => (
+					<span key={label} className={navLink}>
+						<GhostLabel tone="bg-gray-200" bar="h-3">
+							{label}
+						</GhostLabel>
+					</span>
+				))}
+				<span className={pill}>
+					<GhostLabel tone="bg-gray-200" bar="h-3">
+						{translate('header.profile')}
+					</GhostLabel>
+				</span>
+			</AuthGhost>
+		) : (
+			<AuthGhost className="gap-1">
+				<span className={cn(navLink, 'hidden lg:flex')}>
+					<GhostLabel tone="bg-gray-200" bar="h-3">
+						{translate('header.aboutUs')}
+					</GhostLabel>
+				</span>
+				<span className={pill}>
+					<GhostLabel tone="bg-gray-200" bar="h-3">
+						{translate('header.logIn')}
+					</GhostLabel>
+				</span>
+				<span className={cn(pill, 'bg-gray-300 text-transparent')}>{translate('header.signUp')}</span>
+			</AuthGhost>
+		);
 
 	return (
 		<header className="relative z-40 bg-white px-4 sm:px-6 lg:px-8">
@@ -139,7 +171,7 @@ export default function HeaderRidge() {
 					)}
 				>
 					{!isHydrated || isUserLoading ? (
-						<AuthSkeleton hint={authHint} />
+						ghost
 					) : user ? (
 						<>
 							<Link href={localizePath('/favorites', navigation.locale)} className={navLink}>

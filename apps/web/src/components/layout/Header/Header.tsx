@@ -7,7 +7,7 @@ import Button from '@/components/ui/Buttons/Button';
 import { SearchBar } from '@/components/ui/SearchBar';
 import { SearchDropdown } from '@/features/search';
 import { ModalType } from '@/stores';
-import { AuthSkeleton } from './AuthSkeleton';
+import { AuthGhost, GhostLabel } from './AuthGhost';
 import { useHeaderControls } from './useHeaderControls';
 
 import { SearchIcon } from 'lucide-react';
@@ -37,6 +37,22 @@ export default function Header() {
 	} = useHeaderControls();
 	const [brandFirstWord, ...brandRestWords] = brand.name.split(' ');
 	const brandRest = brandRestWords.join(' ');
+
+	const ghostPill =
+		'flex items-center rounded-full border border-white/40 bg-white/25 px-4 py-2 text-sm font-bold lg:px-5 lg:py-2.5';
+	const ghostLabels =
+		authHint === 'user'
+			? [translate('header.favorites'), translate('header.bookings'), translate('header.profile')]
+			: [translate('header.signUp'), translate('header.logIn')];
+	const ghost = (
+		<AuthGhost className="gap-3">
+			{ghostLabels.map((label) => (
+				<span key={label} className={ghostPill}>
+					<GhostLabel tone="bg-white/40">{label}</GhostLabel>
+				</span>
+			))}
+		</AuthGhost>
+	);
 
 	return (
 		<header className="from-primary to-accent relative top-0 z-40 bg-linear-to-r px-2 py-3 sm:px-8 md:py-6 lg:py-10">
@@ -93,14 +109,14 @@ export default function Header() {
 					{/* Auth buttons */}
 					<nav className="hidden shrink-0 items-center gap-3 md:flex">
 						{!isHydrated || isUserLoading ? (
-							<AuthSkeleton hint={authHint} onDark />
+							ghost
 						) : user ? (
 							// Links so Next prefetches the route before the click is made.
 							<>
 								<Link href={localizePath('/favorites', navigation.locale)}>
 									<Button
 										variant="secondary"
-										className="rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md hover:bg-white/35 hover:text-white sm:rounded-full dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30 dark:hover:text-white relative px-4 py-2 text-sm lg:px-5 lg:py-2.5"
+										className="relative rounded-full border border-white/40 bg-white/25 px-4 py-2 text-sm text-white backdrop-blur-md hover:bg-white/35 hover:text-white sm:rounded-full lg:px-5 lg:py-2.5 dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30 dark:hover:text-white"
 									>
 										{translate('header.favorites')}
 										{myFavoritesCount > 0 && (
@@ -114,7 +130,7 @@ export default function Header() {
 								<Link href={localizePath('/bookings', navigation.locale)}>
 									<Button
 										variant="secondary"
-										className="rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md hover:bg-white/35 hover:text-white sm:rounded-full dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30 dark:hover:text-white relative px-4 py-2 text-sm lg:px-5 lg:py-2.5"
+										className="relative rounded-full border border-white/40 bg-white/25 px-4 py-2 text-sm text-white backdrop-blur-md hover:bg-white/35 hover:text-white sm:rounded-full lg:px-5 lg:py-2.5 dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30 dark:hover:text-white"
 									>
 										{translate('header.bookings')}
 										{myBookingsCount > 0 && (
@@ -126,7 +142,10 @@ export default function Header() {
 								</Link>
 
 								<Link href={localizePath('/profile', navigation.locale)}>
-									<Button variant="secondary" className="rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md hover:bg-white/35 hover:text-white sm:rounded-full dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30 dark:hover:text-white px-4 py-2 text-sm lg:px-5 lg:py-2.5">
+									<Button
+										variant="secondary"
+										className="rounded-full border border-white/40 bg-white/25 px-4 py-2 text-sm text-white backdrop-blur-md hover:bg-white/35 hover:text-white sm:rounded-full lg:px-5 lg:py-2.5 dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30 dark:hover:text-white"
+									>
 										{user.name.split(' ')[0].trim().length <= 10
 											? user.name.split(' ')[0]
 											: translate('header.profile')}
@@ -138,14 +157,14 @@ export default function Header() {
 								<Button
 									variant="secondary"
 									onClick={() => openModal(ModalType.Register)}
-									className="rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md hover:bg-white/35 hover:text-white sm:rounded-full dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30 dark:hover:text-white px-4 py-2 text-sm lg:px-5 lg:py-2.5"
+									className="rounded-full border border-white/40 bg-white/25 px-4 py-2 text-sm text-white backdrop-blur-md hover:bg-white/35 hover:text-white sm:rounded-full lg:px-5 lg:py-2.5 dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30 dark:hover:text-white"
 								>
 									{translate('header.signUp')}
 								</Button>
 								<Button
 									variant="secondary"
 									onClick={() => openModal(ModalType.Login)}
-									className="rounded-full border border-white/40 bg-white/25 text-white backdrop-blur-md hover:bg-white/35 hover:text-white sm:rounded-full dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30 dark:hover:text-white px-4 py-2 text-sm lg:px-5 lg:py-2.5"
+									className="rounded-full border border-white/40 bg-white/25 px-4 py-2 text-sm text-white backdrop-blur-md hover:bg-white/35 hover:text-white sm:rounded-full lg:px-5 lg:py-2.5 dark:border-white/30 dark:bg-white/20 dark:text-white dark:hover:bg-white/30 dark:hover:text-white"
 								>
 									{translate('header.logIn')}
 								</Button>

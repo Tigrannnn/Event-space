@@ -8,7 +8,8 @@ import { ModalType } from '@/stores';
 import LanguageTile from '@/components/ui/LanguageSwitcher/LanguageTile';
 import ContactTile from './ContactTile';
 import { SEARCH_INPUT_PROPS, SearchDropdown } from '@/features/search';
-import { AuthSkeleton } from './AuthSkeleton';
+import { AuthGhost, GhostLabel, GhostShape, ghostTone } from './AuthGhost';
+import { cn } from '@/utils/cn';
 import { useHeaderControls } from './useHeaderControls';
 
 const countBadge =
@@ -41,6 +42,30 @@ export default function HeaderMarket() {
 	const actionLink =
 		'relative flex min-w-16 flex-col items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-neutral-800 dark:hover:text-white';
 
+	const tone = ghostTone();
+	const ghost =
+		authHint === 'user' ? (
+			<AuthGhost className="gap-1">
+				{[favoritesLabel, bookingsLabel, translate('header.profile')].map((label) => (
+					<span key={label} className={actionLink}>
+						<GhostShape className={cn('size-6 rounded-md', tone)} />
+						<GhostLabel tone={tone} bar="h-2">
+							{label}
+						</GhostLabel>
+					</span>
+				))}
+			</AuthGhost>
+		) : (
+			<AuthGhost className="gap-1">
+				<span className="px-4 py-2.5 text-sm font-semibold">
+					<GhostLabel tone={tone}>{translate('header.logIn')}</GhostLabel>
+				</span>
+				<span className={cn('rounded-xl px-5 py-2.5 text-sm font-semibold text-transparent', tone)}>
+					{translate('header.signUp')}
+				</span>
+			</AuthGhost>
+		);
+
 	return (
 		<header className="relative z-40 border-b border-gray-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
 			<div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
@@ -52,9 +77,9 @@ export default function HeaderMarket() {
 				</Link>
 
 				<div className="ml-auto flex items-center gap-2 md:hidden">
-						<ContactTile />
-						<LanguageTile />
-					</div>
+					<ContactTile />
+					<LanguageTile />
+				</div>
 
 				<div
 					ref={searchBox.containerRef}
@@ -98,7 +123,9 @@ export default function HeaderMarket() {
 				<nav className="ml-auto hidden shrink-0 items-center gap-1 md:ml-0 md:flex">
 					<ContactTile />
 					<LanguageTile className="mr-1" />
-					{!isHydrated || isUserLoading ? <AuthSkeleton hint={authHint} /> : user ? (
+					{!isHydrated || isUserLoading ? (
+						ghost
+					) : user ? (
 						<>
 							<Link href={localizePath('/favorites', navigation.locale)} className={actionLink}>
 								<span className="relative">

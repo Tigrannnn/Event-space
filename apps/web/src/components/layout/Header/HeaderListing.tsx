@@ -8,7 +8,7 @@ import { ModalType } from '@/stores';
 import LanguageCode from '@/components/ui/LanguageSwitcher/LanguageCode';
 import ContactIcons from './ContactIcons';
 import { SEARCH_INPUT_PROPS, SearchDropdown } from '@/features/search';
-import { AuthSkeletonListing } from './AuthSkeletonListing';
+import { AuthGhost, GhostLabel, GhostShape } from './AuthGhost';
 import { useHeaderControls } from './useHeaderControls';
 
 const countBadge =
@@ -41,6 +41,33 @@ export default function HeaderListing() {
 	const actionLink =
 		'relative flex min-w-16 flex-col items-center gap-0.5 rounded-md px-3 py-1.5 text-[11px] font-medium text-white/90 transition-colors hover:bg-white/15 hover:text-white';
 
+	const ghost =
+		authHint === 'user' ? (
+			<AuthGhost className="gap-1">
+				{[favoritesLabel, bookingsLabel].map((label) => (
+					<span key={label} className={actionLink}>
+						<GhostShape className="size-5 rounded bg-white/25" />
+						<GhostLabel tone="bg-white/25" bar="h-2">
+							{label}
+						</GhostLabel>
+					</span>
+				))}
+				<span className="ml-1 flex items-center gap-2 rounded-md border border-white/30 py-1.5 pr-4 pl-1.5 text-sm font-medium">
+					<GhostShape className="size-7 rounded bg-white/25" />
+					<GhostLabel tone="bg-white/25">{translate('header.profile')}</GhostLabel>
+				</span>
+			</AuthGhost>
+		) : (
+			<AuthGhost className="gap-1">
+				<span className="rounded-md bg-white/25 px-4 py-2 text-sm font-semibold text-transparent">
+					{translate('header.signUp')}
+				</span>
+				<span className="rounded-md border border-white/30 px-4 py-2 text-sm font-semibold">
+					<GhostLabel tone="bg-white/25">{translate('header.logIn')}</GhostLabel>
+				</span>
+			</AuthGhost>
+		);
+
 	return (
 		<header className="relative z-40 bg-(--brand-bar) text-white">
 			<div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-4 gap-y-3 px-4 pt-3 pb-4 sm:px-6 lg:px-8">
@@ -59,7 +86,9 @@ export default function HeaderListing() {
 				<nav className="ml-auto hidden shrink-0 items-center gap-1 md:flex">
 					<ContactIcons onDark className="mr-2 hidden gap-1.5 xl:flex" />
 					<LanguageCode onDark className="mr-2" />
-					{!isHydrated || isUserLoading ? <AuthSkeletonListing hint={authHint} /> : user ? (
+					{!isHydrated || isUserLoading ? (
+						ghost
+					) : user ? (
 						<>
 							<Link href={localizePath('/favorites', navigation.locale)} className={actionLink}>
 								<span className="relative">
