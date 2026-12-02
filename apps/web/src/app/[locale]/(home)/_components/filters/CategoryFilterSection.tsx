@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState, type CSSProperties } from 'react';
+import { ChevronDownIcon } from 'lucide-react';
 import { Category, getCategoryTranslation } from '@event-space/shared';
 import { useTranslation } from '@/hooks/translation';
 import { ridgeTone } from '@/utils/ridge';
@@ -13,7 +14,7 @@ import {
 	CommandItem,
 	CommandList,
 } from '@/components/ui/primitives/command';
-import { CategoryPill, FilterPopoverActions, FilterTriggerButton } from '@/components/filters';
+import { CategoryPill, FilterPopoverActions } from '@/components/filters';
 import { getExtraSelectedCategories, getTopCategories } from './filter-utils';
 import type { EventsFiltersState } from './types';
 
@@ -131,11 +132,12 @@ export function CategoryFilterSection({
 			{remainingCategories.length > 0 && (
 				<Popover open={moreOpen} onOpenChange={handleMoreOpenChange}>
 					<PopoverTrigger asChild>
-						<FilterTriggerButton isActive={extraSelectedCount > 0}>
+						<CategoryPill isActive={extraSelectedCount > 0} className="inline-flex items-center gap-1.5">
 							{extraSelectedCount > 0
 								? `${translate('filters.more')} · ${extraSelectedCount}`
 								: translate('filters.more')}
-						</FilterTriggerButton>
+							<ChevronDownIcon className="size-3.5 shrink-0 opacity-60" />
+						</CategoryPill>
 					</PopoverTrigger>
 					<PopoverContent
 						align="start"
