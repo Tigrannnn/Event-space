@@ -153,13 +153,18 @@ export function MarketFiltersBar(props: EventsFiltersBarProps) {
 								</FilterTriggerButton>
 							</PopoverTrigger>
 							<PopoverContent
+								side="bottom"
 								align="end"
-								className="filter-panel text-foreground max-h-[75vh] w-[26rem] overflow-y-auto rounded-3xl p-5 shadow-lg dark:text-white"
+								avoidCollisions={false}
+								collisionPadding={16}
+								className="filter-panel text-foreground flex max-h-[min(42rem,var(--radix-popover-content-available-height))] w-[26rem] flex-col rounded-3xl p-0 shadow-lg dark:text-white"
 							>
-								<div className="space-y-6">
+								<div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5">
 									<FiltersBody {...props} filters={draft} onFiltersChange={setDraft} showCategories={false} />
 								</div>
-								<FilterPopoverActions onApply={apply} onReset={canReset ? reset : undefined} />
+								<div className="px-5 pb-4">
+									<FilterPopoverActions onApply={apply} onReset={canReset ? reset : undefined} />
+								</div>
 							</PopoverContent>
 						</Popover>
 					</div>

@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, BookOpen, Calendar, CalendarCheck, Check, CircleCheck, CirclePlus, Compass, Flag, MapPin, MapPinned, Navigation, Plus, Route, Ticket, TicketCheck } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Calendar, CalendarCheck, CirclePlus, Compass, Flag, MapPin, MapPinned, Navigation, Plus, Route, Ticket } from 'lucide-react';
+import { useSkinNav } from '@/hooks/skinNav';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
@@ -37,6 +38,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 	const navigation = useLocalizedNavigation();
 	const translate = useTranslation();
 	const skin = useSkin();
+	const { BookingsIcon } = useSkinNav();
 	const isMinimal = skin === 'minimal';
 	const isListing = skin === 'listing';
 	const isSoft = skin === 'soft';
@@ -303,7 +305,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 								{translate('event.bookAnotherSpot')}
 							</Button>
 							<Button variant="secondary" className="w-full" onClick={handleViewBooking}>
-								<Check className="h-4 w-4" />
+								<BookingsIcon className="h-4 w-4" />
 								{translate('event.viewMyBooking')}
 							</Button>
 						</div>
@@ -417,7 +419,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 									{translate('event.bookAnotherSpot')}
 								</Button>
 								<Button variant="secondary" className="w-full" onClick={handleViewBooking}>
-									<CircleCheck className="h-4 w-4" />
+									<BookingsIcon className="h-4 w-4" />
 									{translate('event.viewMyBooking')}
 								</Button>
 							</div>
@@ -552,7 +554,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 									onClick={handleViewBooking}
 									className="text-primary flex h-13 flex-1 items-center justify-center gap-2 rounded-full bg-(--capsule-wash) px-4 text-sm font-bold transition-colors hover:bg-(--capsule-line)"
 								>
-									<TicketCheck className="size-4 shrink-0" />
+									<BookingsIcon className="size-4 shrink-0" />
 									<span className="truncate">{translate('event.viewMyBooking')}</span>
 								</button>
 								<button
@@ -685,7 +687,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 								{translate('event.bookAnotherSpot')}
 							</Button>
 							<Button variant="secondary" className="w-full" onClick={handleViewBooking}>
-								<Ticket className="h-4 w-4" />
+								<BookingsIcon className="h-4 w-4" />
 								{translate('event.viewMyBooking')}
 							</Button>
 						</div>

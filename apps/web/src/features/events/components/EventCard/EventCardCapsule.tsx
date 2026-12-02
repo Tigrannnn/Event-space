@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, CalendarHeart, Plus, Star, TicketCheck } from 'lucide-react';
+import { ArrowUpRight, CalendarHeart, Plus, Star } from 'lucide-react';
+import { useSkinNav } from '@/hooks/skinNav';
 import { getEventCoverImageUrl } from '@event-space/shared';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { FavoriteButton } from '@/features/favorites/components/FavoriteButton';
@@ -27,6 +28,7 @@ export default function EventCardCapsule({ event }: EventCardProps) {
 		myBookingPath,
 		handleBookClick,
 	} = useEventCardState(event);
+	const { BookingsIcon } = useSkinNav();
 	const formatCurrency = useFormatCurrency();
 
 	const percent = pricing.maxDiscountPercent ?? 0;
@@ -45,7 +47,7 @@ export default function EventCardCapsule({ event }: EventCardProps) {
 				onClick={(e) => e.stopPropagation()}
 				className="text-primary bg-primary/10 hover:bg-primary/15 flex flex-1 items-center justify-center gap-1.5 rounded-full py-3 text-sm font-bold transition-colors"
 			>
-				<TicketCheck className="size-4" />
+				<BookingsIcon className="size-4" />
 				{translate('event.viewMyBooking')}
 			</Link>
 			<button

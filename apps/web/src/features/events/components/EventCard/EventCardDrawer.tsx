@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { CalendarCheck, CalendarPlus, CalendarRange, Plus, Star } from 'lucide-react';
+import { CalendarPlus, CalendarRange, Plus, Star } from 'lucide-react';
+import { useSkinNav } from '@/hooks/skinNav';
 import { getEventCoverImageUrl } from '@event-space/shared';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { FavoriteButton } from '@/features/favorites/components/FavoriteButton';
@@ -35,6 +36,7 @@ export default function EventCardDrawer({ event }: EventCardProps) {
 		myBookingPath,
 		handleBookClick,
 	} = useEventCardState(event);
+	const { BookingsIcon } = useSkinNav();
 	const formatCurrency = useFormatCurrency();
 
 	const percent = pricing.maxDiscountPercent ?? 0;
@@ -73,7 +75,7 @@ export default function EventCardDrawer({ event }: EventCardProps) {
 						title={translate('event.viewMyBooking')}
 						className={`${ACTION} ${solid}`}
 					>
-						<CalendarCheck className="size-5" />
+						<BookingsIcon className="size-5" />
 					</Link>
 					<button
 						type="button"
