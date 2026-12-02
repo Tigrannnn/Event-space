@@ -127,7 +127,7 @@ export function MarketFiltersBar(props: EventsFiltersBarProps) {
 		activeCount > 0 ? `${translate('filters.filters')} · ${activeCount}` : translate('filters.filters');
 
 	return (
-		<Shell className="border-gray-200/70 bg-gray-50/90 shadow-sm dark:border-gray-700/70 dark:bg-gray-900/85">
+		<Shell className="border-transparent bg-transparent">
 			<div className="mx-auto max-w-[1400px]">
 				<div className="md:hidden">
 					<HorizontalScroll

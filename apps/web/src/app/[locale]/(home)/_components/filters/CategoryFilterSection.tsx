@@ -40,9 +40,10 @@ export function CategoryFilterSection({
 
 	const skin = useSkin();
 	// Up to four categories all fit on screen, so "more" would only hide one behind a click; past
-	// four, the first three stay and the rest go behind it. The listing skin never folds anything:
-	// its row scrolls instead.
-	const showAll = skin === 'listing' || categories.length <= MAX_UNFOLDED_CATEGORIES;
+	// four, the first three stay and the rest go behind it. The listing, market and drawer
+	// skins never fold anything: their row scrolls instead.
+	const showAll =
+		skin === 'listing' || skin === 'market' || skin === 'drawer' || categories.length <= MAX_UNFOLDED_CATEGORIES;
 	const topCategories = useMemo(
 		() => (showAll ? categories : getTopCategories(categories, 3)),
 		[categories, showAll],
