@@ -10,6 +10,7 @@ import { useToastStore, ToastType } from '@/stores/toastStore';
 import { favoritesApi, type FavoritesPage } from '../api/favorites.api';
 import { useTranslation } from '@/hooks/translation';
 import { useApiError } from '@/hooks/apiError';
+import { useSkinNav } from '@/hooks/skinNav';
 
 const FAVORITES_KEY = ['favorites'];
 const FAVORITES_LIST_KEY = ['favorites', 'list'];
@@ -64,6 +65,7 @@ export const useToggleFavorite = () => {
 	const queryClient = useQueryClient();
 	const translate = useTranslation();
 	const apiError = useApiError();
+	const { favoritesKey } = useSkinNav();
 
 	return useMutation({
 		mutationKey: TOGGLE_KEY,
@@ -103,7 +105,7 @@ export const useToggleFavorite = () => {
 			}
 
 			addToast(
-				isFavorite ? translate('favorites.removed') : translate('favorites.added'),
+				isFavorite ? translate(favoritesKey('removed')) : translate(favoritesKey('added')),
 				ToastType.SUCCESS,
 			);
 
@@ -117,7 +119,7 @@ export const useToggleFavorite = () => {
 				queryClient.setQueryData(FAVORITES_LIST_KEY, context.previousList);
 			}
 
-			addToast(apiError(error, 'favorites.failed'), ToastType.ERROR);
+			addToast(apiError(error, favoritesKey('failed')), ToastType.ERROR);
 		},
 		// Refetching while other taps are still on their way would put back an answer that is
 		// already out of date, so the cache is reconciled once, after the last one.

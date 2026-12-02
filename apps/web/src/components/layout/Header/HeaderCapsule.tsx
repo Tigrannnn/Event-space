@@ -4,7 +4,8 @@ import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Heart, Search, Ticket, User, X } from 'lucide-react';
+import { ArrowUpRight, Search, User, X } from 'lucide-react';
+import { useSkinNav } from '@/hooks/skinNav';
 import { localizePath } from '@/lib/i18n/config';
 import { ModalType } from '@/stores';
 import LanguageTile from '@/components/ui/LanguageSwitcher/LanguageTile';
@@ -20,6 +21,7 @@ const countBadge =
 const tile = 'h-11 rounded-full px-4';
 
 export default function HeaderCapsule() {
+	const { FavoritesIcon, BookingsIcon, favoritesLabel, bookingsLabel } = useSkinNav();
 	const {
 		navigation,
 		translate,
@@ -59,17 +61,17 @@ export default function HeaderCapsule() {
 		<div className="flex items-center gap-1">
 			<Link href={localizePath('/favorites', navigation.locale)} className={accountLink}>
 				<span className="relative">
-					<Heart className="size-5" />
+					<FavoritesIcon className="size-5" />
 					{myFavoritesCount > 0 && <span className={countBadge}>{myFavoritesCount}</span>}
 				</span>
-				{translate('header.favorites')}
+				{favoritesLabel}
 			</Link>
 			<Link href={localizePath('/bookings', navigation.locale)} className={accountLink}>
 				<span className="relative">
-					<Ticket className="size-5" />
+					<BookingsIcon className="size-5" />
 					{myBookingsCount > 0 && <span className={countBadge}>{myBookingsCount}</span>}
 				</span>
-				{translate('header.bookings')}
+				{bookingsLabel}
 			</Link>
 			<Link href={localizePath('/profile', navigation.locale)} className={accountLink}>
 				<User className="size-5" />

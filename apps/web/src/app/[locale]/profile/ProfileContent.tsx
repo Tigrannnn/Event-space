@@ -8,10 +8,8 @@ import {
 	ArrowRight,
 	ArrowUpRight,
 	CogIcon,
-	Heart,
 	LogOut,
 	ShieldCheck,
-	Ticket,
 	User,
 	UserCog,
 } from 'lucide-react';
@@ -26,6 +24,7 @@ import { localizePath } from '@/lib/i18n/config';
 import { useTranslation } from '@/hooks/translation';
 import { useLabels } from '@/hooks/labels/useLabels';
 import { useSkin } from '@/providers/BrandProvider';
+import { useSkinNav } from '@/hooks/skinNav';
 
 interface ProfileContentProps {
 	initialUser: SafeUserData | null;
@@ -44,6 +43,7 @@ export default function ProfileContent({ initialUser }: ProfileContentProps) {
 	const { USER_ROLE_LABELS } = useLabels();
 	const confirm = useConfirm();
 	const skin = useSkin();
+	const { FavoritesIcon, BookingsIcon, favoritesText } = useSkinNav();
 	const isMinimal = isFlatSkin(skin);
 	const isListing = skin === 'listing';
 	const isSoft = skin === 'soft';
@@ -117,16 +117,16 @@ export default function ProfileContent({ initialUser }: ProfileContentProps) {
 			},
 			{
 				key: 'bookings',
-				icon: Ticket,
+				icon: BookingsIcon,
 				title: translate('profile.myBookings'),
 				hint: translate('profile.viewBookings'),
 				href: localizePath('/bookings', navigation.locale),
 			},
 			{
 				key: 'favorites',
-				icon: Heart,
-				title: translate('favorites.title'),
-				hint: translate('favorites.subtitle'),
+				icon: FavoritesIcon,
+				title: favoritesText('title'),
+				hint: favoritesText('subtitle'),
 				href: localizePath('/favorites', navigation.locale),
 			},
 			...(user.role === 'ADMIN'
@@ -606,7 +606,7 @@ export default function ProfileContent({ initialUser }: ProfileContentProps) {
 						>
 							<div className="flex items-center gap-3">
 								<div className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-100 sm:h-10 sm:w-10 dark:bg-green-900/30">
-									<Ticket className="h-4 w-4 text-green-600 sm:h-5 sm:w-5 dark:text-green-400" />
+									<BookingsIcon className="h-4 w-4 text-green-600 sm:h-5 sm:w-5 dark:text-green-400" />
 								</div>
 								<div className="text-left">
 									<p className="font-medium text-gray-900 dark:text-white">
@@ -626,12 +626,12 @@ export default function ProfileContent({ initialUser }: ProfileContentProps) {
 						>
 							<div className="flex items-center gap-3">
 								<div className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-100 sm:h-10 sm:w-10 dark:bg-rose-900/30">
-									<Heart className="h-4 w-4 text-rose-600 sm:h-5 sm:w-5 dark:text-rose-400" />
+									<FavoritesIcon className="h-4 w-4 text-rose-600 sm:h-5 sm:w-5 dark:text-rose-400" />
 								</div>
 								<div className="text-left">
-									<p className="font-medium text-gray-900 dark:text-white">{translate('favorites.title')}</p>
+									<p className="font-medium text-gray-900 dark:text-white">{favoritesText('title')}</p>
 									<p className="text-sm text-gray-500 dark:text-gray-400">
-										{translate('favorites.subtitle')}
+										{favoritesText('subtitle')}
 									</p>
 								</div>
 							</div>

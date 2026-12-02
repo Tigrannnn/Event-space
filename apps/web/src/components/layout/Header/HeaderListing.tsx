@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Heart, Search, Ticket, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
+import { useSkinNav } from '@/hooks/skinNav';
 import { localizePath } from '@/lib/i18n/config';
 import { ModalType } from '@/stores';
 import LanguageCode from '@/components/ui/LanguageSwitcher/LanguageCode';
@@ -18,6 +19,7 @@ const countBadge =
  * links on it, and a wide search field under them framed in the second brand colour.
  */
 export default function HeaderListing() {
+	const { FavoritesIcon, BookingsIcon, favoritesLabel, bookingsLabel } = useSkinNav();
 	const {
 		navigation,
 		translate,
@@ -61,17 +63,17 @@ export default function HeaderListing() {
 						<>
 							<Link href={localizePath('/favorites', navigation.locale)} className={actionLink}>
 								<span className="relative">
-									<Heart className="size-5" />
+									<FavoritesIcon className="size-5" />
 									{myFavoritesCount > 0 && <span className={countBadge}>{myFavoritesCount}</span>}
 								</span>
-								{translate('header.favorites')}
+								{favoritesLabel}
 							</Link>
 							<Link href={localizePath('/bookings', navigation.locale)} className={actionLink}>
 								<span className="relative">
-									<Ticket className="size-5" />
+									<BookingsIcon className="size-5" />
 									{myBookingsCount > 0 && <span className={countBadge}>{myBookingsCount}</span>}
 								</span>
-								{translate('header.bookings')}
+								{bookingsLabel}
 							</Link>
 							<Link
 								href={localizePath('/profile', navigation.locale)}

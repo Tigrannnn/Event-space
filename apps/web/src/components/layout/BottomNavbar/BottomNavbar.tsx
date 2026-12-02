@@ -8,7 +8,8 @@ import { useLocalizedNavigation } from '@/lib/i18n/navigation';
 import { useModalStore, ModalType } from '@/stores';
 import { useCurrentUser } from '@/features/users';
 import { useHydrated } from '@/hooks/hydration/useHydrated';
-import { Heart, HomeIcon, Ticket, UserIcon } from 'lucide-react';
+import { HomeIcon, UserIcon } from 'lucide-react';
+import { useSkinNav } from '@/hooks/skinNav';
 import { useTranslation } from '@/hooks/translation';
 import type { MessageKey } from '@/lib/i18n/messages';
 import { isRouteActive } from '@/utils/route';
@@ -56,6 +57,7 @@ export default function BottomNavbar() {
 	const authHint = useAuthHint();
 	const skeletonCount = authHint === 'user' ? 3 : 1;
 	const skin = useSkin();
+	const { FavoritesIcon, BookingsIcon, favoritesLabel, bookingsLabel } = useSkinNav();
 	const isMinimal = isFlatSkin(skin);
 	const isListing = skin === 'listing';
 	const isSoft = skin === 'soft';
@@ -82,18 +84,18 @@ export default function BottomNavbar() {
 							key: 'favorites',
 							href: localizePath('/favorites', locale),
 							route: '/favorites',
-							label: translate('header.favorites'),
-							aria: translate('header.favorites'),
-							Icon: Heart,
+							label: favoritesLabel,
+							aria: favoritesLabel,
+							Icon: FavoritesIcon,
 							count: myFavoritesCount,
 						},
 						{
 							key: 'bookings',
 							href: localizePath('/bookings', locale),
 							route: '/bookings',
-							label: translate('header.bookings'),
-							aria: translate('header.bookings'),
-							Icon: Ticket,
+							label: bookingsLabel,
+							aria: bookingsLabel,
+							Icon: BookingsIcon,
 							count: myBookingsCount,
 						},
 					]
@@ -233,12 +235,12 @@ export default function BottomNavbar() {
 				<Link
 					href={localizePath('/favorites', locale)}
 					className={`${linkClassName} relative`}
-					aria-label={translate('header.favorites')}
+					aria-label={favoritesLabel}
 				>
 					{myFavoritesCount > 0 && <span className={badgeClassName}>{myFavoritesCount}</span>}
-					<Heart height={16} />
+					<FavoritesIcon height={16} />
 					<span className="mt-1 text-[10px] font-medium sm:text-xs">
-						{translate('header.favorites')}
+						{favoritesLabel}
 					</span>
 				</Link>
 			)}
@@ -247,11 +249,11 @@ export default function BottomNavbar() {
 				<Link
 					href={localizePath('/bookings', locale)}
 					className={`${linkClassName} relative`}
-					aria-label={translate('header.bookings')}
+					aria-label={bookingsLabel}
 				>
 					{myBookingsCount > 0 && <span className={badgeClassName}>{myBookingsCount}</span>}
-					<Ticket height={16} />
-					<span className="mt-1 text-[10px] font-medium sm:text-xs">{translate('header.bookings')}</span>
+					<BookingsIcon height={16} />
+					<span className="mt-1 text-[10px] font-medium sm:text-xs">{bookingsLabel}</span>
 				</Link>
 			)}
 

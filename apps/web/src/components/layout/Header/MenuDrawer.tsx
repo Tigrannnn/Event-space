@@ -5,7 +5,8 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePreventScroll } from '@react-aria/overlays';
-import { ArrowUpRight, Heart, Info, LogOut, Ticket, User, X } from 'lucide-react';
+import { ArrowUpRight, Info, LogOut, User, X, type LucideIcon } from 'lucide-react';
+import { useSkinNav } from '@/hooks/skinNav';
 import { locales, localizePath } from '@/lib/i18n/config';
 import { useLocalizedNavigation } from '@/lib/i18n/navigation';
 import { useTranslation } from '@/hooks/translation';
@@ -44,6 +45,7 @@ interface MenuDrawerProps {
  */
 export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
 	const translate = useTranslation();
+	const { FavoritesIcon, BookingsIcon, favoritesLabel, bookingsLabel } = useSkinNav();
 	const brand = useBrand();
 	const { locale, switchLocale } = useLocalizedNavigation();
 	const { data: user } = useCurrentUser();
@@ -85,7 +87,7 @@ export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
 
 	if (!portalTarget || !isHydrated) return null;
 
-	const link = (path: string, label: string, Icon: typeof Heart, count?: number) => (
+	const link = (path: string, label: string, Icon: LucideIcon, count?: number) => (
 		<Link key={path} href={localizePath(path, locale)} onClick={onClose} className={ROW}>
 			<Icon className="text-primary size-5 shrink-0" />
 			<span className="flex-1">{label}</span>
@@ -151,8 +153,8 @@ export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
 											</span>
 										</span>
 									</div>
-									{link('/favorites', translate('header.favorites'), Heart, favoritesCount)}
-									{link('/bookings', translate('header.bookings'), Ticket, bookingsCount)}
+									{link('/favorites', favoritesLabel, FavoritesIcon, favoritesCount)}
+									{link('/bookings', bookingsLabel, BookingsIcon, bookingsCount)}
 									{link('/profile', translate('header.profile'), User)}
 								</section>
 							) : (

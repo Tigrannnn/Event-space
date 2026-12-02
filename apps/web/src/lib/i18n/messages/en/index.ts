@@ -1,4 +1,5 @@
 import { favorites } from './favorites';
+import { saved } from './saved';
 import { common } from './common';
 import { filters } from './filters';
 import { header } from './header';
@@ -17,6 +18,7 @@ import { legal } from './legal';
 
 export const en = {
 	favorites,
+	saved,
 	common,
 	filters,
 	header,

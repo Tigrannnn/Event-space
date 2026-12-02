@@ -5,6 +5,8 @@ export const header: Messages['header'] = {
 	search: 'Поиск',
 	bookings: 'Брони',
 	favorites: 'Избранное',
+	saved: 'Сохранённые',
+	trips: 'Поездки',
 	profile: 'Профиль',
 	signUp: 'Регистрация',
 	logIn: 'Войти',

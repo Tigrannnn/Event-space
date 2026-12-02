@@ -1,9 +1,8 @@
 'use client';
 
-import { Heart } from 'lucide-react';
+import { useSkinNav } from '@/hooks/skinNav';
 import { useToggleFavorite, useIsFavorite, useFavoriteIds } from '../hooks/useFavorites';
 import { useCurrentUser } from '@/features/users';
-import { useTranslation } from '@/hooks/translation';
 import { cn } from '@/lib/utils';
 import { ModalType, useModalStore } from '@/stores';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -17,8 +16,8 @@ interface FavoriteButtonProps {
 }
 
 export function FavoriteButton({ eventId, className, variant = 'overlay' }: FavoriteButtonProps) {
-	const translate = useTranslation();
 	const skin = useSkin();
+	const { FavoritesIcon, favoritesText } = useSkinNav();
 	const isMinimal = skin === 'minimal';
 	const isListing = skin === 'listing';
 	const isMarket = skin === 'market';
@@ -47,7 +46,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 			<button
 				type="button"
 				onClick={handleClick}
-				aria-label={isFavorite ? translate('favorites.remove') : translate('favorites.add')}
+				aria-label={isFavorite ? favoritesText('remove') : favoritesText('add')}
 				aria-pressed={isFavorite}
 				className={cn(
 					'relative z-20 flex size-10 items-center justify-center transition-transform hover:scale-110 active:scale-95',
@@ -58,7 +57,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 				{isUserLoading || (isFavoritesLoading && user) ? (
 					<Skeleton className="size-5 rounded-full" />
 				) : (
-					<Heart
+					<FavoritesIcon
 						className={cn(
 							'size-7 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] transition-colors',
 							isFavorite
@@ -79,7 +78,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 			<button
 				type="button"
 				onClick={handleClick}
-				aria-label={isFavorite ? translate('favorites.remove') : translate('favorites.add')}
+				aria-label={isFavorite ? favoritesText('remove') : favoritesText('add')}
 				aria-pressed={isFavorite}
 				className={cn(
 					'relative z-20 flex size-9 items-center justify-center rounded-md border bg-white shadow-sm transition-colors hover:bg-gray-50 dark:bg-neutral-900 dark:hover:bg-neutral-800',
@@ -93,7 +92,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 				{isUserLoading || (isFavoritesLoading && user) ? (
 					<Skeleton className="size-4 rounded" />
 				) : (
-					<Heart className={cn('size-[18px]', isFavorite && 'fill-current')} strokeWidth={2} />
+					<FavoritesIcon className={cn('size-[18px]', isFavorite && 'fill-current')} strokeWidth={2} />
 				)}
 			</button>
 		);
@@ -105,7 +104,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 			<button
 				type="button"
 				onClick={handleClick}
-				aria-label={isFavorite ? translate('favorites.remove') : translate('favorites.add')}
+				aria-label={isFavorite ? favoritesText('remove') : favoritesText('add')}
 				aria-pressed={isFavorite}
 				className={cn(
 					'relative z-20 flex size-10 items-center justify-center rounded-full backdrop-blur-md transition-transform hover:scale-110 active:scale-95',
@@ -117,7 +116,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 				{isUserLoading || (isFavoritesLoading && user) ? (
 					<Skeleton className="size-4 rounded-full" />
 				) : (
-					<Heart
+					<FavoritesIcon
 						className={cn(
 							'size-5 transition-colors',
 							isFavorite
@@ -138,7 +137,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 			<button
 				type="button"
 				onClick={handleClick}
-				aria-label={isFavorite ? translate('favorites.remove') : translate('favorites.add')}
+				aria-label={isFavorite ? favoritesText('remove') : favoritesText('add')}
 				aria-pressed={isFavorite}
 				className={cn(
 					'relative z-20 flex size-10 items-center justify-center rounded-full transition-colors',
@@ -154,7 +153,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 				{isUserLoading || (isFavoritesLoading && user) ? (
 					<Skeleton className="size-4 rounded-full" />
 				) : (
-					<Heart
+					<FavoritesIcon
 						className={cn(
 							'size-5',
 							isFavorite ? 'fill-white stroke-white' : 'fill-transparent stroke-gray-900',
@@ -173,7 +172,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 			<button
 				type="button"
 				onClick={handleClick}
-				aria-label={isFavorite ? translate('favorites.remove') : translate('favorites.add')}
+				aria-label={isFavorite ? favoritesText('remove') : favoritesText('add')}
 				aria-pressed={isFavorite}
 				className={cn(
 					'relative z-20 flex size-10 items-center justify-center rounded-full transition-all hover:scale-110 active:scale-95',
@@ -189,7 +188,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 				{isUserLoading || (isFavoritesLoading && user) ? (
 					<Skeleton className="size-4 rounded-full" />
 				) : (
-					<Heart
+					<FavoritesIcon
 						className={cn(
 							'size-4.5 transition-colors',
 							isFavorite ? 'fill-white stroke-white' : 'stroke-primary fill-transparent',
@@ -208,7 +207,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 			<button
 				type="button"
 				onClick={handleClick}
-				aria-label={isFavorite ? translate('favorites.remove') : translate('favorites.add')}
+				aria-label={isFavorite ? favoritesText('remove') : favoritesText('add')}
 				aria-pressed={isFavorite}
 				className={cn(
 					'relative z-20 flex size-9 items-center justify-center rounded-full transition-transform hover:scale-110 active:scale-95',
@@ -222,7 +221,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 				{isUserLoading || (isFavoritesLoading && user) ? (
 					<Skeleton className="size-4 rounded-full" />
 				) : (
-					<Heart
+					<FavoritesIcon
 						className={cn(
 							'size-5 transition-colors',
 							isFavorite
@@ -242,7 +241,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 		<button
 			type="button"
 			onClick={handleClick}
-			aria-label={isFavorite ? translate('favorites.remove') : translate('favorites.add')}
+			aria-label={isFavorite ? favoritesText('remove') : favoritesText('add')}
 			className={cn(
 				`relative z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/90 text-gray-700 shadow-sm backdrop-blur transition-all hover:scale-105 hover:bg-gray-200/80 hover:text-gray-300 sm:h-10 sm:w-10 dark:border-gray-700 dark:bg-gray-800/90 dark:text-gray-300 ${isFavorite ? 'dark:hover:text-rose-400' : 'dark:hover:text-gray-700'}`,
 				isFavorite &&
@@ -254,7 +253,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 			{isUserLoading || (isFavoritesLoading && user) ? (
 				<Skeleton className="h-5 w-5 rounded-full" />
 			) : (
-				<Heart className={cn('h-5 w-5 transition-all', isFavorite && 'fill-current')} />
+				<FavoritesIcon className={cn('h-5 w-5 transition-all', isFavorite && 'fill-current')} />
 			)}
 		</button>
 	);

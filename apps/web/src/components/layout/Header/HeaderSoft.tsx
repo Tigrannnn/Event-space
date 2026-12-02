@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { Heart, Search, Ticket, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
+import { useSkinNav } from '@/hooks/skinNav';
 import { localizePath } from '@/lib/i18n/config';
 import { ModalType } from '@/stores';
 import LanguagePill from '@/components/ui/LanguageSwitcher/LanguagePill';
@@ -20,6 +21,7 @@ const countBadge =
  * stacks a gradient strip over a gradient band, this keeps everything in a single calm one.
  */
 export default function HeaderSoft() {
+	const { FavoritesIcon, BookingsIcon, favoritesLabel, bookingsLabel } = useSkinNav();
 	const {
 		navigation,
 		translate,
@@ -66,17 +68,17 @@ export default function HeaderSoft() {
 							<>
 								<Link href={localizePath('/favorites', navigation.locale)} className={pill}>
 									<span className="relative">
-										<Heart className="size-[18px]" />
+										<FavoritesIcon className="size-[18px]" />
 										{myFavoritesCount > 0 && <span className={countBadge}>{myFavoritesCount}</span>}
 									</span>
-									{translate('header.favorites')}
+									{favoritesLabel}
 								</Link>
 								<Link href={localizePath('/bookings', navigation.locale)} className={pill}>
 									<span className="relative">
-										<Ticket className="size-[18px]" />
+										<BookingsIcon className="size-[18px]" />
 										{myBookingsCount > 0 && <span className={countBadge}>{myBookingsCount}</span>}
 									</span>
-									{translate('header.bookings')}
+									{bookingsLabel}
 								</Link>
 								<Link
 									href={localizePath('/profile', navigation.locale)}

@@ -3,6 +3,8 @@ export const header = {
 	search: 'Search',
 	bookings: 'Bookings',
 	favorites: 'Favorites',
+	saved: 'Saved',
+	trips: 'Trips',
 	profile: 'Profile',
 	signUp: 'Sign Up',
 	logIn: 'Log In',

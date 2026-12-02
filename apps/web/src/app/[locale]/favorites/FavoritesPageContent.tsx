@@ -1,10 +1,9 @@
 'use client';
 
 import { useCallback, useMemo } from 'react';
-import { Heart } from 'lucide-react';
 import { useGetFavorites } from '@/features/favorites/hooks/useFavorites';
 import EmptyState from '@/components/ui/EmptyState/EmptyState';
-import { useTranslation } from '@/hooks/translation';
+import { useSkinNav } from '@/hooks/skinNav';
 import { useLocalizedNavigation } from '@/lib/i18n/navigation';
 import { useSkin } from '@/providers/BrandProvider';
 import EventCard from '@/features/events/components/EventCard';
@@ -13,7 +12,7 @@ import LoadMoreTrigger from '@/components/ui/LoadMoreTrigger';
 import { useIntersectionObserver } from '@/hooks/observer/useIntersectionObserver';
 
 export default function FavoritesPageContent() {
-	const translate = useTranslation();
+	const { FavoritesIcon, favoritesText } = useSkinNav();
 	const navigation = useLocalizedNavigation();
 	const skin = useSkin();
 	const isListing = skin === 'listing';
@@ -41,12 +40,12 @@ export default function FavoritesPageContent() {
 	if (!favorites.length) {
 		return (
 			<EmptyState
-				icon={Heart}
+				icon={FavoritesIcon}
 				tone="rose"
 				headingAs="h1"
-				title={translate('favorites.title')}
-				description={translate('favorites.empty')}
-				actionLabel={translate('favorites.browse')}
+				title={favoritesText('title')}
+				description={favoritesText('empty')}
+				actionLabel={favoritesText('browse')}
 				onAction={() => navigation.push('/')}
 			/>
 		);
@@ -73,13 +72,13 @@ export default function FavoritesPageContent() {
 					<h1 className="flex items-center gap-3 text-3xl font-bold text-gray-900 dark:text-white in-data-[skin=drawer]:text-4xl in-data-[skin=drawer]:font-black in-data-[skin=drawer]:tracking-tight in-data-[skin=capsule]:capsule-star in-data-[skin=capsule]:block in-data-[skin=capsule]:text-primary in-data-[skin=capsule]:text-4xl in-data-[skin=capsule]:font-black in-data-[skin=capsule]:tracking-tight">
 						{isSoft && (
 							<span className="flex size-11 items-center justify-center rounded-full bg-rose-50 text-rose-500 dark:bg-rose-950/40">
-								<Heart className="size-5 fill-current" />
+								<FavoritesIcon className="size-5 fill-current" />
 							</span>
 						)}
-						{translate('favorites.title')}
+						{favoritesText('title')}
 					</h1>
 					<p className="mt-2 text-sm text-gray-500 in-data-[skin=capsule]:font-medium dark:text-gray-400">
-						{translate('favorites.subtitle')}
+						{favoritesText('subtitle')}
 					</p>
 				</div>
 			</div>

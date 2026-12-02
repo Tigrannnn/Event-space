@@ -1,15 +1,17 @@
 'use client';
 
 import type { AuthHint } from '@/hooks/authHint/useAuthHint';
+import { useSkinNav } from '@/hooks/skinNav';
 import { useTranslation } from '@/hooks/translation';
 
 export function AuthSkeletonListing({ hint }: { hint: AuthHint }) {
 	const translate = useTranslation();
+	const { favoritesLabel, bookingsLabel } = useSkinNav();
 
 	if (hint === 'user') {
 		return (
 			<div aria-hidden className="flex animate-pulse items-center gap-1 select-none">
-				{[translate('header.favorites'), translate('header.bookings')].map((label) => (
+				{[favoritesLabel, bookingsLabel].map((label) => (
 					<span
 						key={label}
 						className="flex min-w-16 flex-col items-center gap-0.5 px-3 py-1.5 text-[11px] font-medium"
