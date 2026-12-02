@@ -5,18 +5,15 @@ import { SlidersHorizontalIcon } from 'lucide-react';
 import { useTranslation } from '@/hooks/translation';
 import { cn } from '@/utils/cn';
 import { Button } from '@/components/ui/primitives/button';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/primitives/popover';
 import { HorizontalScroll } from '@/components/ui/HorizontalScroll';
-import { FilterPopoverActions, FilterTriggerButton } from '@/components/filters';
+import { FilterTriggerButton } from '@/components/filters';
 import { CategoryFilterSection } from './CategoryFilterSection';
 import { DateRangeFilterSection } from './DateRangeFilterSection';
 import { DifficultyFilterSection } from './DifficultyFilterSection';
 import { EventsFiltersDrawer } from './EventsFiltersDrawer';
-import { FiltersBody } from './FiltersBody';
 import { GuestsFilterSection } from './GuestsFilterSection';
 import { PriceRangeFilterSection } from './PriceRangeFilterSection';
 import { countActiveFilters, createEmptyFilters } from './filter-utils';
-import { useDraftFilters } from './useDraftFilters';
 import type { EventsFiltersBarProps } from './types';
 
 function useReset({ filters, onFiltersChange }: EventsFiltersBarProps) {
@@ -113,15 +110,9 @@ export function MinimalFiltersBar(props: EventsFiltersBarProps) {
 
 export function MarketFiltersBar(props: EventsFiltersBarProps) {
 	const translate = useTranslation();
-	const [panelOpen, setPanelOpen] = useState(false);
-	const [sheetOpen, setSheetOpen] = useState(false);
-	const { draft, setDraft, activeCount, canReset, apply, reset } = useDraftFilters(
-		props.filters,
-		props.onFiltersChange,
-		panelOpen,
-		() => setPanelOpen(false),
-	);
+	const [open, setOpen] = useState(false);
 	const { resetButton } = useReset(props);
+	const activeCount = countActiveFilters(props.filters);
 
 	const label =
 		activeCount > 0 ? `${translate('filters.filters')} · ${activeCount}` : translate('filters.filters');
@@ -134,7 +125,19 @@ export function MarketFiltersBar(props: EventsFiltersBarProps) {
 						className="min-h-11 items-center gap-2"
 						fadeClassName="from-gray-50 dark:from-gray-900"
 					>
-						<EventsFiltersDrawer {...props} open={sheetOpen} onOpenChange={setSheetOpen} />
+						<button
+							type="button"
+							aria-label={translate('filters.filters')}
+							onClick={() => setOpen(true)}
+							className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-900 dark:bg-neutral-800 dark:text-gray-100"
+						>
+							<SlidersHorizontalIcon className="size-5" />
+							{activeCount > 0 && (
+								<span className="bg-primary absolute -top-1 -right-1 flex min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-4 font-semibold text-white">
+									{activeCount}
+								</span>
+							)}
+						</button>
 						<Categories {...props} />
 					</HorizontalScroll>
 				</div>
@@ -145,31 +148,15 @@ export function MarketFiltersBar(props: EventsFiltersBarProps) {
 					</div>
 					<div className="flex shrink-0 items-center gap-2">
 						{resetButton}
-						<Popover open={panelOpen} onOpenChange={setPanelOpen}>
-							<PopoverTrigger asChild>
-								<FilterTriggerButton isActive={activeCount > 0}>
-									<SlidersHorizontalIcon className="size-4" />
-									{label}
-								</FilterTriggerButton>
-							</PopoverTrigger>
-							<PopoverContent
-								side="bottom"
-								align="end"
-								avoidCollisions={false}
-								collisionPadding={16}
-								className="filter-panel text-foreground flex max-h-[min(42rem,var(--radix-popover-content-available-height))] w-[26rem] flex-col rounded-3xl p-0 shadow-lg dark:text-white"
-							>
-								<div className="min-h-0 flex-1 space-y-6 overflow-y-auto p-5">
-									<FiltersBody {...props} filters={draft} onFiltersChange={setDraft} showCategories={false} />
-								</div>
-								<div className="px-5 pb-4">
-									<FilterPopoverActions onApply={apply} onReset={canReset ? reset : undefined} />
-								</div>
-							</PopoverContent>
-						</Popover>
+						<FilterTriggerButton isActive={activeCount > 0} onClick={() => setOpen(true)}>
+							<SlidersHorizontalIcon className="size-4" />
+							{label}
+						</FilterTriggerButton>
 					</div>
 				</div>
 			</div>
+
+			<EventsFiltersDrawer {...props} open={open} onOpenChange={setOpen} showTrigger={false} />
 		</Shell>
 	);
 }

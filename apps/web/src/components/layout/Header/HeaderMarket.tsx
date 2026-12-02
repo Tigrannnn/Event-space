@@ -46,7 +46,7 @@ export default function HeaderMarket() {
 			<div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
 				<Link
 					href={localizePath('/', navigation.locale)}
-					className="text-primary max-w-full shrink-0 text-2xl font-black tracking-tight"
+					className="text-primary max-w-full shrink-0 text-2xl font-black tracking-tight max-md:min-w-0 max-md:flex-1 max-md:truncate max-md:text-xl"
 				>
 					{brand.name}
 				</Link>

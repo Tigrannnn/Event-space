@@ -109,7 +109,7 @@ export function CategoryFilterSection({
 							: undefined
 					}
 					onClick={() => toggleCategory(category.slug)}
-					className={fullWidth ? 'w-full text-left' : undefined}
+					className={fullWidth ? 'w-full text-left sm:w-auto' : undefined}
 				>
 					{categoryTranslation.name}
 				</CategoryPill>
