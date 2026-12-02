@@ -1,6 +1,5 @@
 'use client';
 
-import { isFlatSkin } from '@/utils/skin';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useTranslation } from '@/hooks/translation';
@@ -16,6 +15,13 @@ import { GuestsFilterSection } from './GuestsFilterSection';
 import { PriceRangeFilterSection } from './PriceRangeFilterSection';
 import { ListingCategoriesSkeleton } from '../EventsFiltersBarSkeleton';
 import { EventsFiltersDrawer } from './EventsFiltersDrawer';
+import {
+	DrawerFiltersBar,
+	ListingFiltersSidebar,
+	MarketFiltersBar,
+	MinimalFiltersBar,
+	SoftFiltersBar,
+} from './FiltersBarVariants';
 import { countActiveFilters, createEmptyFilters } from './filter-utils';
 import type { EventsFiltersBarProps } from './types';
 
@@ -28,12 +34,11 @@ export function EventsFiltersBar({
 }: EventsFiltersBarProps) {
 	const translate = useTranslation();
 	const skin = useSkin();
-	const isMinimal = isFlatSkin(skin);
 	const isListing = skin === 'listing';
-	const isMarket = skin === 'market' || skin === 'drawer';
 	const isCapsule = skin === 'capsule';
 	const [isDrawerOpen, setDrawerOpen] = useState(false);
 	const hasActiveFilters = countActiveFilters(filters) > 0;
+	const barProps = { categories, priceBounds, filters, onFiltersChange, isLoadingCategories };
 
 	const handleReset = () => {
 		onFiltersChange(createEmptyFilters());
@@ -100,11 +105,16 @@ export function EventsFiltersBar({
 		);
 	}
 
+	if (skin === 'minimal') return <MinimalFiltersBar {...barProps} />;
+	if (skin === 'market') return <MarketFiltersBar {...barProps} />;
+	if (skin === 'drawer') return <DrawerFiltersBar {...barProps} />;
+	if (skin === 'soft') return <SoftFiltersBar {...barProps} />;
+
 	if (isListing) {
-		// One row at every width, no drawer: the filters first, then the categories, each a plain
-		// button after the last, and the row scrolls sideways when it runs out of room.
 		return (
-			<div className="sticky top-0 z-30 -mx-4 mb-4 border-b border-gray-200 bg-white/95 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 dark:border-neutral-800 dark:bg-neutral-950/95 in-data-[skin=drawer]:border-gray-200/60 in-data-[skin=drawer]:bg-transparent in-data-[skin=drawer]:backdrop-blur-xl in-data-[skin=drawer]:dark:border-white/10 in-data-[skin=drawer]:dark:bg-transparent">
+			<>
+			<ListingFiltersSidebar {...barProps} />
+			<div className="sticky top-0 z-30 -mx-4 mb-4 border-b border-gray-200 bg-white/95 lg:hidden px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 dark:border-neutral-800 dark:bg-neutral-950/95 in-data-[skin=drawer]:border-gray-200/60 in-data-[skin=drawer]:bg-transparent in-data-[skin=drawer]:backdrop-blur-xl in-data-[skin=drawer]:dark:border-white/10 in-data-[skin=drawer]:dark:bg-transparent">
 				<div className="mx-auto max-w-[1336px]">
 					<HorizontalScroll
 						className="min-h-11 items-center gap-3"
@@ -147,6 +157,7 @@ export function EventsFiltersBar({
 					</HorizontalScroll>
 				</div>
 			</div>
+			</>
 		);
 	}
 
@@ -155,18 +166,12 @@ export function EventsFiltersBar({
 			className={cn(
 				'sticky top-0 z-30 -mx-4 mb-4 border-b px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8',
 				isCapsule
-					? 'border-0 bg-white/90 backdrop-blur-md'
-					: skin === 'drawer'
-					? 'border-gray-200/60 bg-transparent backdrop-blur-xl dark:border-white/10 dark:bg-transparent'
-					: isMinimal
-					? 'border-gray-200 bg-white/95 dark:border-neutral-800 dark:bg-neutral-950/95'
+					? 'border-0 bg-white/90 backdrop-blur-md max-md:hidden'
 					: 'border-gray-200/70 bg-gray-50/90 shadow-sm dark:border-gray-700/70 dark:bg-gray-900/85',
 			)}
 		>
 			<div
 				className={cn(
-					isMarket && 'mx-auto max-w-[1400px]',
-					// The whole row sits in one long pale capsule; the filters are white pills inside it.
 					isCapsule && 'mx-auto max-w-[1400px] rounded-full bg-(--capsule-wash) px-2 py-1.5',
 				)}
 			>
@@ -183,13 +188,7 @@ export function EventsFiltersBar({
 				<div className="hidden md:block">
 					<HorizontalScroll
 						className="min-h-11 items-center gap-3"
-						fadeClassName={
-							isCapsule
-								? 'from-(--capsule-wash)'
-								: isMinimal
-									? 'from-white dark:from-neutral-950'
-									: 'from-gray-50 dark:from-gray-900'
-						}
+						fadeClassName={isCapsule ? 'from-(--capsule-wash)' : 'from-gray-50 dark:from-gray-900'}
 					>
 						<div className="flex min-w-0 shrink-0 items-center">
 							{isLoadingCategories ? (

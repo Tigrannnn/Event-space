@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useMemo, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { EventCard } from '@/features/events';
 import EventsGridSkeleton from './EventsGridSkeleton';
@@ -176,22 +176,25 @@ export default function EventsList({
 		/>
 	);
 
-	if (isLoading && !data) {
-		return (
+	const withFilters = (content: ReactNode) =>
+		skin === 'listing' ? (
+			<div className="lg:flex lg:items-start lg:gap-8">
+				{filtersBar}
+				<div className="min-w-0 flex-1">{content}</div>
+			</div>
+		) : (
 			<div>
 				{filtersBar}
-				<EventsGridSkeleton count={CATALOGUE_MOBILE_PAGE} />
+				{content}
 			</div>
 		);
+
+	if (isLoading && !data) {
+		return withFilters(<EventsGridSkeleton count={CATALOGUE_MOBILE_PAGE} />);
 	}
 
 	if (isError) {
-		return (
-			<div>
-				{filtersBar}
-				<HomeError />
-			</div>
-		);
+		return withFilters(<HomeError />);
 	}
 
 	if (!filteredEvents.length && skin === 'ridge') {
@@ -232,9 +235,8 @@ export default function EventsList({
 		);
 	}
 
-	return (
-		<div>
-			{filtersBar}
+	return withFilters(
+		<>
 			<div ref={gridRef} className={eventsGridClass(skin)}>
 				{visibleEvents.map((event) => (
 					<EventCard key={event.id} event={event} />
@@ -246,6 +248,6 @@ export default function EventsList({
 				isEnabled={hasHiddenEvents || hasNextPage}
 				loadMoreRef={loadMoreRef}
 			/>
-		</div>
+		</>,
 	);
 }

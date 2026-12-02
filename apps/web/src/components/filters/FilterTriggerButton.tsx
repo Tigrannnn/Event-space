@@ -34,6 +34,7 @@ export function FilterTriggerButton({
 			type="button"
 			variant={variant}
 			size={size}
+			data-active={isActive}
 			className={cn(
 				isRidge
 					? 'flex h-10 shrink-0 items-center justify-between gap-2 rounded-full border-0 bg-gray-100 px-5 text-sm font-medium text-gray-900 shadow-none transition-colors hover:bg-gray-200 hover:text-gray-900'
@@ -91,6 +92,7 @@ export function CategoryPill({
 	return (
 		<button
 			type="button"
+			data-active={isActive}
 			className={cn(
 				isRidge
 					? 'h-10 shrink-0 rounded-full border-0 px-5 text-sm font-medium whitespace-nowrap transition-colors'
