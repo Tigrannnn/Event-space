@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { CalendarRange, CalendarPlus, Plus, Star, QrCode } from 'lucide-react';
+import { CalendarCheck, CalendarPlus, CalendarRange, Plus, Star } from 'lucide-react';
 import { getEventCoverImageUrl } from '@event-space/shared';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { FavoriteButton } from '@/features/favorites/components/FavoriteButton';
@@ -73,7 +73,7 @@ export default function EventCardDrawer({ event }: EventCardProps) {
 						title={translate('event.viewMyBooking')}
 						className={`${ACTION} ${solid}`}
 					>
-						<QrCode className="size-5" />
+						<CalendarCheck className="size-5" />
 					</Link>
 					<button
 						type="button"
