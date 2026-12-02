@@ -16,7 +16,7 @@ import { isRouteActive } from '@/utils/route';
 import { cn } from '@/utils/cn';
 
 const countBadge =
-	'absolute -top-1.5 -right-2.5 inline-flex min-w-5 items-center justify-center rounded-full bg-white px-1.5 py-0.5 text-[11px] leading-none font-bold text-primary';
+	'absolute -top-1.5 -right-2.5 inline-flex min-w-4 items-center justify-center rounded-full bg-white px-1 py-0.5 text-[10px] leading-none font-bold text-primary';
 
 const tile = 'h-11 rounded-full px-4';
 

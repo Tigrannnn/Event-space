@@ -147,7 +147,7 @@ export default function BottomNavbar() {
 								{count > 0 && (
 									<span
 										className={cn(
-											'absolute -top-1 -right-2.5 flex min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-4 font-semibold text-white',
+											'absolute -top-1 -right-2.5 flex min-w-3.5 items-center justify-center rounded-full px-1 text-[9px] leading-3.5 font-semibold text-white',
 											isListing || isCapsule ? 'bg-(--brand-accent)' : 'bg-primary',
 										)}
 									>

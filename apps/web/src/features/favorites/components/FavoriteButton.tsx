@@ -204,7 +204,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 
 	if (isMarket) {
 		// The marketplace heart: a flat white disc on the photo (grey on the page), an outline
-		// that fills dark once saved.
+		// that fills red once saved.
 		return (
 			<button
 				type="button"
@@ -227,7 +227,7 @@ export function FavoriteButton({ eventId, className, variant = 'overlay' }: Favo
 						className={cn(
 							'size-5 transition-colors',
 							isFavorite
-								? 'fill-gray-900 stroke-gray-900 dark:fill-white dark:stroke-white'
+								? 'fill-red-500 stroke-red-500'
 								: 'fill-transparent stroke-gray-700 dark:stroke-gray-200',
 						)}
 						strokeWidth={2}

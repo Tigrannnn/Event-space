@@ -12,7 +12,7 @@ import { AuthSkeleton } from './AuthSkeleton';
 import { useHeaderControls } from './useHeaderControls';
 
 const countBadge =
-	'absolute -top-1.5 -right-2.5 inline-flex min-w-5 items-center justify-center rounded-full bg-(--brand-accent) px-1.5 py-0.5 text-[11px] leading-none font-semibold text-white';
+	'absolute -top-1.5 -right-2.5 inline-flex min-w-4 items-center justify-center rounded-full bg-(--brand-accent) px-1 py-0.5 text-[10px] leading-none font-semibold text-white';
 
 /**
  * The market skin's header, after the big marketplaces: a white bar with the name, one wide

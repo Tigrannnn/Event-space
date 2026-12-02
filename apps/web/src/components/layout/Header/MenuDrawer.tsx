@@ -92,7 +92,7 @@ export default function MenuDrawer({ isOpen, onClose }: MenuDrawerProps) {
 			<Icon className="text-primary size-5 shrink-0" />
 			<span className="flex-1">{label}</span>
 			{count ? (
-				<span className="bg-primary rounded-full px-2 py-0.5 text-xs font-bold text-white">
+				<span className="bg-primary rounded-full px-1.5 py-px text-[11px] font-bold text-white">
 					{count}
 				</span>
 			) : null}

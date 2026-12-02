@@ -104,7 +104,7 @@ export default function Header() {
 									>
 										{translate('header.favorites')}
 										{myFavoritesCount > 0 && (
-											<span className="absolute -top-2 -right-1 inline-flex min-w-5 items-center justify-center rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] leading-none font-bold text-white ring-2 ring-white/70">
+											<span className="absolute -top-2 -right-1 inline-flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 py-0.5 text-[10px] leading-none font-bold text-white ring-2 ring-white/70">
 												{myFavoritesCount}
 											</span>
 										)}
@@ -118,7 +118,7 @@ export default function Header() {
 									>
 										{translate('header.bookings')}
 										{myBookingsCount > 0 && (
-											<span className="absolute -top-2 -right-1 inline-flex min-w-5 items-center justify-center rounded-full bg-red-600 px-1.5 py-0.5 text-[11px] leading-none font-bold text-white ring-2 ring-white/70">
+											<span className="absolute -top-2 -right-1 inline-flex min-w-4 items-center justify-center rounded-full bg-red-600 px-1 py-0.5 text-[10px] leading-none font-bold text-white ring-2 ring-white/70">
 												{myBookingsCount}
 											</span>
 										)}
