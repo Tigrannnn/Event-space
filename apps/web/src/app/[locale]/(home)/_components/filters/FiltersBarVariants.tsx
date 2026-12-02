@@ -205,7 +205,7 @@ export function SoftFiltersBar(props: EventsFiltersBarProps) {
 				<EventsFiltersDrawer {...props} />
 			</div>
 
-			<div className="mx-auto hidden max-w-[1280px] space-y-3 md:block">
+			<div className="hidden space-y-3 md:block">
 				<div className="flex flex-wrap items-center gap-2 rounded-3xl bg-white p-2.5 shadow-md ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10">
 					<Fields {...props} />
 					{resetButton}
