@@ -164,7 +164,7 @@ export default function EventCardDrawer({ event }: EventCardProps) {
 
 				<div className="pointer-events-none absolute inset-x-2 bottom-2 z-20 hidden flex-col gap-3 rounded-3xl bg-black/45 p-3.5 text-white backdrop-blur-md @min-[16rem]:flex">
 					<div className="flex flex-col gap-1.5">
-						<h3 className="line-clamp-2 text-base leading-snug font-bold tracking-tight">
+						<h3 className="line-clamp-2 [overflow-wrap:anywhere] text-base leading-snug font-bold tracking-tight">
 							{eventTranslation.title}
 						</h3>
 						{meta('text-white/80', 'text-white', 'text-white/70')}
@@ -178,7 +178,7 @@ export default function EventCardDrawer({ event }: EventCardProps) {
 			</div>
 
 			<div className="flex flex-col gap-2 px-1 pt-3 @min-[16rem]:hidden">
-				<h3 className="line-clamp-2 text-[15px] leading-snug font-bold tracking-tight text-gray-900 dark:text-white">
+				<h3 className="line-clamp-2 [overflow-wrap:anywhere] text-[15px] leading-snug font-bold tracking-tight text-gray-900 dark:text-white">
 					{eventTranslation.title}
 				</h3>
 				{meta('text-gray-500 dark:text-gray-400', 'text-gray-900 dark:text-white', 'text-gray-400')}

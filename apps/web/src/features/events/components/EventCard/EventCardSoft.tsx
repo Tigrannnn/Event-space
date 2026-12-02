@@ -102,7 +102,7 @@ export default function EventCardSoft({ event }: EventCardProps) {
 
 			<div className="flex flex-1 flex-col px-2 pt-4 pb-1">
 				<div className="flex items-start justify-between gap-3">
-					<h3 className="text-primary line-clamp-2 min-h-[3.25rem] text-xl leading-snug font-bold">
+					<h3 className="text-primary line-clamp-2 [overflow-wrap:anywhere] min-h-[3.25rem] text-xl leading-snug font-bold">
 						{eventTranslation.title}
 					</h3>
 					{average !== null && (

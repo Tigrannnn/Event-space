@@ -20,7 +20,7 @@ export default function PaymentSummary({ title, date, quantity, total }: Payment
 	if (skin === 'ridge') {
 		return (
 			<div className="rounded-[22px] bg-gray-100 px-5 py-4 text-gray-900">
-				{title && <p className="text-lg leading-snug font-medium">{title}</p>}
+				{title && <p className="line-clamp-2 text-lg leading-snug font-medium [overflow-wrap:anywhere]">{title}</p>}
 				{date && <p className="mt-1 text-base text-gray-500">{date}</p>}
 				<p className="mt-3 flex items-baseline justify-between gap-4 tabular-nums">
 					<span className="text-base text-gray-500">
@@ -35,7 +35,7 @@ export default function PaymentSummary({ title, date, quantity, total }: Payment
 	if (skin === 'minimal') {
 		return (
 			<div className="border-y border-gray-200 py-4 dark:border-neutral-800">
-				{title && <p className="text-sm font-semibold text-gray-900 dark:text-white">{title}</p>}
+				{title && <p className="line-clamp-2 text-sm font-semibold [overflow-wrap:anywhere] text-gray-900 dark:text-white">{title}</p>}
 				{date && <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{date}</p>}
 				<dl className="mt-3 space-y-1.5 text-sm">
 					<div className="flex justify-between gap-4">
@@ -55,7 +55,7 @@ export default function PaymentSummary({ title, date, quantity, total }: Payment
 		// A deep-coloured capsule: the tour and date on top, seats and total as two white pills.
 		return (
 			<div className="capsule-pattern rounded-[2rem] p-5 text-white">
-				{title && <p className="text-base font-extrabold">{title}</p>}
+				{title && <p className="line-clamp-2 text-base font-extrabold [overflow-wrap:anywhere]">{title}</p>}
 				{date && (
 					<p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-white/70">
 						<Calendar className="size-4 shrink-0" />
@@ -79,7 +79,7 @@ export default function PaymentSummary({ title, date, quantity, total }: Payment
 	if (skin === 'market' || skin === 'drawer') {
 		return (
 			<div className="rounded-2xl border border-gray-200 p-4 dark:border-neutral-700">
-				{title && <p className="text-sm font-bold text-gray-900 dark:text-white">{title}</p>}
+				{title && <p className="line-clamp-2 text-sm font-bold [overflow-wrap:anywhere] text-gray-900 dark:text-white">{title}</p>}
 				{date && (
 					<p className="mt-1 flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
 						<Calendar className="size-4 shrink-0" />
@@ -106,7 +106,7 @@ export default function PaymentSummary({ title, date, quantity, total }: Payment
 			<div className="overflow-hidden rounded-md border border-gray-300 dark:border-neutral-700">
 				{(title || date) && (
 					<div className="bg-primary/5 border-b border-gray-300 px-4 py-3 dark:border-neutral-700">
-						{title && <p className="text-sm font-bold text-gray-900 dark:text-white">{title}</p>}
+						{title && <p className="line-clamp-2 text-sm font-bold [overflow-wrap:anywhere] text-gray-900 dark:text-white">{title}</p>}
 						{date && (
 							<p className="mt-1 flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-300">
 								<Calendar className="text-primary h-4 w-4 shrink-0" />
@@ -134,7 +134,7 @@ export default function PaymentSummary({ title, date, quantity, total }: Payment
 		return (
 			<div className="rounded-[1.75rem] bg-white p-5 shadow-sm ring-1 ring-black/5 dark:bg-gray-800 dark:ring-white/10">
 				{title && (
-					<p className="text-primary font-(family-name:--font-display) text-lg font-semibold">{title}</p>
+					<p className="text-primary line-clamp-2 font-(family-name:--font-display) text-lg font-semibold [overflow-wrap:anywhere]">{title}</p>
 				)}
 				{date && <p className="mt-0.5 text-sm text-gray-500 dark:text-gray-400">{date}</p>}
 				<div className="mt-4 flex items-center justify-between gap-3">
@@ -152,7 +152,7 @@ export default function PaymentSummary({ title, date, quantity, total }: Payment
 
 	return (
 		<div className="space-y-1 rounded-xl bg-gray-50 p-4 dark:bg-gray-800">
-			{title && <p className="text-sm font-semibold text-gray-900 dark:text-white">{title}</p>}
+			{title && <p className="line-clamp-2 text-sm font-semibold [overflow-wrap:anywhere] text-gray-900 dark:text-white">{title}</p>}
 			{date && <p className="text-sm text-gray-500 dark:text-gray-400">{date}</p>}
 			<p className="text-sm text-gray-600 dark:text-gray-300">
 				{spotsLabel}: <span className="font-medium">{quantity}</span>

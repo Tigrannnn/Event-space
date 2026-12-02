@@ -96,7 +96,7 @@ export default function EventPageMarket({ initialEvent }: EventPageMarketProps) 
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_1fr]">
 				<div className="min-w-0 space-y-4 lg:col-start-1 lg:row-start-1">
 					<div>
-						<h1 className="text-2xl leading-tight font-bold text-gray-900 sm:text-3xl dark:text-white">
+						<h1 className="line-clamp-3 [overflow-wrap:anywhere] text-2xl leading-tight font-bold text-gray-900 sm:text-3xl dark:text-white">
 							{eventTranslation.title}
 						</h1>
 						<div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-600 dark:text-gray-300">

@@ -85,7 +85,7 @@ export default function EventPageMinimal({ initialEvent }: EventPageMinimalProps
 				</div>
 			</div>
 
-			<h1 className="mb-2 text-3xl leading-tight font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+			<h1 className="line-clamp-3 [overflow-wrap:anywhere] mb-2 text-3xl leading-tight font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-white">
 				{eventTranslation.title}
 			</h1>
 			<div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-gray-600 dark:text-gray-300">

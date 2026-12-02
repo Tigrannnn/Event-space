@@ -116,7 +116,7 @@ export default function EventPageSoft({ initialEvent }: EventPageSoftProps) {
 							{categoryTranslation.name}
 						</span>
 					))}
-				<h1 className="text-primary mt-3 text-3xl leading-tight font-bold sm:text-5xl">
+				<h1 className="line-clamp-3 [overflow-wrap:anywhere] text-primary mt-3 text-3xl leading-tight font-bold sm:text-5xl">
 					{eventTranslation.title}
 				</h1>
 				<div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-gray-700 dark:text-gray-300">

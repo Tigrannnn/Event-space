@@ -70,7 +70,7 @@ export default function BookingSuccessModal() {
 					</div>
 					<div className={ui.heroText}>
 						<h2 className={ui.title}>{translate('booking.successTitle')}</h2>
-						<p className={ui.lead}>
+						<p className={`${ui.lead} [overflow-wrap:anywhere]`}>
 							{translate('booking.successCongrats').replace('{event}', eventTranslation.title)}
 						</p>
 					</div>

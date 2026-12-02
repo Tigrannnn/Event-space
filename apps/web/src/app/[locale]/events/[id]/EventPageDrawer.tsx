@@ -130,7 +130,7 @@ export default function EventPageDrawer({ initialEvent }: EventPageDrawerProps) 
 							{categoryTranslation.name}
 						</span>
 					)}
-					<h1 className="max-w-3xl text-3xl leading-[1.05] font-black tracking-tight sm:text-5xl">
+					<h1 className="line-clamp-3 [overflow-wrap:anywhere] max-w-3xl text-3xl leading-[1.05] font-black tracking-tight sm:text-5xl">
 						{eventTranslation.title}
 					</h1>
 					<div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-white/90">

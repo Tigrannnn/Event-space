@@ -118,7 +118,7 @@ export default function EventCardMarket({ event }: EventCardProps) {
 					)}
 				</div>
 
-				<h3 className="mt-1 line-clamp-2 min-h-10 text-sm leading-5 font-medium text-gray-900 dark:text-gray-100">
+				<h3 className="mt-1 line-clamp-2 [overflow-wrap:anywhere] min-h-10 text-sm leading-5 font-medium text-gray-900 dark:text-gray-100">
 					{eventTranslation.title}
 				</h3>
 

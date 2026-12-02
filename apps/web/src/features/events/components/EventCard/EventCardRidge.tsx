@@ -79,7 +79,7 @@ export default function EventCardRidge({ event }: EventCardProps) {
 				</span>
 			</div>
 
-			<h3 className="mt-4 line-clamp-2 text-[22px] leading-tight font-medium tracking-tight text-balance text-gray-900">
+			<h3 className="mt-4 line-clamp-2 [overflow-wrap:anywhere] text-[22px] leading-tight font-medium tracking-tight text-balance text-gray-900">
 				{eventTranslation.title}
 			</h3>
 

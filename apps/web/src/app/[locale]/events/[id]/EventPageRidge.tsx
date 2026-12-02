@@ -114,7 +114,7 @@ export default function EventPageRidge({ initialEvent }: EventPageRidgeProps) {
 				</div>
 			</div>
 
-			<h1 className="mt-3 max-w-[20ch] text-[clamp(34px,4.6vw,58px)] leading-[1.1] font-medium tracking-tight text-balance text-gray-900">
+			<h1 className="line-clamp-3 [overflow-wrap:anywhere] mt-3 max-w-[20ch] text-[clamp(34px,4.6vw,58px)] leading-[1.1] font-medium tracking-tight text-balance text-gray-900">
 				{eventTranslation.title}
 			</h1>
 

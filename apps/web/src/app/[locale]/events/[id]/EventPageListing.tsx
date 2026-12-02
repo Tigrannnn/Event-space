@@ -152,7 +152,7 @@ export default function EventPageListing({ initialEvent }: EventPageListingProps
 
 			<div className="mb-4 flex items-start justify-between gap-4">
 				<div className="min-w-0">
-					<h1 className="text-2xl leading-tight font-bold text-gray-900 sm:text-3xl dark:text-white">
+					<h1 className="line-clamp-3 [overflow-wrap:anywhere] text-2xl leading-tight font-bold text-gray-900 sm:text-3xl dark:text-white">
 						{eventTranslation.title}
 					</h1>
 					<p className="mt-1.5 flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-300">

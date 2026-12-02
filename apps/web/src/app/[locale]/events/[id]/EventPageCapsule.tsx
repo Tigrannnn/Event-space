@@ -113,7 +113,7 @@ export default function EventPageCapsule({ initialEvent }: EventPageCapsuleProps
 								{categoryTranslation.name}
 							</span>
 						))}
-					<h1 className="text-primary text-3xl leading-[1.08] font-black tracking-tight break-words sm:text-5xl">
+					<h1 className="text-primary text-3xl leading-[1.08] font-black tracking-tight line-clamp-3 [overflow-wrap:anywhere] sm:text-5xl">
 						{eventTranslation.title}
 					</h1>
 					<div className="mt-6 flex flex-wrap gap-2">

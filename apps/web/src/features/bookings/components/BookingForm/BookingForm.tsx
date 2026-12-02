@@ -192,7 +192,7 @@ export default function BookingForm({
 		<div className="p-5 sm:p-6 in-data-[skin=ridge]:sm:p-8">
 			<ModalHeader title={isRidge ? ridgeTitle : title} onClose={onClose} />
 
-			<h3 className="font-bold text-gray-800 in-data-[skin=ridge]:font-normal in-data-[skin=ridge]:text-gray-500 dark:text-white">
+			<h3 className="line-clamp-2 [overflow-wrap:anywhere] font-bold text-gray-800 in-data-[skin=ridge]:font-normal in-data-[skin=ridge]:text-gray-500 dark:text-white">
 				{t.title}
 			</h3>
 			{!isRidge && <p className="text-sm text-gray-500 dark:text-gray-400">{t.location}</p>}

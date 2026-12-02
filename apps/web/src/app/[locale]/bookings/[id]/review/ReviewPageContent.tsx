@@ -139,7 +139,7 @@ export default function ReviewPageContent({ bookingId }: { bookingId: string }) 
 				</h1>
 
 				{title && (
-					<p className="mt-2 text-gray-500 dark:text-gray-400">
+					<p className="mt-2 text-gray-500 [overflow-wrap:anywhere] dark:text-gray-400">
 						{title}
 						{state.occurrenceDate ? ` · ${formatDateTime(state.occurrenceDate)}` : ''}
 					</p>

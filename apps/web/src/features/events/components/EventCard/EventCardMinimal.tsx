@@ -96,7 +96,7 @@ export default function EventCardMinimal({ event }: EventCardProps) {
 
 			<div className="flex flex-1 flex-col gap-0.5 pt-3">
 				<div className="flex items-start justify-between gap-3">
-					<h3 className="line-clamp-2 text-lg leading-snug font-semibold text-gray-900 dark:text-white">
+					<h3 className="line-clamp-2 [overflow-wrap:anywhere] text-lg leading-snug font-semibold text-gray-900 dark:text-white">
 						{eventTranslation.title}
 					</h3>
 					{average !== null && (

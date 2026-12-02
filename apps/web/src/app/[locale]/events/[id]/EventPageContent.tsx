@@ -158,7 +158,7 @@ function EventPageClassic({ initialEvent }: EventPageContentProps) {
 					{/* Left Column - Event Details */}
 					<div className="space-y-6 sm:space-y-8 lg:col-span-2 lg:col-start-1 lg:row-start-1">
 						<div>
-							<h1 className="text-primary mb-3 text-3xl leading-tight font-black sm:mb-4 sm:text-4xl md:text-5xl">
+							<h1 className="line-clamp-3 [overflow-wrap:anywhere] text-primary mb-3 text-3xl leading-tight font-black sm:mb-4 sm:text-4xl md:text-5xl">
 								{eventTranslation.title}
 							</h1>
 

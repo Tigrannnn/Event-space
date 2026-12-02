@@ -170,10 +170,10 @@ export default function BookingCard({ booking, accessToken, highlighted = false 
 			</div>
 
 			{/* Content */}
-			<div className="flex flex-1 flex-col p-4 sm:p-6 in-data-[skin=minimal]:px-0 in-data-[skin=ridge]:px-0 in-data-[skin=minimal]:sm:px-0 in-data-[skin=ridge]:sm:px-0 in-data-[skin=soft]:px-2 in-data-[skin=soft]:pb-1 in-data-[skin=soft]:sm:px-2 in-data-[skin=soft]:sm:pb-1 in-data-[skin=drawer]:px-3 in-data-[skin=drawer]:pb-2 in-data-[skin=drawer]:sm:px-3 in-data-[skin=drawer]:sm:pb-2 in-data-[skin=capsule]:px-1 in-data-[skin=capsule]:pt-4 in-data-[skin=capsule]:pb-0 in-data-[skin=capsule]:sm:px-1 in-data-[skin=capsule]:sm:pb-0">
+			<div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6 in-data-[skin=minimal]:px-0 in-data-[skin=ridge]:px-0 in-data-[skin=minimal]:sm:px-0 in-data-[skin=ridge]:sm:px-0 in-data-[skin=soft]:px-2 in-data-[skin=soft]:pb-1 in-data-[skin=soft]:sm:px-2 in-data-[skin=soft]:sm:pb-1 in-data-[skin=drawer]:px-3 in-data-[skin=drawer]:pb-2 in-data-[skin=drawer]:sm:px-3 in-data-[skin=drawer]:sm:pb-2 in-data-[skin=capsule]:px-1 in-data-[skin=capsule]:pt-4 in-data-[skin=capsule]:pb-0 in-data-[skin=capsule]:sm:px-1 in-data-[skin=capsule]:sm:pb-0">
 				<Link
 					href={localizePath(`/events/${event.id}`, locale)}
-					className="hover:text-primary dark:hover:text-primary mb-2 line-clamp-2 block min-h-14 text-lg font-bold text-gray-900 transition-colors sm:text-xl dark:text-white in-data-[skin=soft]:text-primary in-data-[skin=soft]:font-(family-name:--font-display) in-data-[skin=minimal]:font-semibold in-data-[skin=ridge]:font-semibold in-data-[skin=listing]:font-semibold in-data-[skin=market]:font-semibold in-data-[skin=drawer]:font-black in-data-[skin=drawer]:tracking-tight in-data-[skin=capsule]:min-h-12 in-data-[skin=capsule]:text-primary in-data-[skin=capsule]:text-base in-data-[skin=capsule]:sm:text-lg"
+					className="hover:text-primary dark:hover:text-primary mb-2 line-clamp-2 block [overflow-wrap:anywhere] min-h-14 text-lg font-bold text-gray-900 transition-colors sm:text-xl dark:text-white in-data-[skin=soft]:text-primary in-data-[skin=soft]:font-(family-name:--font-display) in-data-[skin=minimal]:font-semibold in-data-[skin=ridge]:font-semibold in-data-[skin=listing]:font-semibold in-data-[skin=market]:font-semibold in-data-[skin=drawer]:font-black in-data-[skin=drawer]:tracking-tight in-data-[skin=capsule]:min-h-12 in-data-[skin=capsule]:text-primary in-data-[skin=capsule]:text-base in-data-[skin=capsule]:sm:text-lg"
 				>
 					{eventTranslation.title}
 				</Link>

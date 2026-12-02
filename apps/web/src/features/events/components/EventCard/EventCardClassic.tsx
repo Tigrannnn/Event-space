@@ -65,7 +65,7 @@ export default function EventCardClassic({ event }: EventCardProps) {
 					</span>
 				</div>
 
-				<h3 className="text-primary group-hover:text-accent mb-3 line-clamp-2 min-h-12 text-xl leading-tight font-black tracking-tight transition-colors sm:min-h-14 sm:text-2xl">
+				<h3 className="text-primary group-hover:text-accent mb-3 line-clamp-2 [overflow-wrap:anywhere] min-h-12 text-xl leading-tight font-black tracking-tight transition-colors sm:min-h-14 sm:text-2xl">
 					{eventTranslation.title}
 				</h3>
 

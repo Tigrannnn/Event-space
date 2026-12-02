@@ -102,7 +102,7 @@ export default function EventCardCapsule({ event }: EventCardProps) {
 			</div>
 
 			<div className="flex flex-1 flex-col px-1 pt-4">
-				<h3 className="text-primary line-clamp-2 min-h-12 text-base leading-6 font-bold break-words">
+				<h3 className="text-primary line-clamp-2 min-h-12 text-base leading-6 font-bold [overflow-wrap:anywhere]">
 					{eventTranslation.title}
 				</h3>
 
