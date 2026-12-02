@@ -50,7 +50,7 @@ export default function EventCardListing({ event }: EventCardProps) {
 			<Link
 				href={localizePath(myBookingPath, locale)}
 				onClick={(e) => e.stopPropagation()}
-				className="text-primary border-primary hover:bg-primary/5 flex flex-1 items-center justify-center gap-1.5 rounded-md border px-3 py-2.5 text-sm font-semibold transition-colors"
+				className="text-primary border-primary hover:bg-primary/5 flex flex-1 items-center justify-center gap-1.5 rounded-md border px-3 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors"
 			>
 				<BookingsIcon className="size-4" />
 				<span>{translate('event.viewMyBooking')}</span>
@@ -69,7 +69,7 @@ export default function EventCardListing({ event }: EventCardProps) {
 		<button
 			type="button"
 			onClick={handleBookClick}
-			className="bg-primary relative z-20 w-full rounded-md px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:brightness-90"
+			className="bg-primary relative z-20 w-full rounded-md px-3 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:brightness-90"
 		>
 			{translate('event.bookTrip')}
 		</button>
@@ -125,7 +125,7 @@ export default function EventCardListing({ event }: EventCardProps) {
 				</p>
 			</div>
 
-			<div className="flex shrink-0 flex-col justify-end gap-3 border-t border-gray-200 p-4 sm:w-52 sm:border-t-0 sm:border-l lg:w-60 dark:border-neutral-800">
+			<div className="flex shrink-0 flex-col justify-end gap-3 border-t border-gray-200 p-4 sm:w-64 sm:border-t-0 sm:border-l dark:border-neutral-800">
 				<div className="flex items-end justify-between gap-2 sm:flex-col sm:items-end sm:justify-end sm:gap-1">
 					{isDiscounted && (
 						<span className="rounded bg-red-500 px-2 py-0.5 text-xs font-bold text-white">

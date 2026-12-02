@@ -16,6 +16,7 @@ import { StarRating } from '@/features/reviews';
 import { BookOpen, MapPin, Navigation, Plus, Ticket } from 'lucide-react';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { localizePath } from '@/lib/i18n/config';
+import { squareOnHeight } from '@/utils/squareOnHeight';
 
 export default function EventCardClassic({ event }: EventCardProps) {
 	const {
@@ -127,6 +128,7 @@ export default function EventCardClassic({ event }: EventCardProps) {
 							<button
 								type="button"
 								onClick={handleBookClick}
+								ref={squareOnHeight}
 								aria-label={translate('event.bookAnotherSpot')}
 								title={translate('event.bookAnotherSpot')}
 								className="bg-primary shadow-primary/20 hover:bg-accent hover:shadow-accent/30 dark:shadow-primary/10 focus-visible:ring-primary border-primary/20 dark:border-primary/30 flex w-12 shrink-0 cursor-pointer items-center justify-center rounded-r-[11px] border-l text-white shadow-lg transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset active:scale-95 sm:w-14"

@@ -1,5 +1,6 @@
 'use client';
 
+import { squareOnHeight } from '@/utils/squareOnHeight';
 import Link from 'next/link';
 import Button from '@/components/ui/Buttons/Button';
 import { formatDateTimeZone } from '@/utils/date';
@@ -414,6 +415,7 @@ export default function BookingCard({ booking, accessToken, highlighted = false 
 								<Button
 									variant="primary"
 									size="sm"
+									ref={squareOnHeight}
 									className="w-10 shrink-0 px-0"
 									onClick={handleBookAnotherDate}
 									aria-label={translate('event.bookAnotherSpot')}

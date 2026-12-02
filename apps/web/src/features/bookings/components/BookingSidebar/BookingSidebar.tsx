@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, BookOpen, Calendar, CalendarCheck, CirclePlus, Compass, Flag, MapPin, MapPinned, Navigation, Plus, Route, Ticket } from 'lucide-react';
 import { useSkinNav } from '@/hooks/skinNav';
+import { squareOnHeight } from '@/utils/squareOnHeight';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
 import { ru } from 'date-fns/locale';
@@ -414,11 +415,11 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 							<Skeleton className="h-12 w-full rounded-md" />
 						) : hasBooking ? (
 							<div className="flex flex-col gap-2">
-								<Button variant="primary" className="w-full" onClick={handleBookClick}>
+								<Button variant="primary" className="w-full whitespace-nowrap" onClick={handleBookClick}>
 									<Plus className="h-4 w-4" strokeWidth={2.5} />
 									{translate('event.bookAnotherSpot')}
 								</Button>
-								<Button variant="secondary" className="w-full" onClick={handleViewBooking}>
+								<Button variant="secondary" className="w-full whitespace-nowrap" onClick={handleViewBooking}>
 									<BookingsIcon className="h-4 w-4" />
 									{translate('event.viewMyBooking')}
 								</Button>
@@ -426,7 +427,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 						) : (
 							<Button
 								variant="primary"
-								className="w-full py-3"
+								className="w-full py-3 whitespace-nowrap"
 								onClick={handleBookClick}
 								disabled={isSoldOut}
 							>
@@ -954,6 +955,7 @@ export default function BookingSidebar({ event }: BookingSidebarProps) {
 						<button
 							type="button"
 							onClick={handleBookClick}
+							ref={squareOnHeight}
 							aria-label={translate('event.bookAnotherSpot')}
 							title={translate('event.bookAnotherSpot')}
 							className="bg-primary hover:bg-primary/90 focus-visible:ring-primary border-primary/20 dark:border-primary/30 flex w-12 shrink-0 items-center justify-center border-l text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset sm:w-14"
