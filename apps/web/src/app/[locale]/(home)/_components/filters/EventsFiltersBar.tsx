@@ -17,7 +17,6 @@ import { ListingCategoriesSkeleton } from '../EventsFiltersBarSkeleton';
 import { EventsFiltersDrawer } from './EventsFiltersDrawer';
 import {
 	DrawerFiltersBar,
-	ListingFiltersSidebar,
 	MarketFiltersBar,
 	MinimalFiltersBar,
 	SoftFiltersBar,
@@ -112,9 +111,7 @@ export function EventsFiltersBar({
 
 	if (isListing) {
 		return (
-			<>
-			<ListingFiltersSidebar {...barProps} />
-			<div className="sticky top-0 z-30 -mx-4 mb-4 border-b border-gray-200 bg-white/95 lg:hidden px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 dark:border-neutral-800 dark:bg-neutral-950/95 in-data-[skin=drawer]:border-gray-200/60 in-data-[skin=drawer]:bg-transparent in-data-[skin=drawer]:backdrop-blur-xl in-data-[skin=drawer]:dark:border-white/10 in-data-[skin=drawer]:dark:bg-transparent">
+			<div className="sticky top-0 z-30 -mx-4 mb-4 border-b border-gray-200 bg-white/95 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 dark:border-neutral-800 dark:bg-neutral-950/95 in-data-[skin=drawer]:border-gray-200/60 in-data-[skin=drawer]:bg-transparent in-data-[skin=drawer]:backdrop-blur-xl in-data-[skin=drawer]:dark:border-white/10 in-data-[skin=drawer]:dark:bg-transparent">
 				<div className="mx-auto max-w-[1336px]">
 					<HorizontalScroll
 						className="min-h-11 items-center gap-3"
@@ -157,7 +154,6 @@ export function EventsFiltersBar({
 					</HorizontalScroll>
 				</div>
 			</div>
-			</>
 		);
 	}
 

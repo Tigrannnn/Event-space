@@ -176,18 +176,12 @@ export default function EventsList({
 		/>
 	);
 
-	const withFilters = (content: ReactNode) =>
-		skin === 'listing' ? (
-			<div className="lg:flex lg:items-start lg:gap-8">
-				{filtersBar}
-				<div className="min-w-0 flex-1">{content}</div>
-			</div>
-		) : (
-			<div>
-				{filtersBar}
-				{content}
-			</div>
-		);
+	const withFilters = (content: ReactNode) => (
+		<div>
+			{filtersBar}
+			{content}
+		</div>
+	);
 
 	if (isLoading && !data) {
 		return withFilters(<EventsGridSkeleton count={CATALOGUE_MOBILE_PAGE} />);

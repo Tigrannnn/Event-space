@@ -217,28 +217,3 @@ export function SoftFiltersBar(props: EventsFiltersBarProps) {
 		</Shell>
 	);
 }
-
-export function ListingFiltersSidebar(props: EventsFiltersBarProps) {
-	const translate = useTranslation();
-	const { hasActive } = useReset(props);
-
-	return (
-		<aside className="sticky top-4 hidden w-72 shrink-0 self-start rounded-lg border border-gray-200 bg-white p-4 lg:block dark:border-neutral-800 dark:bg-neutral-900">
-			<div className="mb-4 flex items-center justify-between">
-				<h2 className="text-base font-bold text-gray-900 dark:text-white">{translate('filters.filters')}</h2>
-				{hasActive && (
-					<button
-						type="button"
-						onClick={() => props.onFiltersChange(createEmptyFilters())}
-						className="text-primary text-sm font-medium hover:underline"
-					>
-						{translate('filters.reset')}
-					</button>
-				)}
-			</div>
-			<div className="max-h-[calc(100vh-8rem)] space-y-6 overflow-y-auto overflow-x-hidden pr-1">
-				<FiltersBody {...props} />
-			</div>
-		</aside>
-	);
-}
