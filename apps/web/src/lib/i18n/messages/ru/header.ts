@@ -6,7 +6,6 @@ export const header: Messages['header'] = {
 	bookings: 'Брони',
 	favorites: 'Избранное',
 	saved: 'Сохранённые',
-	trips: 'Поездки',
 	profile: 'Профиль',
 	signUp: 'Регистрация',
 	logIn: 'Войти',

@@ -6,7 +6,6 @@ export const header: Messages['header'] = {
 	bookings: 'Ամրագրումներ',
 	favorites: 'Սիրելիներ',
 	saved: 'Պահպանվածներ',
-	trips: 'Ուղևորություններ',
 	profile: 'Պրոֆիլ',
 	signUp: 'Գրանցվել',
 	logIn: 'Մուտք',
