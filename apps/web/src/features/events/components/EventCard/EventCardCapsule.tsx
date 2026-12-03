@@ -87,17 +87,19 @@ export default function EventCardCapsule({ event }: EventCardProps) {
 						alt={eventTranslation.title}
 					/>
 				</div>
-				{isDiscounted && (
-					<span className="absolute top-[18%] left-1/2 z-20 -translate-x-1/2 rounded-full bg-red-500 px-3 py-1 text-xs font-extrabold text-white">
-						{translate('event.discountOff', { percent })}
-					</span>
-				)}
-				{occurrenceLabel && (
-					<span className="text-primary absolute bottom-3 left-3 z-20 flex max-w-[calc(100%-4.5rem)] items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold backdrop-blur">
-						<CalendarHeart className="size-3.5 shrink-0" />
-						<span className="truncate">{occurrenceLabel}</span>
-					</span>
-				)}
+				<div className="absolute bottom-3 left-3 z-20 flex max-w-[calc(100%-4.5rem)] flex-col items-start gap-1.5">
+					{isDiscounted && (
+						<span className="rounded-full bg-red-500 px-3 py-1 text-xs font-extrabold text-white">
+							{translate('event.discountOff', { percent })}
+						</span>
+					)}
+					{occurrenceLabel && (
+						<span className="text-primary flex max-w-full items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold backdrop-blur">
+							<CalendarHeart className="size-3.5 shrink-0" />
+							<span className="truncate">{occurrenceLabel}</span>
+						</span>
+					)}
+				</div>
 				<div className="absolute right-3 bottom-3 z-20">
 					<FavoriteButton eventId={event.id} />
 				</div>
